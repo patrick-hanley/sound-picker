@@ -91,10 +91,10 @@ function play() {
   audio.play().catch(() => {});   // blocked autoplay: the Play button is still there
 }
 
-async function load() {
+async function load(only) {
   go("loading");
   try {
-    const j = await api("/api/next");
+    const j = await api("/api/next" + (only ? "?name=" + encodeURIComponent(only) : ""));
     if (j.done) { round = null; refresh(); return go("done"); }
     round = j; guess = null; seconds = j.seconds;
     go("listening");
@@ -104,6 +104,7 @@ async function load() {
 
 async function rate(verdict, guessName) {
   const sent = round;
+  go("loading");   // one rating per round, however fast the keys are pressed
   try {
     await api("/api/rate", { id: sent.id, verdict, guess: guessName, seconds });
   } catch (e) { return go("error", e.message); }
@@ -126,7 +127,7 @@ function render() {
   if (state === "done") { el.innerHTML = '<p>No sounds left to judge. Add more below, or you are finished.</p>'; return; }
   if (state === "error") {
     el.innerHTML = `<p class="err">Something went wrong: ${esc(errorText)}</p><button class="primary" id="retry">Try again</button>`;
-    $("retry").onclick = load; return;
+    $("retry").onclick = () => load(); return;
   }
   const revealed = state === "revealed";
   const keys = ["1", "2", "3", "4"];
@@ -195,9 +196,9 @@ async function refresh() {
 $("addform").onsubmit = async (e) => {
   e.preventDefault();
   try {
-    await api("/api/sounds", { label: $("addlabel").value, query: $("addquery").value || null });
-    $("addlabel").value = ""; $("addquery").value = ""; $("addmsg").textContent = "Added.";
-    refresh(); if (state === "done") load();
+    const added = await api("/api/sounds", { label: $("addlabel").value, query: $("addquery").value || null });
+    $("addlabel").value = ""; $("addquery").value = ""; $("addmsg").textContent = "Added. Playing it next.";
+    started = true; refresh(); load(added.name);
   } catch (err) { $("addmsg").textContent = err.message; }
 };
 
