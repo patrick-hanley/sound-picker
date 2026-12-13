@@ -1,0 +1,25 @@
+# Sound picker
+
+A small local guessing game for choosing sound effects. It plays one candidate sound from Freesound, you pick what you think it is from four choices (a blind test of whether it is recognisable), or mark it Bad. After a guess you can drag a length slider, then Keep or Skip. Kept sounds are saved as a database another project can import.
+
+## Run
+
+    ~/.local/bin/uv venv --python 3.11 .venv
+    ~/.local/bin/uv pip install numpy soundfile pytest
+    .venv/bin/python server.py        # optional port argument, default 8765
+    open http://127.0.0.1:8765
+
+Keys: 1-4 answer, B bad, Space replay, K keep, S skip. Tests: `.venv/bin/pytest -q` (no network).
+
+## Data files
+
+- `sounds.json`: the wanted list, `name -> {label, query, seconds}`. Add more from the page.
+- `data/candidates.json`: cached Freesound search results per name (searched lazily, first time a name is needed).
+- `library.json`: the database, one record per judged recording, keyed by Freesound id, with `verdict` of `keep`, `bad` or `skip`, the guess, length, and credit.
+- `library/<name>-<id>.wav`: exists only for `keep` records. 16 kHz mono PCM16, exactly what you heard when you kept it.
+
+`data/downloads/` holds cached source mp3s and is not committed.
+
+## License
+
+All sounds are CC0 from Freesound. Credits (title, author, URL) are in `library.json`.
