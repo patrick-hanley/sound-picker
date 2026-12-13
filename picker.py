@@ -197,8 +197,9 @@ class Picker:
     def next(self, only: str | None = None) -> dict:
         sounds, lib = self.sounds(), self.library_records()
         kept = {r["name"] for r in lib.values() if r["verdict"] == "keep"}
-        names = [n for n in sounds if n not in kept and (only is None or n == only)]
+        names = [n for n in sounds if only is None or n == only]
         self.rng.shuffle(names)
+        names.sort(key=lambda n: n in kept)   # sounds with no pick yet come first; a sound can have several picks
         for name in names:
             try:
                 cands = self.candidates(name)

@@ -1,6 +1,6 @@
 # Sound picker
 
-A small local guessing game for choosing sound effects. It plays one candidate sound from Freesound, you pick what you think it is from four choices (a blind test of whether it is recognisable), or mark it Bad. After a guess you can drag a length slider, then Keep or Skip. Kept sounds are saved as a database another project can import.
+A small local guessing game for choosing sound effects. It plays one candidate sound from Freesound, you pick what you think it is from four choices (a blind test of whether it is recognisable), or mark it Bad. After a guess you can drag a length slider, then Keep or Skip. A sound can have several kept recordings; sounds with no pick yet are offered first. Kept sounds are saved as a database another project can import.
 
 ## Run
 

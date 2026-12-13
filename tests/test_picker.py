@@ -80,7 +80,7 @@ def test_keep_at_new_length_rewrites_wav(picker):
     assert picker.library()["with_keep"] == 1
 
 
-def test_next_never_returns_judged_and_skips_names_with_a_keep(picker):
+def test_next_never_returns_judged_and_offers_kept_names_last(picker):
     seen = set()
     for _ in range(40):
         nxt = picker.next()
@@ -90,10 +90,12 @@ def test_next_never_returns_judged_and_skips_names_with_a_keep(picker):
         seen.add(nxt["id"])
         assert nxt["answer"] in {c["name"] for c in nxt["choices"]}
         picker.rate(nxt["id"], "keep" if nxt["answer"] == "goat" else "bad", None, 2.0)
-        if nxt["answer"] == "goat":
-            assert all(picker.next()["answer"] != "goat" for _ in range(10))
-    # goat kept once; 4 other names x 3 candidates all judged bad
+        if nxt["answer"] == "goat" and len(seen) < 13:
+            assert all(picker.next()["answer"] != "goat" for _ in range(10))   # other sounds still have no pick
+    # every candidate of every name judged; goat kept more than once
     assert picker.next() == {"done": True}
+    lib = picker.library()
+    assert len([k for k in lib["kept"] if k["name"] == "goat"]) == 3 and lib["with_keep"] == 1
     assert "999" not in seen
 
 
