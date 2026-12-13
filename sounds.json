@@ -1,0 +1,337 @@
+{
+ "donkey": {
+  "label": "a donkey braying",
+  "query": "donkey bray",
+  "seconds": 2.0
+ },
+ "glass": {
+  "label": "glass breaking",
+  "query": "glass smash",
+  "seconds": 1.5
+ },
+ "dino_roar": {
+  "label": "a dinosaur roar",
+  "query": "dinosaur roar",
+  "seconds": 2.0
+ },
+ "dino_growl": {
+  "label": "a small friendly monster growl",
+  "query": "monster growl small",
+  "seconds": 1.5
+ },
+ "penguin": {
+  "label": "a penguin calling",
+  "query": "penguin",
+  "seconds": 1.5
+ },
+ "penguin_honk": {
+  "label": "a penguin squawking",
+  "query": "penguin squawk",
+  "seconds": 1.2
+ },
+ "sparkle": {
+  "label": "a magic sparkle",
+  "query": "magic sparkle chime",
+  "seconds": 1.8
+ },
+ "pumpkin_thump": {
+  "label": "a hollow pumpkin thump",
+  "query": "pumpkin banging",
+  "seconds": 1.5
+ },
+ "candle_flicker": {
+  "label": "a candle flame flickering",
+  "query": "candle flame flickers",
+  "seconds": 2.0
+ },
+ "knock": {
+  "label": "a knock at the door",
+  "query": "door knock",
+  "seconds": 1.8
+ },
+ "doorbell": {
+  "label": "a doorbell",
+  "query": "doorbell ding dong",
+  "seconds": 2.0
+ },
+ "door_creak": {
+  "label": "a creaky door",
+  "query": "door creak",
+  "seconds": 2.0
+ },
+ "footsteps": {
+  "label": "footsteps",
+  "query": "footsteps wood",
+  "seconds": 2.0
+ },
+ "birds": {
+  "label": "birds chirping",
+  "query": "birds chirping morning",
+  "seconds": 2.5
+ },
+ "wind": {
+  "label": "wind blowing",
+  "query": "wind blowing",
+  "seconds": 2.5
+ },
+ "rain": {
+  "label": "rain",
+  "query": "rain",
+  "seconds": 2.5
+ },
+ "thunder": {
+  "label": "thunder",
+  "query": "thunder",
+  "seconds": 2.5
+ },
+ "owl": {
+  "label": "an owl hooting",
+  "query": "owl hoot",
+  "seconds": 2.0
+ },
+ "dog": {
+  "label": "a dog barking",
+  "query": "dog bark",
+  "seconds": 1.2
+ },
+ "cat": {
+  "label": "a cat meowing",
+  "query": "cat meow",
+  "seconds": 1.2
+ },
+ "cow": {
+  "label": "a cow mooing",
+  "query": "cow moo",
+  "seconds": 2.0
+ },
+ "pig": {
+  "label": "a pig oinking",
+  "query": "pig oink",
+  "seconds": 1.5
+ },
+ "sheep": {
+  "label": "a sheep baaing",
+  "query": "sheep baa",
+  "seconds": 1.5
+ },
+ "duck": {
+  "label": "a duck quacking",
+  "query": "duck quack",
+  "seconds": 1.2
+ },
+ "rooster": {
+  "label": "a rooster crowing",
+  "query": "rooster crow",
+  "seconds": 2.5
+ },
+ "frog": {
+  "label": "a frog croaking",
+  "query": "frog croak",
+  "seconds": 1.5
+ },
+ "wolf": {
+  "label": "a wolf howling",
+  "query": "wolf howl",
+  "seconds": 2.5
+ },
+ "bee": {
+  "label": "a bee buzzing",
+  "query": "bee buzzing",
+  "seconds": 1.5
+ },
+ "splash": {
+  "label": "a small splash",
+  "query": "water splash",
+  "seconds": 1.2
+ },
+ "bubbles": {
+  "label": "bubbles",
+  "query": "bubbles",
+  "seconds": 1.5
+ },
+ "clock": {
+  "label": "a clock ticking",
+  "query": "clock ticking",
+  "seconds": 2.0
+ },
+ "school_bell": {
+  "label": "a school bell",
+  "query": "school bell ring",
+  "seconds": 2.0
+ },
+ "applause": {
+  "label": "children cheering",
+  "query": "kids cheering applause",
+  "seconds": 2.0
+ },
+ "yawn": {
+  "label": "a big yawn",
+  "query": "yawn",
+  "seconds": 2.2
+ },
+ "giggle": {
+  "label": "a giggle",
+  "query": "child giggle",
+  "seconds": 1.8
+ },
+ "sigh": {
+  "label": "a sigh",
+  "query": "sighing",
+  "seconds": 1.8
+ },
+ "goat": {
+  "label": "a goat bleating",
+  "query": "goat bleating",
+  "seconds": 1.5
+ },
+ "stream": {
+  "label": "a rushing stream",
+  "query": "stream water flowing",
+  "seconds": 4.0
+ },
+ "munch": {
+  "label": "munching (chomp)",
+  "query": "munching crunching",
+  "seconds": 3.0
+ },
+ "munch2": {
+  "label": "munching (chewing)",
+  "query": "munching crunching",
+  "seconds": 3.0
+ },
+ "big_splash": {
+  "label": "something big landing in water",
+  "query": "big splash water",
+  "seconds": 3.0
+ },
+ "troll": {
+  "label": "a troll's deep roar",
+  "query": "troll growl",
+  "seconds": 3.0
+ },
+ "bridge_creak": {
+  "label": "a rickety wooden bridge creaking",
+  "query": "wood creak",
+  "seconds": 3.0
+ },
+ "bridge_creak2": {
+  "label": "slow creaking planks",
+  "query": "creaking wood planks",
+  "seconds": 3.0
+ },
+ "hooves": {
+  "label": "hooves trotting over a bridge",
+  "query": "horse walk wood",
+  "seconds": 2.0
+ },
+ "puff": {
+  "label": "a big huff and puff",
+  "query": "air blowing",
+  "seconds": 1.8
+ },
+ "slurp": {
+  "label": "slurping porridge",
+  "query": "slurp",
+  "seconds": 1.2
+ },
+ "crack": {
+  "label": "wood cracking",
+  "query": "wood break",
+  "seconds": 1.2
+ },
+ "hen": {
+  "label": "a hen clucking",
+  "query": "hen clucking",
+  "seconds": 1.8
+ },
+ "goose": {
+  "label": "a goose honking",
+  "query": "goose",
+  "seconds": 1.5
+ },
+ "turkey": {
+  "label": "a turkey gobbling",
+  "query": "turkey gobble",
+  "seconds": 1.8
+ },
+ "trumpet": {
+  "label": "a trumpet fanfare",
+  "query": "trumpet fanfare",
+  "seconds": 2.5
+ },
+ "crowd": {
+  "label": "a crowd murmuring",
+  "query": "crowd murmur",
+  "seconds": 2.5
+ },
+ "snore_big": {
+  "label": "a big creature snoring",
+  "query": "snoring",
+  "seconds": 3.2
+ },
+ "snore_cat": {
+  "label": "a cat snoring",
+  "query": "cat snoring",
+  "seconds": 3.2
+ },
+ "snore_dog": {
+  "label": "a dog snoring",
+  "query": "dog snoring",
+  "seconds": 3.2
+ },
+ "witch_cackle": {
+  "label": "a witch cackling",
+  "query": "witch cackle",
+  "seconds": 2.0
+ },
+ "ghost_boo": {
+  "label": "a friendly ghost saying boo",
+  "query": "boo",
+  "seconds": 1.5
+ },
+ "ghost_moan": {
+  "label": "a ghost moaning",
+  "query": "ghost",
+  "seconds": 2.0
+ },
+ "bats": {
+  "label": "bats flapping",
+  "query": "bat wings",
+  "seconds": 1.8
+ },
+ "cauldron": {
+  "label": "a bubbling cauldron",
+  "query": "cauldron bubbling",
+  "seconds": 2.0
+ },
+ "spooky_wind": {
+  "label": "spooky wind",
+  "query": "spooky wind howling",
+  "seconds": 2.5
+ },
+ "crow": {
+  "label": "a crow cawing",
+  "query": "crow caw",
+  "seconds": 1.5
+ },
+ "bones": {
+  "label": "rattling bones",
+  "query": "skeleton bones rattle",
+  "seconds": 1.5
+ },
+ "cat_hiss": {
+  "label": "a cat hissing",
+  "query": "cat hiss",
+  "seconds": 1.2
+ },
+ "spooky_organ": {
+  "label": "a spooky organ",
+  "query": "spooky organ",
+  "seconds": 2.5
+ },
+ "monster_laugh": {
+  "label": "a monster laughing",
+  "query": "monster laugh",
+  "seconds": 2.0
+ }
+}
