@@ -7,6 +7,7 @@ A small local guessing game for choosing sound effects. It plays one candidate s
     ~/.local/bin/uv venv --python 3.11 .venv
     ~/.local/bin/uv pip install numpy soundfile pytest
     .venv/bin/python server.py        # optional port argument, default 8765
+    .venv/bin/python server.py 8765 0.0.0.0   # also reachable from other devices on the same network (no password)
     open http://127.0.0.1:8765
 
 Keys: 1-4 answer, B bad, Space replay, K keep, S skip. Tests: `.venv/bin/pytest -q` (no network).

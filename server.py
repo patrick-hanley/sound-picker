@@ -127,13 +127,13 @@ class Handler(BaseHTTPRequestHandler):
         self.handle_any("POST")
 
 
-def main(port: int = 8765) -> None:
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+def main(port: int = 8765, host: str = "127.0.0.1") -> None:
+    srv = ThreadingHTTPServer((host, port), Handler)
     threading.Thread(target=warmer, daemon=True).start()
     warm_now.set()
-    print(f"Sound picker on http://127.0.0.1:{port}")
+    print(f"Sound picker on http://{host}:{port}")
     srv.serve_forever()
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 8765)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 8765, *sys.argv[2:3])   # host 0.0.0.0 serves the whole local network
