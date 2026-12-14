@@ -37,6 +37,15 @@ def picker(tmp_path):
                   sleep=lambda s: None, rng=random.Random(1))
 
 
+def test_warm_downloads_the_first_unjudged_recording_of_each_sound(picker):
+    first = picker.next(only="goat")
+    assert picker.warm() >= 1
+    assert (picker.dl_dir / f"{first['id']}.mp3").exists()
+    assert picker.warm() == 0   # nothing left to fetch until something is judged
+    picker.rate(first["id"], "bad", None, 2.0)
+    assert picker.warm() == 1   # the next goat recording
+
+
 def test_prepare_length_rate_peak_and_fade_out():
     pcm = prepare(tone_wav(), 3.0)
     assert len(pcm) == 3 * SR

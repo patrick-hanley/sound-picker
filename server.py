@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -12,6 +13,14 @@ from picker import VERDICTS, Picker
 
 ROOT = Path(__file__).resolve().parent
 picker = Picker(ROOT)
+warm_now = threading.Event()   # set at start and after every rating: long recordings take up to 20 s to download
+
+
+def warmer() -> None:
+    while True:
+        warm_now.wait()
+        warm_now.clear()
+        picker.warm()
 
 
 class BadRequest(Exception):
@@ -84,6 +93,7 @@ class Handler(BaseHTTPRequestHandler):
                 if guess is not None and guess not in picker.sounds():
                     raise BadRequest("unknown guess")
                 picker.rate(id, d["verdict"], guess, seconds)
+                warm_now.set()
                 self.json({"ok": True})
             elif route == ("GET", "/api/library"):
                 self.json(picker.library())
@@ -119,6 +129,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main(port: int = 8765) -> None:
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    threading.Thread(target=warmer, daemon=True).start()
+    warm_now.set()
     print(f"Sound picker on http://127.0.0.1:{port}")
     srv.serve_forever()
 

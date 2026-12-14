@@ -249,6 +249,21 @@ class Picker:
             _write_atomic(path, self.download_fn(cand["mp3"]))
         return path.read_bytes()
 
+    def warm(self) -> int:
+        """Download the first unjudged recording of every sound, so a round starts without waiting. Returns how many it fetched."""
+        sounds, lib = self.sounds(), self.library_records()
+        cands = self._load(self.cands_path)
+        fetched = 0
+        for name in sounds:
+            first = next((c for c in cands.get(name, {}).get("items", []) if c["id"] not in lib), None)
+            if first and not (self.dl_dir / f"{first['id']}.mp3").exists():
+                try:
+                    self.source(first["id"])
+                    fetched += 1
+                except Exception:  # noqa: BLE001 - a failed download is retried on the next pass or when the clip is asked for
+                    pass
+        return fetched
+
     def clip(self, id: str, seconds: float) -> bytes:
         return wav_bytes(prepare(self.source(id), clamp_seconds(seconds)))
 
