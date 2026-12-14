@@ -27,6 +27,7 @@ UA = {"User-Agent": "Mozilla/5.0 (sound-picker)"}
 VERDICTS = ("keep", "bad", "skip")
 MIN_S, MAX_S = 0.5, 10.0
 MAX_PAGES = 5
+MAX_SOURCE_S = 90   # longest recording taken as a candidate; ambient sounds (waves, forest) are rarely shorter than 30 s
 SEARCH_PAUSE_S = 0.5
 
 
@@ -186,7 +187,7 @@ class Picker:
             taken = {c["id"] for r in cache.values() for c in r["items"]}
             new = []
             for r in raw:
-                if 0.5 <= r["duration"] <= 30 and r["id"] not in taken:
+                if 0.5 <= r["duration"] <= MAX_SOURCE_S and r["id"] not in taken:
                     taken.add(r["id"])
                     new.append(r)
             rec["items"] = [*rec["items"], *new]

@@ -21,7 +21,7 @@
  },
  "penguin": {
   "label": "a penguin calling",
-  "query": "penguin",
+  "query": "penguins",
   "seconds": 1.5
  },
  "penguin_honk": {
@@ -36,7 +36,7 @@
  },
  "pumpkin_thump": {
   "label": "a hollow pumpkin thump",
-  "query": "pumpkin banging",
+  "query": "hollow thump",
   "seconds": 1.5
  },
  "candle_flicker": {
@@ -194,11 +194,6 @@
   "query": "munching crunching",
   "seconds": 3.0
  },
- "munch2": {
-  "label": "munching (chewing)",
-  "query": "munching crunching",
-  "seconds": 3.0
- },
  "big_splash": {
   "label": "something big landing in water",
   "query": "big splash water",
@@ -221,12 +216,12 @@
  },
  "hooves": {
   "label": "hooves trotting over a bridge",
-  "query": "horse walk wood",
+  "query": "horse hooves clip clop",
   "seconds": 2.0
  },
  "puff": {
   "label": "a big huff and puff",
-  "query": "air blowing",
+  "query": "blowing air breath",
   "seconds": 1.8
  },
  "slurp": {
@@ -271,7 +266,7 @@
  },
  "snore_cat": {
   "label": "a cat snoring",
-  "query": "cat snoring",
+  "query": "purring cat sleeping",
   "seconds": 3.2
  },
  "snore_dog": {
@@ -333,5 +328,1579 @@
   "label": "a monster laughing",
   "query": "monster laugh",
   "seconds": 2.0
+ },
+ "horse_neigh": {
+  "label": "a horse neighing",
+  "query": "horse neigh",
+  "seconds": 2.5,
+  "stories": [
+   "Black Beauty",
+   "Cinderella"
+  ]
+ },
+ "horse_gallop": {
+  "label": "a horse galloping",
+  "query": "horse gallop",
+  "seconds": 4.0,
+  "stories": [
+   "Sleeping Beauty",
+   "The Legend of Sleepy Hollow"
+  ]
+ },
+ "horse_snort": {
+  "label": "a horse snorting",
+  "query": "horse snort",
+  "seconds": 2.0,
+  "stories": [
+   "Black Beauty"
+  ]
+ },
+ "mouse": {
+  "label": "a mouse squeaking",
+  "query": "mouse squeak",
+  "seconds": 1.5,
+  "stories": [
+   "Cinderella",
+   "The Lion and the Mouse",
+   "The Tale of Two Bad Mice"
+  ]
+ },
+ "lion": {
+  "label": "a lion roaring",
+  "query": "lion roar",
+  "seconds": 3.0,
+  "stories": [
+   "The Lion and the Mouse",
+   "The Wizard of Oz"
+  ]
+ },
+ "tiger": {
+  "label": "a tiger growling",
+  "query": "tiger growl",
+  "seconds": 3.0,
+  "stories": [
+   "The Jungle Book"
+  ]
+ },
+ "bear": {
+  "label": "a bear growling",
+  "query": "bear growl",
+  "seconds": 3.0,
+  "stories": [
+   "Goldilocks and the Three Bears",
+   "We're Going on a Bear Hunt"
+  ]
+ },
+ "elephant": {
+  "label": "an elephant trumpeting",
+  "query": "elephant trumpet",
+  "seconds": 3.0,
+  "stories": [
+   "The Jungle Book",
+   "Just So Stories"
+  ]
+ },
+ "monkey": {
+  "label": "a monkey chattering",
+  "query": "monkey chatter",
+  "seconds": 3.0,
+  "stories": [
+   "The Jungle Book",
+   "Caps for Sale",
+   "Five Little Monkeys"
+  ]
+ },
+ "snake": {
+  "label": "a snake hissing",
+  "query": "snake hiss",
+  "seconds": 2.5,
+  "stories": [
+   "The Jungle Book"
+  ]
+ },
+ "fox": {
+  "label": "a fox barking",
+  "query": "fox bark",
+  "seconds": 2.0,
+  "stories": [
+   "The Gingerbread Man",
+   "Chicken Little"
+  ]
+ },
+ "parrot": {
+  "label": "a parrot squawking",
+  "query": "parrot squawk",
+  "seconds": 2.0,
+  "stories": [
+   "Treasure Island"
+  ]
+ },
+ "seagull": {
+  "label": "seagulls calling",
+  "query": "seagulls",
+  "seconds": 3.0,
+  "stories": [
+   "Treasure Island"
+  ]
+ },
+ "whale": {
+  "label": "a whale singing",
+  "query": "whale song",
+  "seconds": 4.0,
+  "stories": [
+   "Pinocchio"
+  ]
+ },
+ "dolphin": {
+  "label": "a dolphin clicking",
+  "query": "dolphin",
+  "seconds": 2.5,
+  "stories": [
+   "The Little Mermaid"
+  ]
+ },
+ "cricket": {
+  "label": "a cricket chirping",
+  "query": "cricket chirp",
+  "seconds": 3.0,
+  "stories": [
+   "Pinocchio"
+  ]
+ },
+ "crickets_night": {
+  "label": "crickets at night",
+  "query": "crickets night",
+  "seconds": 4.0,
+  "stories": [
+   "Goodnight Moon"
+  ]
+ },
+ "frogs_pond": {
+  "label": "frogs at a pond",
+  "query": "frogs pond",
+  "seconds": 4.0,
+  "stories": [
+   "The Wind in the Willows",
+   "The Frog Prince"
+  ]
+ },
+ "woodpecker": {
+  "label": "a woodpecker tapping",
+  "query": "woodpecker",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "cuckoo": {
+  "label": "a cuckoo calling",
+  "query": "cuckoo bird",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "ducklings": {
+  "label": "ducklings peeping",
+  "query": "ducklings",
+  "seconds": 3.0,
+  "stories": [
+   "The Ugly Duckling",
+   "Make Way for Ducklings"
+  ]
+ },
+ "chicks": {
+  "label": "baby chicks cheeping",
+  "query": "chicks cheeping",
+  "seconds": 3.0,
+  "stories": [
+   "The Little Red Hen",
+   "Chicken Little"
+  ]
+ },
+ "kitten": {
+  "label": "a kitten mewing",
+  "query": "kitten meow",
+  "seconds": 2.0,
+  "stories": [
+   "Three Little Kittens"
+  ]
+ },
+ "cat_purr": {
+  "label": "a cat purring",
+  "query": "cat purr",
+  "seconds": 4.0,
+  "stories": [
+   "Puss in Boots"
+  ]
+ },
+ "puppy": {
+  "label": "a puppy yapping",
+  "query": "puppy bark",
+  "seconds": 2.0,
+  "stories": [
+   "The Poky Little Puppy"
+  ]
+ },
+ "dog_growl": {
+  "label": "a dog growling",
+  "query": "dog growl",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "dog_pant": {
+  "label": "a dog panting",
+  "query": "dog panting",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "squirrel": {
+  "label": "a squirrel chattering",
+  "query": "squirrel",
+  "seconds": 2.5,
+  "stories": [
+   "The Tale of Squirrel Nutkin"
+  ]
+ },
+ "bird_wings": {
+  "label": "a bird flapping its wings",
+  "query": "bird wings flapping",
+  "seconds": 2.5,
+  "stories": [
+   "The Ugly Duckling"
+  ]
+ },
+ "eagle": {
+  "label": "an eagle screeching",
+  "query": "eagle screech",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "gorilla": {
+  "label": "a gorilla grunting",
+  "query": "gorilla",
+  "seconds": 3.0,
+  "stories": [
+   "Good Night, Gorilla"
+  ]
+ },
+ "fly": {
+  "label": "a fly buzzing",
+  "query": "fly buzz",
+  "seconds": 2.5,
+  "stories": [
+   "There Was an Old Lady Who Swallowed a Fly"
+  ]
+ },
+ "cowbell": {
+  "label": "a cowbell",
+  "query": "cowbell",
+  "seconds": 2.0,
+  "stories": [
+   "Jack and the Beanstalk"
+  ]
+ },
+ "pig_squeal": {
+  "label": "a pig squealing",
+  "query": "pig squeal",
+  "seconds": 2.0,
+  "stories": [
+   "The Three Little Pigs",
+   "Charlotte's Web"
+  ]
+ },
+ "lamb": {
+  "label": "a lamb bleating",
+  "query": "lamb bleat",
+  "seconds": 2.0,
+  "stories": [
+   "Mary Had a Little Lamb"
+  ]
+ },
+ "wolf_growl": {
+  "label": "a wolf growling",
+  "query": "wolf growl",
+  "seconds": 3.0,
+  "stories": [
+   "Little Red Riding Hood",
+   "The Three Little Pigs"
+  ]
+ },
+ "seal": {
+  "label": "a seal barking",
+  "query": "seal bark",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "dragon_roar": {
+  "label": "a dragon roaring",
+  "query": "dragon roar",
+  "seconds": 4.0,
+  "stories": [
+   "Saint George and the Dragon",
+   "The Reluctant Dragon"
+  ]
+ },
+ "dragon_fire": {
+  "label": "a dragon breathing fire",
+  "query": "fire breath",
+  "seconds": 3.0,
+  "stories": [
+   "Saint George and the Dragon"
+  ]
+ },
+ "giant_steps": {
+  "label": "a giant's heavy footsteps",
+  "query": "giant footsteps",
+  "seconds": 4.0,
+  "stories": [
+   "Jack and the Beanstalk"
+  ]
+ },
+ "giant_laugh": {
+  "label": "a giant's booming laugh",
+  "query": "deep laugh",
+  "seconds": 3.0,
+  "stories": [
+   "Jack and the Beanstalk"
+  ]
+ },
+ "waves": {
+  "label": "waves on the shore",
+  "query": "ocean waves",
+  "seconds": 5.0,
+  "stories": [
+   "Treasure Island",
+   "Where the Wild Things Are"
+  ]
+ },
+ "storm": {
+  "label": "a storm at sea",
+  "query": "storm sea",
+  "seconds": 5.0,
+  "stories": [
+   "Robinson Crusoe",
+   "The Little Mermaid"
+  ]
+ },
+ "wind_howl": {
+  "label": "howling wind",
+  "query": "wind howling",
+  "seconds": 4.0,
+  "stories": [
+   "The Wizard of Oz",
+   "The Three Little Pigs"
+  ]
+ },
+ "tornado": {
+  "label": "a tornado",
+  "query": "tornado",
+  "seconds": 5.0,
+  "stories": [
+   "The Wizard of Oz"
+  ]
+ },
+ "rain_roof": {
+  "label": "rain on a roof",
+  "query": "rain roof",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "drip": {
+  "label": "water dripping",
+  "query": "water drip",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "waterfall": {
+  "label": "a waterfall",
+  "query": "waterfall",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "rowing": {
+  "label": "oars rowing a boat",
+  "query": "rowing boat oars",
+  "seconds": 4.0,
+  "stories": [
+   "The Wind in the Willows",
+   "The Owl and the Pussycat"
+  ]
+ },
+ "fire_crackle": {
+  "label": "a crackling fire",
+  "query": "fire crackling",
+  "seconds": 4.0,
+  "stories": [
+   "Hansel and Gretel",
+   "The Three Little Pigs"
+  ]
+ },
+ "leaves_rustle": {
+  "label": "leaves rustling",
+  "query": "leaves rustle",
+  "seconds": 3.0,
+  "stories": [
+   "Little Red Riding Hood"
+  ]
+ },
+ "grass_swish": {
+  "label": "swishing through long grass",
+  "query": "walking grass",
+  "seconds": 3.0,
+  "stories": [
+   "We're Going on a Bear Hunt"
+  ]
+ },
+ "mud_squelch": {
+  "label": "squelching through mud",
+  "query": "mud squelch",
+  "seconds": 3.0,
+  "stories": [
+   "We're Going on a Bear Hunt"
+  ]
+ },
+ "snow_steps": {
+  "label": "footsteps crunching in snow",
+  "query": "footsteps snow",
+  "seconds": 3.0,
+  "stories": [
+   "The Snowy Day",
+   "The Snow Queen"
+  ]
+ },
+ "blizzard": {
+  "label": "a snowstorm",
+  "query": "blizzard wind",
+  "seconds": 5.0,
+  "stories": [
+   "We're Going on a Bear Hunt",
+   "The Snow Queen"
+  ]
+ },
+ "ice_crack": {
+  "label": "ice cracking",
+  "query": "ice cracking",
+  "seconds": 3.0,
+  "stories": [
+   "The Snow Queen"
+  ]
+ },
+ "twig_snap": {
+  "label": "a twig snapping",
+  "query": "twig snap",
+  "seconds": 1.5,
+  "stories": [
+   "Little Red Riding Hood",
+   "Hansel and Gretel"
+  ]
+ },
+ "tree_fall": {
+  "label": "a tree falling",
+  "query": "tree falling",
+  "seconds": 4.0,
+  "stories": [
+   "Jack and the Beanstalk"
+  ]
+ },
+ "rumble": {
+  "label": "the ground rumbling",
+  "query": "earthquake rumble",
+  "seconds": 4.0,
+  "stories": [
+   "Jack and the Beanstalk"
+  ]
+ },
+ "forest": {
+  "label": "a forest full of birds",
+  "query": "forest birds ambience",
+  "seconds": 5.0,
+  "stories": [
+   "Little Red Riding Hood",
+   "Hansel and Gretel"
+  ]
+ },
+ "jungle": {
+  "label": "a jungle",
+  "query": "jungle ambience",
+  "seconds": 5.0,
+  "stories": [
+   "The Jungle Book"
+  ]
+ },
+ "night": {
+  "label": "a quiet night outside",
+  "query": "night ambience",
+  "seconds": 5.0,
+  "stories": [
+   "Goodnight Moon"
+  ]
+ },
+ "cave_drip": {
+  "label": "drips echoing in a cave",
+  "query": "cave drip",
+  "seconds": 4.0,
+  "stories": [
+   "We're Going on a Bear Hunt",
+   "Aladdin"
+  ]
+ },
+ "thud": {
+  "label": "something falling with a thud",
+  "query": "thud",
+  "seconds": 1.5,
+  "stories": [
+   "Chicken Little",
+   "Humpty Dumpty"
+  ]
+ },
+ "underwater": {
+  "label": "bubbles under the sea",
+  "query": "underwater",
+  "seconds": 4.0,
+  "stories": [
+   "The Little Mermaid"
+  ]
+ },
+ "puddle": {
+  "label": "jumping in a puddle",
+  "query": "puddle splash",
+  "seconds": 2.0,
+  "stories": []
+ },
+ "swim": {
+  "label": "someone swimming",
+  "query": "swimming splash",
+  "seconds": 3.0,
+  "stories": [
+   "The Ugly Duckling",
+   "The Gingerbread Man"
+  ]
+ },
+ "door_slam": {
+  "label": "a door slamming",
+  "query": "door slam",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "key_lock": {
+  "label": "a key turning in a lock",
+  "query": "key lock",
+  "seconds": 2.0,
+  "stories": [
+   "The Secret Garden",
+   "Bluebeard"
+  ]
+ },
+ "gate_creak": {
+  "label": "a garden gate creaking",
+  "query": "gate creak",
+  "seconds": 2.5,
+  "stories": [
+   "The Tale of Peter Rabbit",
+   "The Secret Garden"
+  ]
+ },
+ "bed_springs": {
+  "label": "bouncing on a bed",
+  "query": "bed springs",
+  "seconds": 3.0,
+  "stories": [
+   "Five Little Monkeys",
+   "Goldilocks and the Three Bears"
+  ]
+ },
+ "stairs": {
+  "label": "footsteps on stairs",
+  "query": "footsteps stairs",
+  "seconds": 3.0,
+  "stories": [
+   "Goldilocks and the Three Bears"
+  ]
+ },
+ "tiptoe": {
+  "label": "tiptoeing",
+  "query": "tiptoe footsteps",
+  "seconds": 3.0,
+  "stories": [
+   "We're Going on a Bear Hunt"
+  ]
+ },
+ "running": {
+  "label": "running feet",
+  "query": "running footsteps",
+  "seconds": 3.0,
+  "stories": [
+   "The Gingerbread Man"
+  ]
+ },
+ "stomp": {
+  "label": "stomping feet",
+  "query": "stomping",
+  "seconds": 2.5,
+  "stories": [
+   "Rumpelstiltskin"
+  ]
+ },
+ "gravel_steps": {
+  "label": "footsteps on gravel",
+  "query": "footsteps gravel",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "floor_creak": {
+  "label": "a creaky floorboard",
+  "query": "floor creak",
+  "seconds": 2.0,
+  "stories": []
+ },
+ "rocking_chair": {
+  "label": "a rocking chair",
+  "query": "rocking chair creak",
+  "seconds": 3.0,
+  "stories": [
+   "Goodnight Moon"
+  ]
+ },
+ "clock_chime": {
+  "label": "a clock striking midnight",
+  "query": "clock chime",
+  "seconds": 5.0,
+  "stories": [
+   "Cinderella"
+  ]
+ },
+ "cuckoo_clock": {
+  "label": "a cuckoo clock",
+  "query": "cuckoo clock",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "alarm_clock": {
+  "label": "an alarm clock ringing",
+  "query": "alarm clock ring",
+  "seconds": 3.0,
+  "stories": [
+   "Peter Pan"
+  ]
+ },
+ "small_bell": {
+  "label": "a little bell ringing",
+  "query": "small bell ring",
+  "seconds": 2.0,
+  "stories": [
+   "Peter Pan"
+  ]
+ },
+ "church_bells": {
+  "label": "church bells",
+  "query": "church bells",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "sleigh_bells": {
+  "label": "sleigh bells",
+  "query": "sleigh bells",
+  "seconds": 3.0,
+  "stories": [
+   "The Night Before Christmas"
+  ]
+ },
+ "wind_chimes": {
+  "label": "wind chimes",
+  "query": "wind chimes",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "gong": {
+  "label": "a gong",
+  "query": "gong",
+  "seconds": 4.0,
+  "stories": [
+   "Aladdin"
+  ]
+ },
+ "tea_pour": {
+  "label": "tea being poured",
+  "query": "pouring tea",
+  "seconds": 3.0,
+  "stories": [
+   "Alice in Wonderland"
+  ]
+ },
+ "teacups": {
+  "label": "teacups clinking",
+  "query": "teacup clink",
+  "seconds": 2.0,
+  "stories": [
+   "Alice in Wonderland"
+  ]
+ },
+ "kettle": {
+  "label": "a kettle whistling",
+  "query": "kettle whistle",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "pot_boil": {
+  "label": "a pot boiling",
+  "query": "boiling water",
+  "seconds": 3.0,
+  "stories": [
+   "The Three Little Pigs",
+   "Stone Soup"
+  ]
+ },
+ "stir": {
+  "label": "stirring a pot",
+  "query": "stirring pot",
+  "seconds": 3.0,
+  "stories": [
+   "Stone Soup",
+   "The Magic Porridge Pot"
+  ]
+ },
+ "sizzle": {
+  "label": "food sizzling in a pan",
+  "query": "frying sizzle",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "plates": {
+  "label": "plates clattering",
+  "query": "dishes clatter",
+  "seconds": 2.0,
+  "stories": []
+ },
+ "spoon_bowl": {
+  "label": "a spoon scraping a bowl",
+  "query": "spoon bowl",
+  "seconds": 2.0,
+  "stories": [
+   "Goldilocks and the Three Bears"
+  ]
+ },
+ "apple_bite": {
+  "label": "biting a crunchy apple",
+  "query": "apple bite",
+  "seconds": 1.5,
+  "stories": [
+   "Snow White"
+  ]
+ },
+ "gulp": {
+  "label": "a big gulp",
+  "query": "gulp",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "burp": {
+  "label": "a burp",
+  "query": "burp",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "tummy": {
+  "label": "a tummy rumbling",
+  "query": "stomach growl",
+  "seconds": 2.5,
+  "stories": [
+   "Winnie-the-Pooh"
+  ]
+ },
+ "pop": {
+  "label": "a pop",
+  "query": "pop",
+  "seconds": 1.0,
+  "stories": [
+   "Pop Goes the Weasel"
+  ]
+ },
+ "balloon": {
+  "label": "a balloon popping",
+  "query": "balloon pop",
+  "seconds": 1.0,
+  "stories": [
+   "Winnie-the-Pooh"
+  ]
+ },
+ "bubble_pop": {
+  "label": "a bubble popping",
+  "query": "bubble pop",
+  "seconds": 1.0,
+  "stories": []
+ },
+ "sweep": {
+  "label": "a broom sweeping",
+  "query": "broom sweeping",
+  "seconds": 3.0,
+  "stories": [
+   "Cinderella"
+  ]
+ },
+ "scrub": {
+  "label": "scrubbing",
+  "query": "scrubbing brush",
+  "seconds": 3.0,
+  "stories": [
+   "Cinderella"
+  ]
+ },
+ "water_pour": {
+  "label": "water pouring",
+  "query": "water pouring",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "bath": {
+  "label": "splashing in the bath",
+  "query": "bath splash",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "scissors": {
+  "label": "scissors snipping",
+  "query": "scissors",
+  "seconds": 2.0,
+  "stories": [
+   "Rapunzel"
+  ]
+ },
+ "spinning_wheel": {
+  "label": "a spinning wheel",
+  "query": "spinning wheel",
+  "seconds": 4.0,
+  "stories": [
+   "Sleeping Beauty",
+   "Rumpelstiltskin"
+  ]
+ },
+ "hammer": {
+  "label": "a hammer hammering",
+  "query": "hammer nail",
+  "seconds": 3.0,
+  "stories": [
+   "The Three Little Pigs"
+  ]
+ },
+ "tapping": {
+  "label": "a shoemaker tapping",
+  "query": "small hammer tapping",
+  "seconds": 3.0,
+  "stories": [
+   "The Elves and the Shoemaker"
+  ]
+ },
+ "saw": {
+  "label": "a saw sawing wood",
+  "query": "hand saw wood",
+  "seconds": 3.0,
+  "stories": [
+   "The Three Little Pigs"
+  ]
+ },
+ "axe": {
+  "label": "an axe chopping wood",
+  "query": "axe chopping wood",
+  "seconds": 3.0,
+  "stories": [
+   "Jack and the Beanstalk",
+   "Little Red Riding Hood"
+  ]
+ },
+ "dig": {
+  "label": "a spade digging",
+  "query": "shovel digging",
+  "seconds": 3.0,
+  "stories": [
+   "The Tale of Peter Rabbit",
+   "Treasure Island"
+  ]
+ },
+ "pickaxe": {
+  "label": "pickaxes in a mine",
+  "query": "pickaxe",
+  "seconds": 3.0,
+  "stories": [
+   "Snow White"
+  ]
+ },
+ "coins": {
+  "label": "coins jingling",
+  "query": "coins jingle",
+  "seconds": 2.0,
+  "stories": [
+   "Jack and the Beanstalk",
+   "Treasure Island"
+  ]
+ },
+ "chest_open": {
+  "label": "a treasure chest creaking open",
+  "query": "chest open creak",
+  "seconds": 3.0,
+  "stories": [
+   "Treasure Island"
+  ]
+ },
+ "page_turn": {
+  "label": "a page turning",
+  "query": "page turn",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "pencil": {
+  "label": "a pencil scribbling",
+  "query": "pencil writing",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "paper": {
+  "label": "paper crumpling",
+  "query": "paper crumple",
+  "seconds": 2.0,
+  "stories": []
+ },
+ "zip": {
+  "label": "a zip",
+  "query": "zipper",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "straw": {
+  "label": "straw rustling",
+  "query": "straw rustle",
+  "seconds": 3.0,
+  "stories": [
+   "The Three Little Pigs"
+  ]
+ },
+ "sticks": {
+  "label": "sticks clattering",
+  "query": "sticks falling",
+  "seconds": 2.5,
+  "stories": [
+   "The Three Little Pigs"
+  ]
+ },
+ "bricks": {
+  "label": "bricks being stacked",
+  "query": "bricks",
+  "seconds": 2.5,
+  "stories": [
+   "The Three Little Pigs"
+  ]
+ },
+ "collapse": {
+  "label": "a house falling down",
+  "query": "collapse crash",
+  "seconds": 3.0,
+  "stories": [
+   "The Three Little Pigs"
+  ]
+ },
+ "crash": {
+  "label": "a big crash",
+  "query": "crash",
+  "seconds": 2.5,
+  "stories": [
+   "Humpty Dumpty",
+   "Jack and the Beanstalk"
+  ]
+ },
+ "bang": {
+  "label": "a loud bang",
+  "query": "bang",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "boing": {
+  "label": "a springy boing",
+  "query": "boing",
+  "seconds": 1.5,
+  "stories": [
+   "Winnie-the-Pooh"
+  ]
+ },
+ "whoosh": {
+  "label": "a whoosh",
+  "query": "whoosh",
+  "seconds": 1.5,
+  "stories": [
+   "Peter Pan"
+  ]
+ },
+ "splat": {
+  "label": "a splat",
+  "query": "splat",
+  "seconds": 1.5,
+  "stories": [
+   "Humpty Dumpty"
+  ]
+ },
+ "zap": {
+  "label": "a zap",
+  "query": "zap",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "slide_whistle": {
+  "label": "a slide whistle",
+  "query": "slide whistle",
+  "seconds": 2.0,
+  "stories": []
+ },
+ "egg_crack": {
+  "label": "an egg cracking",
+  "query": "egg crack",
+  "seconds": 1.5,
+  "stories": [
+   "The Ugly Duckling",
+   "Humpty Dumpty"
+  ]
+ },
+ "sword": {
+  "label": "swords clashing",
+  "query": "sword clash",
+  "seconds": 2.0,
+  "stories": [
+   "Peter Pan",
+   "Treasure Island"
+  ]
+ },
+ "arrow": {
+  "label": "an arrow flying",
+  "query": "arrow whoosh",
+  "seconds": 1.5,
+  "stories": [
+   "Robin Hood"
+  ]
+ },
+ "cannon": {
+  "label": "a cannon firing",
+  "query": "cannon",
+  "seconds": 3.0,
+  "stories": [
+   "Peter Pan",
+   "Treasure Island"
+  ]
+ },
+ "ship_creak": {
+  "label": "a wooden ship creaking",
+  "query": "ship creaking",
+  "seconds": 4.0,
+  "stories": [
+   "Treasure Island",
+   "Peter Pan"
+  ]
+ },
+ "sail": {
+  "label": "a sail flapping",
+  "query": "sail flapping",
+  "seconds": 3.0,
+  "stories": [
+   "Treasure Island"
+  ]
+ },
+ "chain": {
+  "label": "a chain rattling",
+  "query": "chain rattle",
+  "seconds": 2.5,
+  "stories": [
+   "A Christmas Carol"
+  ]
+ },
+ "castle_gate": {
+  "label": "a heavy castle gate",
+  "query": "heavy gate",
+  "seconds": 4.0,
+  "stories": [
+   "Sleeping Beauty"
+  ]
+ },
+ "armor": {
+  "label": "armour clanking",
+  "query": "armor clank",
+  "seconds": 2.5,
+  "stories": [
+   "Saint George and the Dragon"
+  ]
+ },
+ "hunting_horn": {
+  "label": "a hunting horn",
+  "query": "hunting horn",
+  "seconds": 3.0,
+  "stories": [
+   "Robin Hood"
+  ]
+ },
+ "ship_horn": {
+  "label": "a ship's horn",
+  "query": "ship horn",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "pirate": {
+  "label": "a pirate saying arr",
+  "query": "pirate arr",
+  "seconds": 2.0,
+  "stories": [
+   "Treasure Island"
+  ]
+ },
+ "drum": {
+  "label": "a drum beating",
+  "query": "drum beat",
+  "seconds": 3.0,
+  "stories": [
+   "Where the Wild Things Are"
+  ]
+ },
+ "drum_roll": {
+  "label": "a drum roll",
+  "query": "drum roll",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "harp": {
+  "label": "a harp",
+  "query": "harp glissando",
+  "seconds": 3.0,
+  "stories": [
+   "Jack and the Beanstalk"
+  ]
+ },
+ "flute": {
+  "label": "a flute playing",
+  "query": "flute melody",
+  "seconds": 4.0,
+  "stories": [
+   "The Pied Piper of Hamelin"
+  ]
+ },
+ "fiddle": {
+  "label": "a fiddle playing",
+  "query": "fiddle",
+  "seconds": 4.0,
+  "stories": [
+   "Hey Diddle Diddle"
+  ]
+ },
+ "piano": {
+  "label": "a piano",
+  "query": "piano melody",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "music_box": {
+  "label": "a music box",
+  "query": "music box",
+  "seconds": 5.0,
+  "stories": []
+ },
+ "whistling": {
+  "label": "someone whistling a tune",
+  "query": "whistling tune",
+  "seconds": 3.0,
+  "stories": [
+   "Snow White"
+  ]
+ },
+ "humming": {
+  "label": "someone humming",
+  "query": "humming",
+  "seconds": 3.0,
+  "stories": [
+   "Winnie-the-Pooh"
+  ]
+ },
+ "waltz": {
+  "label": "ballroom music",
+  "query": "waltz",
+  "seconds": 5.0,
+  "stories": [
+   "Cinderella"
+  ]
+ },
+ "circus": {
+  "label": "circus music",
+  "query": "circus music",
+  "seconds": 5.0,
+  "stories": []
+ },
+ "carousel": {
+  "label": "a carousel",
+  "query": "carousel music",
+  "seconds": 5.0,
+  "stories": []
+ },
+ "magic_wand": {
+  "label": "a magic wand",
+  "query": "magic wand",
+  "seconds": 2.0,
+  "stories": [
+   "Cinderella"
+  ]
+ },
+ "magic_poof": {
+  "label": "a magic poof",
+  "query": "magic poof",
+  "seconds": 2.0,
+  "stories": [
+   "Aladdin",
+   "Cinderella"
+  ]
+ },
+ "magic_spell": {
+  "label": "a magic spell",
+  "query": "magic spell",
+  "seconds": 3.0,
+  "stories": [
+   "The Sorcerer's Apprentice"
+  ]
+ },
+ "fairy_bells": {
+  "label": "a fairy's tinkling bells",
+  "query": "fairy bells",
+  "seconds": 2.0,
+  "stories": [
+   "Peter Pan"
+  ]
+ },
+ "twinkle": {
+  "label": "twinkling stars",
+  "query": "twinkle",
+  "seconds": 2.5,
+  "stories": [
+   "Twinkle, Twinkle, Little Star"
+  ]
+ },
+ "kiss": {
+  "label": "a kiss",
+  "query": "kiss",
+  "seconds": 1.0,
+  "stories": [
+   "Sleeping Beauty",
+   "The Frog Prince"
+  ]
+ },
+ "sneeze": {
+  "label": "a sneeze",
+  "query": "sneeze",
+  "seconds": 1.5,
+  "stories": [
+   "The Tale of Peter Rabbit",
+   "Snow White"
+  ]
+ },
+ "cough": {
+  "label": "a cough",
+  "query": "cough",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "hiccup": {
+  "label": "a hiccup",
+  "query": "hiccup",
+  "seconds": 1.0,
+  "stories": []
+ },
+ "gasp": {
+  "label": "a gasp",
+  "query": "gasp",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "laugh": {
+  "label": "a grown-up laughing",
+  "query": "laugh",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "evil_laugh": {
+  "label": "a villain's laugh",
+  "query": "evil laugh",
+  "seconds": 3.0,
+  "stories": [
+   "Snow White"
+  ]
+ },
+ "baby_cry": {
+  "label": "a baby crying",
+  "query": "baby cry",
+  "seconds": 3.0,
+  "stories": [
+   "The Wheels on the Bus"
+  ]
+ },
+ "baby_laugh": {
+  "label": "a baby laughing",
+  "query": "baby laugh",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "cry": {
+  "label": "someone sobbing",
+  "query": "crying sob",
+  "seconds": 3.0,
+  "stories": [
+   "Cinderella",
+   "Goldilocks and the Three Bears"
+  ]
+ },
+ "shh": {
+  "label": "someone saying shh",
+  "query": "shh",
+  "seconds": 1.5,
+  "stories": [
+   "The Wheels on the Bus"
+  ]
+ },
+ "hooray": {
+  "label": "children shouting hooray",
+  "query": "yay",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "clap": {
+  "label": "hands clapping",
+  "query": "clapping hands",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "whistle": {
+  "label": "a loud whistle",
+  "query": "whistle",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "ho_ho_ho": {
+  "label": "Santa laughing ho ho ho",
+  "query": "ho ho ho",
+  "seconds": 3.0,
+  "stories": [
+   "The Night Before Christmas"
+  ]
+ },
+ "heartbeat": {
+  "label": "a heartbeat",
+  "query": "heartbeat",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "blow_candle": {
+  "label": "blowing out a candle",
+  "query": "blow candle",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "teeth": {
+  "label": "teeth chattering",
+  "query": "teeth chattering",
+  "seconds": 2.0,
+  "stories": [
+   "Where the Wild Things Are"
+  ]
+ },
+ "train": {
+  "label": "a steam train chugging",
+  "query": "steam train",
+  "seconds": 5.0,
+  "stories": [
+   "The Little Engine That Could"
+  ]
+ },
+ "train_whistle": {
+  "label": "a train whistle",
+  "query": "train whistle",
+  "seconds": 3.0,
+  "stories": [
+   "The Little Engine That Could"
+  ]
+ },
+ "car_horn": {
+  "label": "a car horn",
+  "query": "car horn",
+  "seconds": 1.5,
+  "stories": [
+   "The Wind in the Willows",
+   "The Wheels on the Bus"
+  ]
+ },
+ "car_start": {
+  "label": "a car starting",
+  "query": "car start",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "old_car": {
+  "label": "an old motor car",
+  "query": "old car",
+  "seconds": 4.0,
+  "stories": [
+   "The Wind in the Willows"
+  ]
+ },
+ "wipers": {
+  "label": "windscreen wipers",
+  "query": "windshield wipers",
+  "seconds": 3.0,
+  "stories": [
+   "The Wheels on the Bus"
+  ]
+ },
+ "bus_door": {
+  "label": "bus doors opening",
+  "query": "bus door",
+  "seconds": 2.5,
+  "stories": [
+   "The Wheels on the Bus"
+  ]
+ },
+ "bicycle_bell": {
+  "label": "a bicycle bell",
+  "query": "bicycle bell",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "fire_engine": {
+  "label": "a fire engine siren",
+  "query": "fire truck siren",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "tractor": {
+  "label": "a tractor",
+  "query": "tractor",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "digger": {
+  "label": "a digger",
+  "query": "excavator",
+  "seconds": 4.0,
+  "stories": [
+   "Mike Mulligan and His Steam Shovel"
+  ]
+ },
+ "airplane": {
+  "label": "an aeroplane",
+  "query": "airplane",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "helicopter": {
+  "label": "a helicopter",
+  "query": "helicopter",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "rocket": {
+  "label": "a rocket launching",
+  "query": "rocket launch",
+  "seconds": 5.0,
+  "stories": []
+ },
+ "robot": {
+  "label": "a robot beeping",
+  "query": "robot beep",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "carriage": {
+  "label": "a horse and carriage",
+  "query": "horse carriage",
+  "seconds": 4.0,
+  "stories": [
+   "Cinderella"
+  ]
+ },
+ "cart": {
+  "label": "a wooden cart rolling",
+  "query": "wooden cart",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "squeaky_wheel": {
+  "label": "a squeaky wheel",
+  "query": "squeaky wheel",
+  "seconds": 2.5,
+  "stories": []
+ },
+ "rusty_squeak": {
+  "label": "a rusty hinge squeaking",
+  "query": "rusty squeak",
+  "seconds": 2.0,
+  "stories": [
+   "The Wizard of Oz"
+  ]
+ },
+ "letterbox": {
+  "label": "a letter dropping through the letterbox",
+  "query": "letterbox",
+  "seconds": 2.0,
+  "stories": []
+ },
+ "telephone": {
+  "label": "an old telephone ringing",
+  "query": "old telephone ring",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "fireworks": {
+  "label": "fireworks",
+  "query": "fireworks",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "party_horn": {
+  "label": "a party horn",
+  "query": "party horn",
+  "seconds": 1.5,
+  "stories": []
+ },
+ "workshop": {
+  "label": "a busy workshop",
+  "query": "workshop tools",
+  "seconds": 4.0,
+  "stories": [
+   "The Elves and the Shoemaker",
+   "Pinocchio"
+  ]
+ },
+ "water_mill": {
+  "label": "a mill wheel turning",
+  "query": "water mill",
+  "seconds": 4.0,
+  "stories": [
+   "The Little Red Hen"
+  ]
+ },
+ "swing": {
+  "label": "a swing creaking",
+  "query": "swing creak",
+  "seconds": 3.0,
+  "stories": []
+ },
+ "playground": {
+  "label": "children playing",
+  "query": "children playground",
+  "seconds": 4.0,
+  "stories": []
+ },
+ "marching": {
+  "label": "marching feet",
+  "query": "marching",
+  "seconds": 4.0,
+  "stories": [
+   "The Grand Old Duke of York"
+  ]
+ },
+ "rattle": {
+  "label": "a baby's rattle",
+  "query": "baby rattle",
+  "seconds": 2.0,
+  "stories": []
+ },
+ "squeaky_toy": {
+  "label": "a squeaky toy",
+  "query": "squeaky toy",
+  "seconds": 1.5,
+  "stories": []
  }
 }
