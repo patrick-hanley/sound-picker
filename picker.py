@@ -72,8 +72,8 @@ def prepare(raw: bytes, seconds: float) -> np.ndarray:
         x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
     keep = int(round(seconds * SR))
     if len(x) > keep:
-        env = np.convolve(x * x, np.ones(keep, np.float32), mode="valid")
-        start = int(np.argmax(env))
+        energy = np.concatenate([[0.0], np.cumsum(x.astype(np.float64) ** 2)])   # running sum: fast on long recordings
+        start = int(np.argmax(energy[keep:] - energy[:-keep]))
         x = x[start:start + keep]
     x = x.copy()
     fade = min(int(0.03 * SR), len(x) // 4)
