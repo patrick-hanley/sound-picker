@@ -143,6 +143,7 @@ function render() {
     const max = round.max_seconds, min = Math.min(1, max);
     html += `<p class="result">It was: ${esc(label(round.answer))}. ${right ? "You guessed it." : `You said: ${esc(label(guess))}.`}</p>
       <p class="meta">${esc(round.title)} by ${esc(round.author)}</p>
+      ${round.stories.length ? `<p class="meta">Heard in: ${round.stories.map(esc).join("; ")}</p>` : ""}
       <div class="slider"><label for="len">Length <output id="lenout">${seconds.toFixed(1)} s</output></label>
         <input type="range" id="len" min="${min}" max="${max}" step="0.5" value="${Math.min(seconds, max)}"></div>
       <div class="row"><button class="primary" id="keep">Keep<small>K</small></button>

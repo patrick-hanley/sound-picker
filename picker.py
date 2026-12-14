@@ -26,16 +26,16 @@ SR = 16000
 UA = {"User-Agent": "Mozilla/5.0 (sound-picker)"}
 VERDICTS = ("keep", "bad", "skip")
 MIN_S, MAX_S = 0.5, 10.0
-CANDIDATES_PER_NAME = 8
+MAX_PAGES = 5
 SEARCH_PAUSE_S = 0.5
 
 
 # ---- Freesound ---------------------------------------------------------------------------------
 
-def search(query: str) -> list[dict]:
-    """CC0 results from the Freesound search page, most downloaded first."""
+def search(query: str, page: int = 1) -> list[dict]:
+    """One page of CC0 results from the Freesound search page, most downloaded first."""
     url = "https://freesound.org/search/?" + urllib.parse.urlencode(
-        {"q": query, "f": 'license:"Creative Commons 0"', "s": "Downloads"})
+        {"q": query, "f": 'license:"Creative Commons 0"', "s": "Downloads", "page": page})
     page = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read().decode("utf8", "replace")
     out = []
     for block in re.findall(r'<div\s+class="bw-player"(.*?)>', page, re.S):
@@ -141,6 +141,7 @@ class Picker:
         self.dl_dir = self.root / "data" / "downloads"
         self.wav_dir = self.root / "library"
         self._last_search = 0.0
+        self._fetch_lock = threading.Lock()   # one search-and-save of candidates.json at a time
         self._lock = threading.Lock()   # one writer of library.json / sounds.json at a time
         for d in (self.cands_path.parent, self.dl_dir, self.wav_dir):
             d.mkdir(parents=True, exist_ok=True)
@@ -161,33 +162,59 @@ class Picker:
     def wav_path(self, name: str, id: str) -> Path:
         return self.wav_dir / f"{name}-{id}.wav"
 
-    # candidates
-    def candidates(self, name: str) -> list[dict]:
-        """Cached search results for a name; searches (and caches) the first time. Raises if the search fails."""
-        cache = self._load(self.cands_path)
-        if name in cache:
-            return cache[name]
-        wait = SEARCH_PAUSE_S - (time.monotonic() - self._last_search)
-        if wait > 0:
-            self.sleep(wait)
-        try:
-            results = self.search_fn(self.sounds()[name]["query"])
-        finally:
-            self._last_search = time.monotonic()
-        good = [r for r in results if 0.5 <= r["duration"] <= 30]
-        good.sort(key=lambda r: -r["downloads"])
-        cache = self._load(self.cands_path)
-        cache[name] = good[:CANDIDATES_PER_NAME]
-        self._save(self.cands_path, cache)
-        return cache[name]
+    # candidates: {name: {"query", "page" (pages fetched, 0 = none), "more", "items"}}
+    def fetch_more(self, name: str) -> int:
+        """Fetch the next page of results for a name and append the new items. Returns how many were added.
+
+        A changed query in sounds.json starts again at page 1 and keeps the existing items.
+        A failed search raises and leaves the record unchanged."""
+        with self._fetch_lock:
+            query = self.sounds()[name]["query"]
+            cache = self._load(self.cands_path)
+            rec = cache.get(name) or {"query": query, "page": 0, "more": True, "items": []}
+            if rec["query"] != query:
+                rec = {"query": query, "page": 0, "more": True, "items": rec["items"]}
+            if not rec["more"]:
+                return 0
+            wait = SEARCH_PAUSE_S - (time.monotonic() - self._last_search)
+            if wait > 0:
+                self.sleep(wait)
+            try:
+                raw = self.search_fn(query, rec["page"] + 1)
+            finally:
+                self._last_search = time.monotonic()
+            taken = {c["id"] for r in cache.values() for c in r["items"]}
+            new = []
+            for r in raw:
+                if 0.5 <= r["duration"] <= 30 and r["id"] not in taken:
+                    taken.add(r["id"])
+                    new.append(r)
+            rec["items"] = [*rec["items"], *new]
+            rec["page"] += 1
+            rec["more"] = bool(raw) and rec["page"] < MAX_PAGES
+            cache[name] = rec
+            self._save(self.cands_path, cache)
+            return len(new)
 
     def find_candidate(self, id: str) -> tuple[str, dict] | None:
         """The first (name, candidate) with this id in the cache."""
-        for name, cands in self._load(self.cands_path).items():
-            for c in cands:
+        for name, rec in self._load(self.cands_path).items():
+            for c in rec["items"]:
                 if c["id"] == id:
                     return name, c
         return None
+
+    def _first_unjudged(self, name: str, lib: dict) -> dict | None:
+        """The name's first unjudged item, fetching further pages while there is none and more exist."""
+        while True:
+            rec = self._load(self.cands_path).get(name)
+            more = rec is None or rec["more"] or rec["query"] != self.sounds()[name]["query"]
+            for c in rec["items"] if rec else []:
+                if c["id"] not in lib:
+                    return c
+            if not more:
+                return None
+            self.fetch_more(name)
 
     # next
     def _left(self, sounds: dict, lib: dict) -> int:
@@ -202,19 +229,15 @@ class Picker:
         names.sort(key=lambda n: n in kept)   # sounds with no pick yet come first; a sound can have several picks
         for name in names:
             try:
-                cands = self.candidates(name)
+                c = self._first_unjudged(name, lib)
             except Exception:  # noqa: BLE001 - a failed search just means try another name
                 continue
-            for c in cands:
-                if c["id"] in lib:
-                    continue
-                owner = self.find_candidate(c["id"])
-                if owner and owner[0] != name:
-                    continue
+            if c:
                 return {"id": c["id"], "answer": name, "choices": make_choices(name, sounds, self.rng),
                         "seconds": min(sounds[name]["seconds"], c["duration"], MAX_S),
                         "max_seconds": min(MAX_S, c["duration"]),
-                        "title": c["title"], "author": c["author"], "left": self._left(sounds, lib)}
+                        "title": c["title"], "author": c["author"], "left": self._left(sounds, lib),
+                        "stories": sounds[name].get("stories", [])}
         return {"done": True}
 
     # audio

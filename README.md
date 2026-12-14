@@ -13,8 +13,8 @@ Keys: 1-4 answer, B bad, Space replay, K keep, S skip. Tests: `.venv/bin/pytest 
 
 ## Data files
 
-- `sounds.json`: the wanted list, `name -> {label, query, seconds}`. Add more from the page.
-- `data/candidates.json`: cached Freesound search results per name (searched lazily, first time a name is needed).
+- `sounds.json`: the wanted list, `name -> {label, query, seconds}`, plus an optional `stories` list (shown after the guess as "Heard in"). Add more from the page.
+- `data/candidates.json`: `name -> {query, page, more, items}`. Freesound results are fetched a page at a time, only when every item of a name is judged (up to 5 pages). `python prefetch.py` fetches page 1 for every sound with no record yet.
 - `library.json`: the database, one record per judged recording, keyed by Freesound id, with `verdict` of `keep`, `bad` or `skip`, the guess, length, and credit.
 - `library/<name>-<id>.wav`: exists only for `keep` records. 16 kHz mono PCM16, exactly what you heard when you kept it.
 
