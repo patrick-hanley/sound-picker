@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T22:07:04Z",
+  "title": "Design System: Who's That on My Bridge?",
+  "extensions": {
+    "colorMeta": {
+      "lamp": {
+        "role": "primary",
+        "displayName": "Lamp Yellow",
+        "canonical": "#ffd77a",
+        "tonalRamp": [
+          "#110a00",
+          "#302302",
+          "#533f04",
+          "#795d07",
+          "#a27c0f",
+          "#c0a158",
+          "#dfc790",
+          "#feedc7"
+        ]
+      },
+      "rust": {
+        "role": "secondary",
+        "displayName": "Rust",
+        "canonical": "#8a2f16",
+        "tonalRamp": [
+          "#1c0200",
+          "#470e01",
+          "#771e02",
+          "#9d4028",
+          "#c36349",
+          "#df8c76",
+          "#f9b7a5",
+          "#ffe9e3"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night Violet",
+        "canonical": "#2a2347",
+        "tonalRamp": [
+          "#0b081a",
+          "#25203c",
+          "#423c62",
+          "#615b84",
+          "#827ca7",
+          "#a4a0c5",
+          "#c8c5e2",
+          "#eeecff"
+        ]
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep Violet",
+        "canonical": "#1d1736",
+        "tonalRamp": [
+          "#0b0819",
+          "#25213a",
+          "#413d5f",
+          "#605c80",
+          "#817da3",
+          "#a4a0c2",
+          "#c8c6e0",
+          "#eeecff"
+        ]
+      },
+      "moon": {
+        "role": "neutral",
+        "displayName": "Moon White",
+        "canonical": "#e4ebf6",
+        "tonalRamp": [
+          "#090b0f",
+          "#21252c",
+          "#3d424b",
+          "#5c626b",
+          "#7c838d",
+          "#a0a5ae",
+          "#c5c9d0",
+          "#eceff3"
+        ]
+      },
+      "pale-lilac": {
+        "role": "neutral",
+        "displayName": "Pale Lilac",
+        "canonical": "#d8d0ea",
+        "tonalRamp": [
+          "#0c0913",
+          "#272231",
+          "#453e53",
+          "#645d73",
+          "#857e96",
+          "#a7a1b6",
+          "#cbc6d6",
+          "#f0ecf8"
+        ]
+      },
+      "lilac": {
+        "role": "neutral",
+        "displayName": "Lilac",
+        "canonical": "#c3b9de",
+        "tonalRamp": [
+          "#0d0817",
+          "#272037",
+          "#453c5a",
+          "#645b7c",
+          "#867c9e",
+          "#a8a0bd",
+          "#cbc5dd",
+          "#f0ecfc"
+        ]
+      },
+      "plank-cream": {
+        "role": "neutral",
+        "displayName": "Plank Cream",
+        "canonical": "#fff3d6",
+        "tonalRamp": [
+          "#0f0a02",
+          "#2b2412",
+          "#4b4129",
+          "#6b6047",
+          "#8c8167",
+          "#aea48e",
+          "#d0c9b7",
+          "#f3eee2"
+        ]
+      },
+      "title-cream": {
+        "role": "neutral",
+        "displayName": "Title Cream",
+        "canonical": "#fff6dc",
+        "tonalRamp": [
+          "#0e0b03",
+          "#2a2515",
+          "#49412c",
+          "#69614a",
+          "#8a826b",
+          "#aca591",
+          "#cec9b9",
+          "#f2eee3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Violet Ink",
+        "canonical": "#2a1f45",
+        "tonalRamp": [
+          "#0d071b",
+          "#271f3d",
+          "#453a62",
+          "#645985",
+          "#857aa8",
+          "#a79fc5",
+          "#cac4e3",
+          "#efebfe"
+        ]
+      },
+      "dusk-rose": {
+        "role": "neutral",
+        "displayName": "Dusk Rose",
+        "canonical": "#b79bbd",
+        "tonalRamp": [
+          "#120614",
+          "#2f1d33",
+          "#503855",
+          "#705776",
+          "#927798",
+          "#b39cb8",
+          "#d4c2d8",
+          "#f6e9f9"
+        ]
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Morning Sky",
+        "canonical": "#c9dfea",
+        "tonalRamp": [
+          "#040d11",
+          "#1a272e",
+          "#33454e",
+          "#51656e",
+          "#728690",
+          "#97a8b1",
+          "#beccd2",
+          "#e7f0f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The game title only, in two bursts."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "The final result."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings below the stage."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The troll's lines and the verdict."
+      },
+      "tile-label": {
+        "displayName": "Tile label",
+        "purpose": "Names on the four pictures."
+      },
+      "plank-label": {
+        "displayName": "Plank label",
+        "purpose": "Words on the main action."
+      },
+      "story-line": {
+        "displayName": "Story line",
+        "purpose": "Tappable sentences of the tale."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanation."
+      },
+      "text-action": {
+        "displayName": "Text action",
+        "purpose": "The second choice beside a plank."
+      },
+      "aside": {
+        "displayName": "Aside",
+        "purpose": "Credits and small instructions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plank",
+        "value": "inset 0 1px 0 rgba(255,236,200,.28), inset 0 -2px 0 rgba(0,0,0,.35), 0 6px 14px -4px rgba(14,8,30,.6)",
+        "property": "box-shadow",
+        "purpose": "a lit top edge, a dark lower edge and a soft fall."
+      },
+      {
+        "name": "kept-board",
+        "value": "inset 0 1px 0 rgba(255,236,200,.5), 0 4px 8px rgba(10,4,28,.5)",
+        "property": "box-shadow",
+        "purpose": "a board still in the bridge."
+      },
+      {
+        "name": "eye",
+        "value": "0 0 0 5px #1d1736, 0 10px 24px rgba(10,4,28,.6)",
+        "property": "box-shadow",
+        "purpose": "a deep violet ring that cuts it out of the four pictures, then a soft fall."
+      },
+      {
+        "name": "cut-out",
+        "value": "drop-shadow(0 18px 16px rgba(42,31,69,.28))",
+        "property": "filter",
+        "purpose": "the toys standing in morning light."
+      },
+      {
+        "name": "title",
+        "value": "0 .03em .16em rgba(20,10,44,.75)",
+        "property": "text-shadow",
+        "purpose": "keeps the title readable on the bare painting."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "The settling curve for state changes, hovers and entrances."
+      },
+      {
+        "name": "ease-drop",
+        "value": "cubic-bezier(.5,0,.9,.6)",
+        "purpose": "A lost board falling away."
+      },
+      {
+        "name": "plank",
+        "value": ".35s",
+        "purpose": "Plank hover and press."
+      },
+      {
+        "name": "state-fade",
+        "value": ".5s",
+        "purpose": "One game state fading into the next."
+      },
+      {
+        "name": "title-land",
+        "value": ".5s",
+        "purpose": "Each burst of the title landing."
+      },
+      {
+        "name": "deal",
+        "value": ".7s, .07s apart",
+        "purpose": "Tiles opening from their centres."
+      },
+      {
+        "name": "reveal",
+        "value": ".75s",
+        "purpose": "A picture growing out of its tile to fill the screen."
+      },
+      {
+        "name": "board-in",
+        "value": ".6s",
+        "purpose": "A kept board swinging into place."
+      },
+      {
+        "name": "board-drop",
+        "value": ".9s",
+        "purpose": "A lost board falling."
+      },
+      {
+        "name": "loudness",
+        "value": "0 to 1, 60 values a second",
+        "purpose": "--lvl on the stage and --roar on the title; drives the paint, the eye and the title. --lvl is 0 under reduced motion, and the title and eye transforms are off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "landscape",
+        "value": "min-aspect-ratio: 1/1"
+      },
+      {
+        "name": "one-column",
+        "value": "max-width: 800px"
+      },
+      {
+        "name": "short",
+        "value": "max-height: 520px"
+      },
+      {
+        "name": "tiny",
+        "value": "max-width: 360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Plank",
+      "kind": "button",
+      "refersTo": "plank",
+      "description": "The one main action of a state, cut from the troll's bark. The texture is docs/art/bark.webp; a plain plum-brown shows if it cannot load.",
+      "html": "<button class=\"ds-plank\">Cross the bridge</button>",
+      "css": ".ds-plank { display:inline-block; border:0; cursor:pointer; font:700 1.7rem/1 var(--voice,\"Grenze Gotisch\",serif); color:#fff3d6; padding:.62em 1.15em .72em; background:linear-gradient(rgba(44,28,44,.72),rgba(34,21,38,.84)),url(art/bark.webp) center/cover #3b2d3f; border-radius:3px 5px 4px 6px/6px 3px 6px 4px; box-shadow:inset 0 1px 0 rgba(255,236,200,.28),inset 0 -2px 0 rgba(0,0,0,.35),0 6px 14px -4px rgba(14,8,30,.6); transition:transform .35s var(--ease,cubic-bezier(.16,1,.3,1)),filter .35s var(--ease,cubic-bezier(.16,1,.3,1)); } .ds-plank:hover { filter:brightness(1.22); transform:translateY(-2px) rotate(-.6deg); } .ds-plank:active { transform:translateY(2px); filter:brightness(.95); } .ds-plank:focus-visible { outline:3px solid var(--lamp,#ffd77a); outline-offset:3px; } @media (prefers-reduced-motion:reduce) { .ds-plank { transition-duration:.01ms; } }"
+    },
+    {
+      "name": "Text Action",
+      "kind": "button",
+      "refersTo": "text-action",
+      "description": "The second choice beside a plank, on dark grounds.",
+      "html": "<div class=\"ds-night\"><button class=\"ds-text-action\">Hear it again</button></div>",
+      "css": ".ds-night { display:inline-block; padding:1rem; background:var(--night,#2a2347); } .ds-text-action { background:none; border:0; cursor:pointer; color:var(--moon,#e4ebf6); font:600 1.25rem/1.2 Grenze,serif; padding:.7em .3em; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.25em; } .ds-text-action:hover { color:var(--lamp,#ffd77a); } .ds-text-action:focus-visible { outline:3px solid var(--lamp,#ffd77a); outline-offset:3px; }"
+    },
+    {
+      "name": "Picture Tile",
+      "kind": "card",
+      "refersTo": "picture-tile",
+      "description": "One of four unframed answers. The picture fills the tile and the label sits on a fade at the outer edge.",
+      "html": "<button class=\"ds-tile\"><i class=\"ds-tile-picture\"></i><span class=\"ds-tile-label\">A goat bleating</span></button>",
+      "css": ".ds-tile { position:relative; overflow:hidden; display:block; width:260px; height:220px; padding:0; border:0; cursor:pointer; text-align:left; background:var(--night,#2a2347); } .ds-tile-picture { position:absolute; inset:0; background:url(thumb/goat.webp) 50% 25%/cover; filter:brightness(.86) saturate(.95); transition:transform .8s var(--ease,cubic-bezier(.16,1,.3,1)),filter .5s; } .ds-tile:hover .ds-tile-picture,.ds-tile:focus-visible .ds-tile-picture { transform:scale(1.05); filter:none; } .ds-tile-label { position:absolute; left:0; right:0; bottom:0; padding:2.6rem .9rem .7rem; font:700 clamp(1.4rem,3vw,2.1rem)/1 var(--voice,\"Grenze Gotisch\",serif); color:#fff6dc; background:linear-gradient(transparent,rgba(24,16,44,.88)); } .ds-tile:focus-visible { outline:0; } .ds-tile:focus-visible::after { content:\"\"; position:absolute; inset:0; border:5px solid var(--lamp,#ffd77a); box-shadow:inset 0 0 0 3px var(--deep,#1d1736); } @media (prefers-reduced-motion:reduce) { .ds-tile-picture { transition-duration:.01ms; } }"
+    },
+    {
+      "name": "The Eye",
+      "kind": "custom",
+      "refersTo": "eye",
+      "description": "Replays the noise. In the game --lvl is the loudness of the sound, 0 to 1; here it rests at 0.",
+      "html": "<button class=\"ds-eye\" aria-label=\"Hear the noise again\"></button>",
+      "css": ".ds-eye { width:clamp(104px,15vmin,150px); aspect-ratio:1; margin:8px; padding:0; border:0; border-radius:50%; cursor:pointer; background:url(art/eye.webp) center/cover #ffd77a; filter:brightness(calc(.8 + var(--lvl,0)*.65)) saturate(1.5); transform:scale(calc(1 + var(--lvl,0)*.16)); box-shadow:0 0 0 5px var(--deep,#1d1736),0 10px 24px rgba(10,4,28,.6); } .ds-eye:focus-visible { outline:3px solid var(--lamp,#ffd77a); outline-offset:3px; } @media (prefers-reduced-motion:reduce) { .ds-eye { transform:none; } }"
+    },
+    {
+      "name": "The Bridge",
+      "kind": "nav",
+      "refersTo": "board",
+      "description": "Progress through ten noises: kept, lost, current and not yet crossed.",
+      "html": "<ol class=\"ds-bridge\" aria-label=\"The bridge\"><li class=\"ds-safe\"></li><li class=\"ds-gone\"></li><li class=\"ds-safe\"></li><li class=\"ds-now\"></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>",
+      "css": ".ds-bridge { display:flex; gap:3px; list-style:none; margin:0; padding:.8rem .8rem 2rem; perspective:500px; background:var(--deep,#1d1736); } .ds-bridge li { flex:1; height:2.8rem; border-radius:2px 3px; background:rgba(195,185,222,.24); } .ds-bridge .ds-now { background:rgba(255,215,122,.42); } .ds-bridge .ds-safe { background:linear-gradient(rgba(176,122,72,.5),rgba(112,70,48,.72)),url(art/bark.webp) center/420px 100% #3b2d3f; box-shadow:inset 0 1px 0 rgba(255,236,200,.5),0 4px 8px rgba(10,4,28,.5); animation:ds-board .6s var(--ease,cubic-bezier(.16,1,.3,1)); } .ds-bridge .ds-gone { background:linear-gradient(rgba(44,28,44,.7),rgba(34,21,38,.8)),url(art/bark.webp) center/420px 100% #3b2d3f; animation:ds-drop .9s cubic-bezier(.5,0,.9,.6) forwards; } @keyframes ds-board { from { transform:translateY(-120%) rotateX(80deg); } } @keyframes ds-drop { to { transform:translateY(60%) rotate(24deg) scale(.6); opacity:.28; } } @media (prefers-reduced-motion:reduce) { .ds-bridge li { animation-duration:.01ms !important; } }"
+    },
+    {
+      "name": "Story Line",
+      "kind": "button",
+      "refersTo": "story-line",
+      "description": "A sentence of the tale that plays its noise. The second one is shown while sounding.",
+      "html": "<div class=\"ds-story\"><button>Once upon a time there were three billy goats, and their name was Gruff.</button><button class=\"ds-on\">Under the bridge lived a great ugly troll, with eyes as big as saucers.</button></div>",
+      "css": ".ds-story { padding:1rem; background:var(--sky,#c9dfea); color:var(--ink,#2a1f45); } .ds-story button { display:block; width:100%; text-align:left; text-wrap:balance; background:none; border:0; border-top:1px solid rgba(42,31,69,.28); color:inherit; cursor:pointer; font:500 1.45rem/1.3 var(--voice,\"Grenze Gotisch\",serif); padding:.65rem 0; transition:color .3s,padding .4s var(--ease,cubic-bezier(.16,1,.3,1)); } .ds-story button:last-child { border-bottom:1px solid rgba(42,31,69,.28); } .ds-story button:hover { padding-left:.5rem; } .ds-story .ds-on { color:#8a2f16; padding-left:.5rem; } .ds-story button:focus-visible { outline:3px solid var(--ink,#2a1f45); outline-offset:3px; } @media (prefers-reduced-motion:reduce) { .ds-story button { transition-duration:.01ms; } }"
+    },
+    {
+      "name": "Toy Label",
+      "kind": "chip",
+      "refersTo": "toy-label",
+      "description": "The name at the foot of a photographed toy; the whole toy is the target in the game.",
+      "html": "<button class=\"ds-toy\"><span>Penny</span></button>",
+      "css": ".ds-toy { background:none; border:0; padding:.5rem; border-radius:1rem; cursor:pointer; } .ds-toy span { display:block; font:700 1.5rem/1 var(--voice,\"Grenze Gotisch\",serif); color:#fff3d6; background:var(--ink,#2a1f45); padding:.35em .7em .45em; border-radius:3px 5px 4px 6px; transition:background .3s; } .ds-toy:hover span { background:#8a2f16; } .ds-toy:focus-visible { outline:3px solid var(--ink,#2a1f45); outline-offset:3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Picture Book",
+    "overview": "Old paintings fill the screen edge to edge, and sound moves the paint. The interface is made from things already in the picture: the controls are planks of the troll's own bark, the replay button is his eye, and progress is a bridge that keeps or loses its boards. Type is large, blackletter-flavoured and spoken in character.\n\nThe page is one night. It opens on a pale moonlit hill, falls to violet dusk when the troll wakes, stays dark through the game and the wall of pictures, then rises through dusk rose to a clear sky-blue morning where the toys are. Colour follows that clock: light words on dark grounds at night, violet ink on pale grounds at moonrise and morning.\n\nThe paintings come from many hands and centuries, in full colour and in black and white. The violet grounds, the thin seams and the two related typefaces hold them together; the pictures themselves are never recoloured into a matching set.",
+    "keyCharacteristics": [
+      "Full-bleed, unframed paintings, with words laid over a fade at the edge.",
+      "One yellow light: the troll's eye, echoed sparingly in the interface.",
+      "Controls cut from the painting's own bark, with slightly uneven corners.",
+      "Movement driven by the measured loudness of the sound that is playing.",
+      "Two related typefaces: a carved one for the troll and the tale, a plain one for explanation."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Yellow is light, never paint. It marks what is lit (the score, the current board, focus, a hovered text action) and never fills a button or a panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Clock Rule",
+        "body": "Moon white, pale lilac and the creams belong to night grounds; violet ink belongs to pale ones. Text changes with the hour of the section it sits in, and the sunrise gradient finishes its dark part before any text begins.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Grenze Gotisch is for anything spoken, carved or told: the title, the troll, headings, planks, tile names, story lines. Grenze is for people explaining things: instructions, credits, paragraphs and text actions.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every label is written as a person would say it. No all-caps, no tracked-out lettering; the large sizes are tightened slightly instead.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fade, Not Card Rule",
+        "body": "Words over a painting sit on a fade that comes from the screen edge. They never sit in a box.",
+        "section": "elevation & depth"
+      },
+      {
+        "name": "The Unframed Rule",
+        "body": "A painting gets no frame, rounded corner or shadow. Where a picture ends before the screen does, its own colours continue, dim and out of focus.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Sound Moves Paint Rule",
+        "body": "A painting moves because it is heard. Its movement is scaled by the measured loudness of the sound, so silence is stillness. The one exception is the sleeping troll's brief peek.",
+        "section": "components"
+      },
+      {
+        "name": "The Quiet Rule",
+        "body": "When reduced motion is asked for, paintings hold still and entrances are instant; nothing is lost but the movement. Lightning swells and fades for everyone and never strobes.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do let paintings run to the screen edge, and keep a 4px seam where pictures meet.",
+      "Do keep each picture's own colours, including black-and-white engravings.",
+      "Do cut new main actions from the bark texture, with the uneven plank corners, and give each state one plank.",
+      "Do use violet ink for text and focus rings on pale grounds.",
+      "Do tie any new movement in a painting to loudness, starting from the source of the sound.",
+      "Do name the artist, title and year beside a revealed picture."
+    ],
+    "donts": [
+      "Don't put a frame, rounded corner or shadow on a painting.",
+      "Don't fill a button or panel with lamp yellow.",
+      "Don't put reading text on a painting without an edge fade; only the title goes bare, on its soft shadow.",
+      "Don't use a lamp yellow focus ring on a pale ground.",
+      "Don't set labels in all-caps or tracked-out lettering.",
+      "Don't flash or strobe a picture."
+    ]
+  }
+}
