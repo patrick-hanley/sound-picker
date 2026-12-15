@@ -72,7 +72,7 @@ function picture(src) {
 }
 
 const wide = () => innerWidth > innerHeight;
-const HILL = () => ({ troll: 1, src: [.503, .74], focus: [.52, wide() ? .30 : .5] });
+const HILL = () => ({ troll: 1, src: [.503, .74], focus: [.52, wide() ? .25 : .5] });
 const FACE = () => [.52, wide() ? .635 : .5];
 const target = { night: 0, eye: 0, focus: null };   // what the troll is easing towards
 let peek = 0;

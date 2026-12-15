@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 site/art-src/
 .impeccable/review/
+docs/**/*.webp.json
+docs/*.jpg.json

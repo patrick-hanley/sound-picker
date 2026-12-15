@@ -17,6 +17,6 @@ STORY: Cross the bridge, wake the troll, name ten noises to get past him, hear t
 
 FIRST VIEWPORT: Forest Troll (1906) fills the screen edge to edge, eye shut, so it reads as a wooded hill under a moon. One short line low on the hill and one button, "Cross the bridge". On tap: creaks, the eye opens, the painted mouth opens in time with a real roar, dusk falls, and the title lands in two bursts at the largest size the screen holds.
 
-FORM: Living picture book, first on the list, chosen by the user on Dec 15 2026. Signature interaction: sound drives paint; every picture moves from the point its sound comes from. seed: none (unavailable)
+FORM: Living picture book, first on the list, chosen by the user on Dec 15 2026. Signature interaction: sound drives paint; every picture moves from the point its sound comes from. seed: none (roll skipped: the user pinned the direction)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
