@@ -2,3 +2,5 @@
 data/downloads/
 __pycache__/
 .pytest_cache/
+site/art-src/
+.impeccable/review/

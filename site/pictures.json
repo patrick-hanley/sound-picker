@@ -1,0 +1,793 @@
+{
+ "wolf": {
+  "label": "a wolf howling",
+  "sound": "380156",
+  "title": "Little Red Riding Hood",
+  "artist": "Gustave Doré",
+  "year": "about 1862",
+  "src": [
+   0.27,
+   0.78
+  ],
+  "radius": 0.22,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0.1,
+   0.72,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Gustave_Dore_-_Little_Red_Riding_Hood.jpg",
+  "licence": "Public domain"
+ },
+ "cat": {
+  "label": "a cat meowing",
+  "sound": "110011",
+  "title": "Puss in Boots",
+  "artist": "Gustave Doré",
+  "year": "1867",
+  "src": [
+   0.38,
+   0.31
+  ],
+  "radius": 0.13,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.08,
+   0.05,
+   0.8,
+   0.72
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Puss_in_Boots_(136548352).jpg",
+  "licence": "Public domain"
+ },
+ "frog": {
+  "label": "a frog croaking",
+  "sound": "391520",
+  "title": "Do Animals Have Souls?",
+  "artist": "Theodor Kittelsen",
+  "year": "about 1894",
+  "src": [
+   0.385,
+   0.67
+  ],
+  "radius": 0.27,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.1,
+   0.12,
+   1,
+   0.95
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Har_dyrene_sjael_-_Do_animals_have_souls_-_cover-1894.jpg",
+  "licence": "Public domain",
+  "look": [
+   0.5,
+   0.42
+  ]
+ },
+ "goat": {
+  "label": "a goat bleating",
+  "sound": "581240",
+  "title": "What Happened Then Stories",
+  "artist": "unknown illustrator",
+  "year": "1918",
+  "src": [
+   0.57,
+   0.4
+  ],
+  "radius": 0.12,
+  "fx": "speak",
+  "crop": [
+   0.02,
+   0.02,
+   0.97,
+   0.98
+  ],
+  "thumb": [
+   0.05,
+   0.15,
+   1,
+   0.85
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:What_happened_then_stories_(1918)_(14749696621).jpg",
+  "licence": "No restrictions"
+ },
+ "troll": {
+  "label": "a troll roaring",
+  "sound": "444445",
+  "title": "Three Billy Goats Gruff, from Christmas Fireside Stories",
+  "artist": "illustrator of Asbjørnsen's tales",
+  "year": "1800s",
+  "src": [
+   0.42,
+   0.48
+  ],
+  "radius": 0.28,
+  "fx": "speak",
+  "crop": [
+   0.02,
+   0.02,
+   0.97,
+   0.98
+  ],
+  "thumb": [
+   0,
+   0.1,
+   1,
+   0.95
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Three_Billie_Goats-Christmas_Fireside_Stories-157.jpg",
+  "licence": "Public domain"
+ },
+ "pig": {
+  "label": "a pig oinking",
+  "sound": "442906",
+  "title": "The Story of the Three Little Pigs",
+  "artist": "L. Leslie Brooke",
+  "year": "1905",
+  "src": [
+   0.44,
+   0.4
+  ],
+  "radius": 0.16,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.05,
+   0.08,
+   1,
+   0.8
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Three_little_pigs_and_mother_sow_-_Project_Gutenberg_eText_15661.jpg",
+  "licence": "Public domain"
+ },
+ "stream": {
+  "label": "a stream running",
+  "sound": "846435",
+  "title": "The Frog Prince",
+  "artist": "Walter Crane",
+  "year": "1874",
+  "src": [
+   0.2,
+   0.6
+  ],
+  "radius": 0.2,
+  "fx": "ring",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0,
+   0.8,
+   0.8
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Walter_Crane_The_Frog_Prince.jpg",
+  "licence": "Public domain"
+ },
+ "ghost_moan": {
+  "label": "a ghost moaning",
+  "sound": "175944",
+  "title": "Marley's Ghost, from A Christmas Carol",
+  "artist": "John Leech",
+  "year": "1843",
+  "src": [
+   0.8,
+   0.36
+  ],
+  "radius": 0.22,
+  "fx": "sway",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.3,
+   0.1,
+   1,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Marley%27s_Ghost-John_Leech,_1843_(cropped_1).jpg",
+  "licence": "Public domain"
+ },
+ "clock": {
+  "label": "a clock ticking",
+  "sound": "412751",
+  "title": "The White Rabbit, from The Nursery Alice",
+  "artist": "John Tenniel",
+  "year": "1890",
+  "src": [
+   0.27,
+   0.37
+  ],
+  "radius": 0.1,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   0.93
+  ],
+  "thumb": [
+   0,
+   0.05,
+   1,
+   0.85
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:The_White_Rabbit_(Tenniel)_-_The_Nursery_Alice_(1890)_-_BL.jpg",
+  "licence": "CC0"
+ },
+ "trumpet": {
+  "label": "a trumpet fanfare",
+  "sound": "350428",
+  "title": "The White Rabbit as herald, from Alice's Adventures in Wonderland",
+  "artist": "John Tenniel",
+  "year": "1865",
+  "src": [
+   0.1,
+   0.235
+  ],
+  "radius": 0.14,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0,
+   1,
+   0.75
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_37.png",
+  "licence": "Public domain"
+ },
+ "dino_roar": {
+  "label": "a dinosaur roaring",
+  "sound": "320345",
+  "title": "Tyrannosaurus and Triceratops",
+  "artist": "Charles R. Knight",
+  "year": "about 1928",
+  "src": [
+   0.43,
+   0.27
+  ],
+  "radius": 0.34,
+  "fx": "speak",
+  "crop": [
+   0.27,
+   0,
+   0.86,
+   1
+  ],
+  "thumb": [
+   0.12,
+   0,
+   0.8,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Triceratops_and_Tyrannosaurus_by_Knight.jpg",
+  "licence": "Public domain"
+ },
+ "rooster": {
+  "label": "a rooster crowing",
+  "sound": "200339",
+  "title": "The Bremen Town Musicians",
+  "artist": "Oskar Herrfurth",
+  "year": "before 1934",
+  "src": [
+   0.42,
+   0.055
+  ],
+  "radius": 0.1,
+  "fx": "speak",
+  "crop": [
+   0.03,
+   0.015,
+   0.97,
+   0.94
+  ],
+  "thumb": [
+   0,
+   0,
+   0.62,
+   0.36
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Herrfurth_Bremer_Stadtmusikanten.jpg",
+  "licence": "Public domain"
+ },
+ "monster_laugh": {
+  "label": "a giant laughing",
+  "sound": "337164",
+  "title": "Jack and the Beanstalk",
+  "artist": "Arthur Rackham",
+  "year": "1918",
+  "src": [
+   0.44,
+   0.29
+  ],
+  "radius": 0.12,
+  "fx": "speak",
+  "crop": [
+   0.04,
+   0.02,
+   0.97,
+   0.98
+  ],
+  "thumb": [
+   0.1,
+   0.02,
+   1,
+   0.75
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Jack_and_the_Beanstalk_Giant_-_Project_Gutenberg_eText_17034.jpg",
+  "licence": "Public domain"
+ },
+ "cauldron": {
+  "label": "a cauldron bubbling",
+  "sound": "361540",
+  "title": "The Three Witches from Macbeth",
+  "artist": "Daniel Gardner",
+  "year": "1775",
+  "src": [
+   0.6,
+   0.78
+  ],
+  "radius": 0.18,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.05,
+   0.15,
+   1,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:The_Three_Witches_from_Shakespeares_Macbeth_by_Daniel_Gardner,_1775.jpg",
+  "licence": "Public domain"
+ },
+ "bats": {
+  "label": "a bat flapping",
+  "sound": "546823",
+  "title": "Long-eared bat, from Art Forms in Nature",
+  "artist": "Ernst Haeckel",
+  "year": "1904",
+  "src": [
+   0.5,
+   0.5
+  ],
+  "radius": 0.5,
+  "fx": "flap",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.14,
+   0,
+   0.86,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Chiroptera_Plecotus_auritus_2.jpg",
+  "licence": "Public domain"
+ },
+ "thunder": {
+  "label": "a clap of thunder",
+  "sound": "399656",
+  "title": "The Storm Spirits",
+  "artist": "Evelyn De Morgan",
+  "year": "about 1900",
+  "src": [
+   0.5,
+   0.35
+  ],
+  "radius": 0.3,
+  "fx": "flash",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0,
+   0.75,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:The_Storm_Spirits.jpg",
+  "licence": "Public domain"
+ },
+ "applause": {
+  "label": "children cheering",
+  "sound": "736924",
+  "title": "The Pied Piper of Hamelin",
+  "artist": "Kate Greenaway",
+  "year": "1888",
+  "src": [
+   0.27,
+   0.5
+  ],
+  "radius": 0.36,
+  "fx": "hop",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0.1,
+   0.95,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Pied_Piper_with_Children.jpg",
+  "licence": "Public domain"
+ },
+ "witch_cackle": {
+  "label": "a witch cackling",
+  "sound": "223851",
+  "title": "Gems from Mother Goose",
+  "artist": "unknown illustrator",
+  "year": "1899",
+  "src": [
+   0.25,
+   0.2
+  ],
+  "radius": 0.17,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.05,
+   0,
+   0.75,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Gems_from_Mother_Goose_(1899)_(14566447439).jpg",
+  "licence": "No restrictions"
+ },
+ "owl": {
+  "label": "an owl hooting",
+  "sound": "465697",
+  "title": "Snowy Owl, from The Birds of America",
+  "artist": "John James Audubon",
+  "year": "1827 to 1838",
+  "src": [
+   0.32,
+   0.5
+  ],
+  "radius": 0.14,
+  "fx": "speak",
+  "crop": [
+   0.105,
+   0.07,
+   0.91,
+   0.925
+  ],
+  "thumb": [
+   0,
+   0.1,
+   1,
+   0.85
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:121_Snowy_Owl.jpg",
+  "licence": "Public domain"
+ },
+ "hen": {
+  "label": "a hen clucking",
+  "sound": "456803",
+  "title": "Hen with Twelve Chicks",
+  "artist": "Ben Austrian",
+  "year": "1900",
+  "src": [
+   0.64,
+   0.34
+  ],
+  "radius": 0.18,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.12,
+   0,
+   0.85,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Ben_Austrian_-_Hen_with_Twelve_Chicks_-_1982.2.1_-_Reading_Public_Museum.jpg",
+  "licence": "Public domain"
+ },
+ "sheep": {
+  "label": "a sheep baaing",
+  "sound": "171149",
+  "title": "Idyll with Sheep and Poultry",
+  "artist": "Cornelius van Leemputten",
+  "year": "before 1882",
+  "src": [
+   0.64,
+   0.6
+  ],
+  "radius": 0.14,
+  "fx": "speak",
+  "crop": [
+   0.03,
+   0.01,
+   0.97,
+   0.99
+  ],
+  "thumb": [
+   0.28,
+   0.3,
+   0.9,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Cornelius_van_Leemputten_-_Idylle_with_sheep_and_poultry.jpg",
+  "licence": "Public domain"
+ },
+ "cow": {
+  "label": "a cow mooing",
+  "sound": "163727",
+  "title": "Study of a Cow",
+  "artist": "Rosa Bonheur",
+  "year": "1870s",
+  "src": [
+   0.26,
+   0.46
+  ],
+  "radius": 0.13,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0.2,
+   1,
+   0.95
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Study_of_a_cow_by_Rosa_Bonheur.jpg",
+  "licence": "Public domain"
+ },
+ "donkey": {
+  "label": "a donkey braying",
+  "sound": "560692",
+  "title": "Young Lady with a Donkey on the Beach",
+  "artist": "Albert Roosenboom",
+  "year": "about 1870",
+  "src": [
+   0.2,
+   0.49
+  ],
+  "radius": 0.13,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0.15,
+   0.85,
+   0.85
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Albert_Roosenboom_-_Young_elegant_lady_with_a_donkey_on_the_beach.jpeg",
+  "licence": "Public domain",
+  "look": [
+   0.4,
+   0.3
+  ]
+ },
+ "snore_big": {
+  "label": "somebody snoring",
+  "sound": "432996",
+  "title": "The Land of Cockaigne",
+  "artist": "Pieter Bruegel the Elder",
+  "year": "1567",
+  "src": [
+   0.31,
+   0.57
+  ],
+  "radius": 0.16,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0.35,
+   1,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Land_of_Cockaigne_(detail)_-_WGA3508.jpg",
+  "licence": "Public domain"
+ },
+ "piano": {
+  "label": "a piano playing",
+  "sound": "44353",
+  "title": "Two Young Girls at the Piano",
+  "artist": "Pierre-Auguste Renoir",
+  "year": "1892",
+  "src": [
+   0.7,
+   0.68
+  ],
+  "radius": 0.22,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.05,
+   0.1,
+   1,
+   0.9
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Two_Young_Girls_at_the_Piano_MET_rl1975.1.201.R.jpg",
+  "licence": "CC0"
+ },
+ "drum": {
+  "label": "a drum beating",
+  "sound": "517860",
+  "title": "Drummer Boy",
+  "artist": "Thomas Couture",
+  "year": "1857",
+  "src": [
+   0.67,
+   0.62
+  ],
+  "radius": 0.17,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.08,
+   0.1,
+   1,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Thomas_Couture_-_Drummer_Boy_-_76.23_-_Detroit_Institute_of_Arts.jpg",
+  "licence": "Public domain"
+ },
+ "yawn": {
+  "label": "somebody yawning",
+  "sound": "151240",
+  "title": "Self-Portrait, Yawning",
+  "artist": "Joseph Ducreux",
+  "year": "by 1783",
+  "src": [
+   0.515,
+   0.37
+  ],
+  "radius": 0.11,
+  "fx": "speak",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0,
+   0.02,
+   1,
+   0.8
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Self-Portrait,_Yawning_-_71.PA.56_-_J._Paul_Getty_Museum.jpg",
+  "licence": "Public domain"
+ },
+ "dog": {
+  "label": "a dog barking",
+  "sound": "180977",
+  "title": "Lion: A Newfoundland Dog",
+  "artist": "Edwin Landseer",
+  "year": "1824",
+  "src": [
+   0.3,
+   0.27
+  ],
+  "radius": 0.17,
+  "fx": "speak",
+  "crop": [
+   0.02,
+   0.05,
+   0.98,
+   0.97
+  ],
+  "thumb": [
+   0.08,
+   0,
+   0.8,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Landseer,_Edwin_Henry_(Sir,_RA)_-_Lion-_A_Newfoundland_Dog_-_Google_Art_Project.jpg",
+  "licence": "Public domain"
+ },
+ "big_splash": {
+  "label": "a big splash",
+  "sound": "442773",
+  "title": "The Water Sprite",
+  "artist": "Theodor Kittelsen",
+  "year": "1904",
+  "src": [
+   0.5,
+   0.31
+  ],
+  "radius": 0.3,
+  "fx": "ring",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "thumb": [
+   0.12,
+   0,
+   0.88,
+   1
+  ],
+  "page": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_The_Water_Sprite_-_NG.M.00863_(113357)_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+  "licence": "Public domain"
+ }
+}

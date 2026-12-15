@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who's That on My Bridge?</title>
+<meta name="description" content="A hundred-year-old troll is asleep by the bridge. Name ten noises and he might let you past.">
+<meta name="theme-color" content="#2a2347">
+<link rel="canonical" href="https://patrick-hanley.github.io/sound-picker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who's That on My Bridge?">
+<meta property="og:description" content="A hundred-year-old troll is asleep by the bridge. Name ten noises and he might let you past. Sound on.">
+<meta property="og:url" content="https://patrick-hanley.github.io/sound-picker/">
+<meta property="og:image" content="https://patrick-hanley.github.io/sound-picker/share.jpg">
+<meta property="og:image:alt" content="Theodor Kittelsen's Forest Troll, roaring, with one bright eye">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/eye.webp">
+<link rel="preload" href="fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/asleep.webp" as="image">
+<link rel="modulepreload" href="game.js">
+<link rel="modulepreload" href="alive.js">
+<link rel="modulepreload" href="deck.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="stage" data-state="asleep" aria-label="The game">
+    <img id="still" src="art/asleep.webp" alt="" width="900" height="1296">
+    <canvas id="paint" aria-hidden="true"></canvas>
+
+    <h1 id="title"><span>Who&rsquo;s that</span> <span>on&nbsp;my bridge?</span></h1>
+
+    <div class="words" id="asleep">
+      <p class="big">A quiet hill. An&nbsp;old bridge. Nobody home.</p>
+      <button class="plank" id="cross" onclick="this.dataset.early=1">Cross the bridge</button>
+      <p class="aside">Turn your sound on.</p>
+    </div>
+
+    <div class="words" id="greeting">
+      <p class="big">Ten noises. Name them and I might let you&nbsp;past.</p>
+      <button class="plank" id="begin">Go on, then</button>
+    </div>
+
+    <div id="round">
+      <div id="tiles" role="group" aria-label="Which picture made that noise?"></div>
+      <button id="eye" aria-label="Hear the noise again"><img src="art/eye.webp" alt="" width="256" height="256"></button>
+    </div>
+
+    <div class="words" id="reveal" tabindex="-1">
+      <p class="big" id="verdict"></p>
+      <p class="aside" id="credit"></p>
+      <div class="row"><button class="plank" id="next">Next noise</button><button class="plain" id="again">Hear it again</button></div>
+    </div>
+
+    <div class="words" id="ended" tabindex="-1">
+      <p class="huge" id="score"></p>
+      <p class="big" id="farewell"></p>
+      <div class="row"><button class="plank" id="share">Dare a friend</button><button class="plain" id="replay">Cross again</button></div>
+      <p class="aside"><a href="snd/roar.wav" download="troll-roar.wav">Keep the roar</a> (a sound file, free to use)</p>
+    </div>
+
+    <ol id="bridge" aria-label="The bridge"></ol>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </section>
+
+  <section id="wall" aria-labelledby="wall-title">
+    <h2 id="wall-title">Poke the pictures</h2>
+    <p>Every one of them makes its own noise. None of them has been quiet since&nbsp;1567.</p>
+    <div id="pictures"></div>
+  </section>
+
+  <section id="morning" aria-labelledby="morning-title">
+    <div class="tale">
+      <h2 id="morning-title">By day, the noises live in three&nbsp;toys</h2>
+      <p>Somebody reads a story aloud. Dyno, Sage and Penny listen, and after each sentence they play the noise that belongs there. Try it: read a line, then tap it.</p>
+      <div id="story">
+        <button data-play="goat">Once upon a time there were three billy goats, and their name was Gruff.</button>
+        <button data-play="troll">Under the bridge lived a great ugly troll, with eyes as big as saucers.</button>
+        <button data-play="creak">Trip, trap, trip, trap! The bridge groaned under the biggest goat.</button>
+        <button data-play="big_splash">He flew at the troll, and tossed him out into the river.</button>
+      </div>
+      <p>It all runs on one small computer in the house. No cloud, and the audio is never&nbsp;stored.</p>
+      <a class="plank" href="https://github.com/patrick-hanley/sentient">Meet the Sentient Toys</a>
+    </div>
+    <div class="toys">
+      <img src="art/toys.webp" width="1206" height="1135" loading="lazy" alt="Three toys side by side: Penny the penguin in a fluffy sheep suit, Sage in orange giraffe pyjamas, and Dyno the green dinosaur with his mouth wide open. Each wears a small camera.">
+      <button data-play="penny" style="left:8%;top:36%;width:33%;height:56%"><span>Penny</span></button>
+      <button data-play="sage" style="left:38%;top:40%;width:26%;height:58%"><span>Sage</span></button>
+      <button data-play="dino_roar" style="left:62%;top:2%;width:36%;height:88%"><span>Dyno</span></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <details>
+    <summary>Who painted these, and who recorded them</summary>
+    <p>The troll on the bridge is Theodor Kittelsen&rsquo;s <a href="https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art,_Architecture_and_Design.jpg"><cite>Forest Troll</cite></a>, 1906, from the National Museum in Oslo. Every picture is out of copyright, and every recording was given away free (CC0) on Freesound.</p>
+    <ul id="credits"></ul>
+  </details>
+  <p><a href="https://github.com/patrick-hanley/sound-picker">How this was made</a></p>
+</footer>
+<script type="module" src="game.js"></script>
+</body>
+</html>
