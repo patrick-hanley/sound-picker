@@ -63,19 +63,43 @@ def clamp_seconds(seconds: float) -> float:
     return min(MAX_S, max(MIN_S, float(seconds)))
 
 
-def prepare(raw: bytes, seconds: float) -> np.ndarray:
-    """16 kHz mono PCM16: the loudest window of `seconds`, edge fades, a long fade-out, peak 0.7."""
+def decode(raw: bytes) -> np.ndarray:
+    """Any recording as 16 kHz mono float."""
     x, sr = sf.read(io.BytesIO(raw), dtype="float32", always_2d=True)
     x = x.mean(axis=1)
     if sr != SR:
         n = int(round(len(x) * SR / sr))
         x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+    return x
+
+
+def loudest(x: np.ndarray, seconds: float) -> int:
+    """Where the loudest stretch of `seconds` starts."""
     keep = int(round(seconds * SR))
-    if len(x) > keep:
-        energy = np.concatenate([[0.0], np.cumsum(x.astype(np.float64) ** 2)])   # running sum: fast on long recordings
-        start = int(np.argmax(energy[keep:] - energy[:-keep]))
-        x = x[start:start + keep]
-    x = x.copy()
+    if len(x) <= keep:
+        return 0
+    energy = np.concatenate([[0.0], np.cumsum(x.astype(np.float64) ** 2)])   # running sum: fast on long recordings
+    return int(np.argmax(energy[keep:] - energy[:-keep]))
+
+
+def excerpt(raw: bytes, seconds: float) -> np.ndarray:
+    """Up to MAX_S around the loudest `seconds`, uncut: what the public game's length slider can reach."""
+    x, most = decode(raw), int(MAX_S * SR)
+    if len(x) > most:
+        spare = most - int(round(seconds * SR))
+        start = min(max(0, loudest(x, seconds) - spare // 4), len(x) - most)
+        x = x[start:start + most]
+    return x
+
+
+def prepare(raw: bytes, seconds: float) -> np.ndarray:
+    return cut(decode(raw), seconds)
+
+
+def cut(x: np.ndarray, seconds: float) -> np.ndarray:
+    """PCM16: the loudest window of `seconds`, edge fades, a long fade-out, peak 0.7. docs/game.js does the same."""
+    start = loudest(x, seconds)
+    x = x[start:start + int(round(seconds * SR))].copy()
     fade = min(int(0.03 * SR), len(x) // 4)
     if fade:
         ramp = np.linspace(0, 1, fade, dtype=np.float32)

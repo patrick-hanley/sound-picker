@@ -1,4 +1,4 @@
-"""Make the public game's pictures, sounds and credits: site/pictures.json + library.json -> docs/.
+"""Make the public game's pictures and their credits: site/pictures.json -> docs/. The noises to name come from site/sounds.py.
 
 Usage: <python with pillow and numpy> site/build.py
 Source pictures are site/art-src/<name>.jpg (not in git; each entry's "page" says where it came from).
@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-ROAR = "650592"      # what the troll on the bridge shouts, so never one of the ten noises
+ROAR = "650592"      # what the troll on the bridge shouts
 SRC, DOCS = ROOT / "site" / "art-src", ROOT / "docs"
 
 
@@ -44,7 +44,7 @@ def toys():
 def main():
     pictures = json.loads((ROOT / "site" / "pictures.json").read_text())
     library = json.loads((ROOT / "library.json").read_text())
-    for d in ("art", "thumb", "snd"):
+    for d in ("art", "thumb"):
         shutil.rmtree(DOCS / d, ignore_errors=True)
         (DOCS / d).mkdir(parents=True)
 
@@ -52,22 +52,6 @@ def main():
         shutil.copyfile(ROOT / "library" / f"{name}-{id}.wav", DOCS / "snd" / f"{out}.wav")
         r = library[id]
         return {"title": r["title"], "author": r["author"], "url": r["url"]}
-
-    plays = json.loads((ROOT / "site" / "toys.json").read_text())      # name -> the recording the toys play today
-
-    def recordings(name):
-        """Everything worth trying on people: all the kept recordings, and the toys' own if nobody has judged it."""
-        found = []
-        for id, r in library.items():
-            if r["name"] == name and r["verdict"] == "keep" and id != ROAR:
-                shutil.copyfile(ROOT / "library" / f"{name}-{id}.wav", DOCS / "snd" / f"{name}-{id}.wav")
-                found.append((id, r))
-        for wav in sorted((ROOT / "site" / "toy-sounds").glob(f"{name}-*.wav")):
-            id = wav.stem.rsplit("-", 1)[1]
-            if id not in library:
-                shutil.copyfile(wav, DOCS / "snd" / wav.name)
-                found.append((id, json.loads(wav.with_suffix(".json").read_text())))
-        return [{"id": id, "toy": plays.get(name) == id, "title": r["title"], "author": r["author"], "url": r["url"]} for id, r in found]
 
     deck = []
     for name, p in pictures.items():
@@ -77,7 +61,7 @@ def main():
         l, t, r, b = p["crop"]                      # src is marked on the uncropped picture
         src = [round((p["src"][0] - l) / (r - l), 3), round((p["src"][1] - t) / (b - t), 3)]
         deck.append({"name": name, "src": src, "look": p.get("look", src), **{k: p[k] for k in ("label", "title", "artist", "year", "radius", "fx", "page")},
-                     "ratio": round(im.width / im.height, 3), "recordings": recordings(name)})
+                     "ratio": round(im.width / im.height, 3)})
     extra = {out: sound(n, i, out) for out, n, i in [("roar", "troll", ROAR), ("creak", "bridge_creak2", "802593"), ("steps", "footsteps", "459970"),
                                                      ("penny", "penguin_honk", "705839"), ("sage", "candle_flicker", "204531")]}
     hill = Image.open(SRC / "forest_troll.jpg").convert("RGB")
@@ -94,9 +78,7 @@ def main():
     cut(hill, (.547, .466, .689, .565)).resize((256, 256), Image.LANCZOS).save(DOCS / "art" / "eye.webp", quality=82, method=6)
     toys()
     (DOCS / "deck.js").write_text("// Written by site/build.py\n" + "".join(f"export const {k} = {json.dumps(v, ensure_ascii=False, indent=1)};\n" for k, v in [("deck", deck), ("extra", extra)]))
-    # the counter only accepts answers about these
-    (ROOT / "tally" / "recordings.json").write_text(json.dumps({r["id"]: d["name"] for d in deck for r in d["recordings"]}, indent=1) + "\n")
-    print(len(deck), "pictures,", sum(len(d["recordings"]) for d in deck), "recordings,", sum(f.stat().st_size for f in DOCS.rglob("*") if f.is_file()) // 1024, "KB in docs")
+    print(len(deck), "pictures,", sum(f.stat().st_size for f in DOCS.rglob("*") if f.is_file()) // 1024, "KB in docs")
 
 
 if __name__ == "__main__":

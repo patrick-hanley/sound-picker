@@ -8,3 +8,5 @@ docs/**/*.webp.json
 docs/*.jpg.json
 tally/.wrangler/
 node_modules/
+tally/.dev.vars
+tally/owner-key

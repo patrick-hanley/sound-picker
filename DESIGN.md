@@ -264,6 +264,8 @@ The signature of the system. A shader repaints each picture from the loudness of
 
 **The Quiet Rule.** When reduced motion is asked for, paintings hold still and entrances are instant; nothing is lost but the movement. Lightning swells and fades for everyone and never strobes.
 
+The judging row under an answer is two outlined buttons and a slider. Lamp yellow fills the button that is on and the slider's knob; it is never used for both choices at once. Noises with no painting are asked in front of the troll's face: he makes the noise, and the four answers are planks.
+
 State changes share one settling curve, `cubic-bezier(.16,1,.3,1)`. Only a lost board accelerates away, on `cubic-bezier(.5,0,.9,.6)`.
 
 ## Do's and Don'ts

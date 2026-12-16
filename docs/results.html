@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Which noises fool people? · Who's That on My Bridge?</title>
-<meta name="description" content="How often people name each noise on their first hearing.">
+<meta name="description" content="How often people name each noise on their first hearing, and which ones they like.">
 <meta name="theme-color" content="#c9dfea">
 <link rel="icon" href="art/eye.webp">
 <link rel="stylesheet" href="style.css">
@@ -13,7 +13,12 @@
 <main>
   <h1>Which noises fool people?</h1>
   <p id="summary" role="status">Counting.</p>
-  <p>Each answer is somebody&rsquo;s first hearing of that recording, picked from four pictures. After 20 answers, a recording named right less than 60% of the time leaves the game.</p>
+  <p>When two people like a recording, or the toys&rsquo; owner does, it goes to the toys. It leaves the game when two people call it bad, or when fewer than 60% of its first 20 listeners can name it.</p>
+  <section id="players" hidden>
+    <h2>Who is playing</h2>
+    <p>Only you can see this. Each row is one browser.</p>
+    <div class="scroll"><table><thead><tr><th>Player</th><th>First played</th><th>Last played</th><th>Named right</th><th>Liked</th><th>Bad</th></tr></thead><tbody></tbody></table></div>
+  </section>
   <ul id="list"></ul>
   <p><a href="./">Back to the troll</a></p>
 </main>

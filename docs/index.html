@@ -20,6 +20,8 @@
 <link rel="modulepreload" href="game.js">
 <link rel="modulepreload" href="alive.js">
 <link rel="modulepreload" href="deck.js">
+<link rel="modulepreload" href="noises.js">
+<link rel="modulepreload" href="tally.js">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -42,13 +44,19 @@
     </div>
 
     <div id="round">
-      <div id="tiles" role="group" aria-label="Which picture made that noise?"></div>
+      <div id="tiles" role="group" aria-label="What made that noise?"></div>
       <button id="eye" aria-label="Hear the noise again"><img src="art/eye.webp" alt="" width="256" height="256"></button>
+      <button class="plain" id="ear">Hear it again</button>
     </div>
 
     <div class="words" id="reveal" tabindex="-1">
       <p class="big" id="verdict"></p>
       <p class="aside" id="credit"></p>
+      <div id="judge" data-counted hidden role="group" aria-label="Should the toys have this one?">
+        <p>Should the toys have this one?</p>
+        <button id="like" aria-pressed="false">I like it</button><button id="bad" aria-pressed="false">It&rsquo;s bad</button>
+        <label>Length <input type="range" id="length" min="0.5" max="10" step="0.1"><output id="seconds" for="length"></output></label>
+      </div>
       <div class="row"><button class="plank" id="next">Next noise</button><button class="plain" id="again">Hear it again</button></div>
     </div>
 
@@ -56,6 +64,7 @@
       <p class="huge" id="score"></p>
       <p class="big" id="farewell"></p>
       <div class="row"><button class="plank" id="share">Dare a friend</button><button class="plain" id="replay">Cross again</button></div>
+      <p class="aside" id="more"></p>
       <p class="aside"><a href="snd/roar.wav" download="troll-roar.wav">Keep the roar</a> (a sound file, free to use)</p>
     </div>
 
@@ -97,8 +106,8 @@
     <p>The troll on the bridge is Theodor Kittelsen&rsquo;s <a href="https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art,_Architecture_and_Design.jpg"><cite>Forest Troll</cite></a>, 1906, from the National Museum in Oslo. Every picture is out of copyright, and every recording was given away free (CC0) on Freesound.</p>
     <ul id="credits"></ul>
   </details>
-  <p>The troll keeps count of which noises people name right and wrong, so the toys only get noises people know. He counts answers, not people: nothing about you is kept.</p>
-  <p class="row"><a href="results.html">See which noises fool people</a> <a href="https://github.com/patrick-hanley/sound-picker">How this was made</a></p>
+  <p data-counted hidden>The troll keeps count of which noises people name, like and can&rsquo;t stand, so the toys get the good ones: two people who like a noise send it to them. Your browser gets a random number, so you count once. Nothing else about you is kept.</p>
+  <p class="row"><a href="results.html" data-counted hidden>See which noises fool people</a> <a href="https://github.com/patrick-hanley/sound-picker">How this was made</a></p>
 </footer>
 <script type="module" src="game.js"></script>
 </body>

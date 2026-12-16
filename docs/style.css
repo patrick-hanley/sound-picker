@@ -70,6 +70,28 @@ button { font:inherit; color:inherit; background:none; border:0; padding:0; curs
   box-shadow:0 0 0 5px var(--deep),0 10px 24px rgba(10,4,28,.6); transform:scale(calc(1 + var(--lvl,0)*.16)); }
 #eye img { width:100%; height:100%; border-radius:50%; display:block; filter:brightness(calc(.8 + var(--lvl,0)*.65)) saturate(1.5); }
 
+#ear { display:none; }
+/* most noises were never painted: the troll makes them himself, and the answers are boards */
+.unpainted #round { background:linear-gradient(transparent 52%,rgba(29,23,54,.7) 74%,rgba(29,23,54,.94)); display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:.4rem;
+  padding:0 max(1rem,env(safe-area-inset-left)) calc(1.2rem + env(safe-area-inset-bottom)); }
+.unpainted #tiles { height:auto; width:min(100%,46rem); gap:.7rem; grid-template:1fr 1fr/1fr 1fr; }
+.unpainted #tiles .plank { overflow:visible; min-height:5.4rem; padding:.5em .7em .6em; text-align:center; font-size:clamp(1.35rem,3vw,1.8rem); line-height:1.02; text-wrap:balance; background:linear-gradient(rgba(44,28,44,.72),rgba(34,21,38,.84)),url(art/bark.webp) center/cover; }
+.unpainted #tiles .plank:focus-visible::after { display:none; }
+.unpainted #eye { display:none; } .unpainted #ear { display:block; }
+
+/* should the toys have this one, and how long? */
+#judge { display:grid; grid-template-columns:1fr 1fr; gap:.5rem .7rem; align-items:center; max-width:25rem; margin-inline:auto; }
+#judge[hidden] { display:none; }
+#judge p,#judge label { grid-column:1/-1; }
+#judge button { font-weight:600; padding:.55em .8em .6em; border:1px solid rgba(195,185,222,.6); border-radius:3px 5px 4px 6px; transition:background .3s,color .3s; }
+#judge button:hover { border-color:var(--lamp); color:var(--lamp); }
+#judge button[aria-pressed=true] { background:var(--lamp); border-color:var(--lamp); color:var(--ink); }
+#judge label { display:flex; align-items:center; gap:.8rem; } #judge label[hidden] { display:none; }
+#length { flex:1; min-width:0; height:2.75rem; margin:0; background:none; appearance:none; -webkit-appearance:none; cursor:pointer; }
+#length::-webkit-slider-runnable-track { height:.4rem; border-radius:2px; background:rgba(195,185,222,.45); } #length::-moz-range-track { height:.4rem; border-radius:2px; background:rgba(195,185,222,.45); }
+#length::-webkit-slider-thumb { -webkit-appearance:none; width:1.7rem; height:1.7rem; margin-top:-.65rem; border-radius:50%; background:var(--lamp); border:3px solid var(--deep); } #length::-moz-range-thumb { width:1.4rem; height:1.4rem; border-radius:50%; background:var(--lamp); border:3px solid var(--deep); }
+#seconds { min-width:3.2rem; text-align:right; font-variant-numeric:tabular-nums; }
+
 /* the bridge: ten boards, one for each noise */
 #bridge { left:0; right:0; top:0; display:flex; gap:3px; list-style:none; padding:calc(.8rem + env(safe-area-inset-top)) .8rem .8rem; z-index:2; perspective:500px; }
 #bridge::before { content:""; position:absolute; inset:0 0 -2.5rem; z-index:-1; pointer-events:none; background:linear-gradient(rgba(29,23,54,.92),rgba(29,23,54,.66) 55%,transparent); }
@@ -124,7 +146,7 @@ details p { margin-top:1rem; max-width:44rem; }
   #title span:last-child { left:auto; right:4vw; bottom:9vh; width:min-content; font-size:min(9.4vw,20vh); line-height:.82; text-align:right; }
   #reveal { background:linear-gradient(transparent 20%,rgba(29,23,54,.75)),radial-gradient(130% 150% at 0 100%,rgba(29,23,54,.97) 34%,transparent 62%); padding-top:11rem; }
   .words { text-align:left; padding-inline:5vw; padding-bottom:3rem; }
-  .words .big,.words .aside { margin-inline:0; } .row { justify-content:flex-start; }
+  .words .big,.words .aside,#judge { margin-inline:0; } .row { justify-content:flex-start; }
 }
 @media (max-width:800px) {
   #morning { grid-template-columns:1fr; padding-top:17rem; }
@@ -134,6 +156,8 @@ details p { margin-top:1rem; max-width:44rem; }
   .words { padding-top:3rem; padding-bottom:calc(.9rem + env(safe-area-inset-bottom)); } .words > * + * { margin-top:.45rem; }
   #reveal { padding-top:5rem; }
   .big { font-size:1.6rem; max-width:34ch; } .huge { font-size:3.6rem; } .plank { font-size:1.35rem; } .aside { font-size:1rem; }
+  #judge { grid-template-columns:auto auto minmax(9rem,1fr); max-width:34rem; gap:.3rem .7rem; } #judge p { display:none; } #judge label { grid-column:auto; } #judge button { padding-block:.4em .45em; } #length { height:2.4rem; }
+  .unpainted #tiles .plank { min-height:3.4rem; } .unpainted #round { padding-bottom:.3rem; } #ear { padding:.3em; }
   #bridge li { height:1.3rem; } #bridge { padding-top:calc(.5rem + env(safe-area-inset-top)); } #round { padding-top:2.4rem; } #eye { width:88px; top:calc(50% + 1.2rem); }
 }
 @media (max-width:360px) { .row { gap:.2rem 1rem; } .plank { font-size:1.45rem; padding-inline:.9em; } #tiles span { font-size:1.25rem; padding-inline:.6rem; } .big { font-size:1.7rem; } }
@@ -157,3 +181,6 @@ details p { margin-top:1rem; max-width:44rem; }
 #list .out strong,#list .out b { color:#8a2f16; } #list .out .bar span { background:#8a2f16; }
 .results :focus-visible { outline-color:var(--ink); }
 footer .row { justify-content:flex-start; }
+#players h2 { font-size:2rem; } #players > * + * { margin-top:.6rem; }
+.scroll { overflow-x:auto; } #players table { border-collapse:collapse; width:100%; font-size:1.08rem; font-variant-numeric:tabular-nums; }
+#players th,#players td { text-align:left; white-space:nowrap; padding:.45rem 1rem .45rem 0; border-bottom:1px solid rgba(42,31,69,.28); } #players th { font-weight:600; }

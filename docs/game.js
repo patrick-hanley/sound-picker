@@ -1,11 +1,12 @@
 import { Stage } from "./alive.js";
 import { deck, extra } from "./deck.js";
-import { count, readTally } from "./tally.js";
+import { noises, kin } from "./noises.js";
+import { TALLY, heard, owner, readTally, remember, tell } from "./tally.js";
 
 const $ = (id) => document.getElementById(id);
 const stageEl = $("stage"), paint = new Stage($("paint"));
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const ROUNDS = 10;
+const ROUNDS = 10, PAINTED = 5;   // half of a game has pictures to choose from, the other half only names: most noises were never painted
 
 // Pictures that would be unfair side by side: one holds the other's animal, or the two noises are near twins.
 const TWINS = [["rooster", "donkey", "dog", "hen", "cat"], ["sheep", "hen", "rooster", "goat"], ["troll", "goat", "monster_laugh", "dino_roar"], ["stream", "big_splash", "cauldron", "frog"],
@@ -14,7 +15,11 @@ const RIGHT = ["Hmph.", "Lucky.", "Grr. Yes.", "You have ears, then.", "Fine.", 
 const WRONG = ["Ha!", "Wrong!", "No, no, no.", "One board fewer.", "Hee hee. No."];
 
 const FEWEST = 14;   // pictures needed for a fair game, however many noises have failed
-const byName = Object.fromEntries(deck.map((d) => [d.name, d]));
+const everything = Object.entries(noises).map(([name, n]) => ({ name, ...n, ...deck.find((d) => d.name === name) }));
+const pictures = everything.filter((d) => d.artist), unpainted = everything.filter((d) => !d.artist);
+const byName = Object.fromEntries(everything.map((d) => [d.name, d]));
+const KIN = [...kin, ...TWINS];
+const best = (d) => { const r = d.recordings.find((x) => x.toy) || d.recordings.find((x) => x.kept) || d.recordings[0]; return { ...d, id: r.id, seconds: r.s }; };   // for showing off, not for testing
 
 // ---- sound ------------------------------------------------------------------------------------------------
 let ctx, out, playing = null;
@@ -28,41 +33,61 @@ function wake() {   // must run inside a tap
   ctx.resume();
 }
 
-function load(name) {   // -> { buffer, loudness: 60 values a second, 0 to 1 }
-  if (!buffers.has(name)) buffers.set(name, (async () => {
-    const r = await fetch(`snd/${name}.wav`);
-    if (!r.ok) throw new Error(`no sound ${name}`);
-    const buffer = await ctx.decodeAudioData(await r.arrayBuffer());
-    const x = buffer.getChannelData(0), n = Math.round(buffer.sampleRate / 60), loudness = new Float32Array(Math.ceil(x.length / n));
-    let top = 1e-4;
-    for (let i = 0; i < loudness.length; i++) {
-      let s = 0; const end = Math.min(x.length, (i + 1) * n);
-      for (let j = i * n; j < end; j++) s += x[j] * x[j];
-      loudness[i] = Math.sqrt(s / n); top = Math.max(top, loudness[i]);
-    }
-    for (let i = 0, last = 0; i < loudness.length; i++) { const v = loudness[i] / top; last = v > last ? last + (v - last) * .55 : last + (v - last) * .16; loudness[i] = last; }
-    return { buffer, loudness };
-  })().catch((e) => { buffers.delete(name); throw e; }));
-  return buffers.get(name);
+function load(file) {   // the whole recording, longer than what is played
+  if (!buffers.has(file)) {
+    buffers.set(file, (async () => {
+      const r = await fetch(`snd/${file}`);
+      if (!r.ok) throw new Error(`no sound ${file}`);
+      return ctx.decodeAudioData(await r.arrayBuffer());
+    })().catch((e) => { buffers.delete(file); throw e; }));
+    if (buffers.size > 24) buffers.delete(buffers.keys().next().value);
+  }
+  return buffers.get(file);
 }
 
-// Recordings this browser has already played: only a first hearing is a fair test of a noise.
-const heard = new Set((() => { try { return JSON.parse(localStorage.heard || "[]"); } catch { return []; } })());
-function remember(name) { heard.add(name); try { localStorage.heard = JSON.stringify([...heard]); } catch { /* private window */ } }
+// The loudest stretch of that length, faded at both ends: the same cut the toys get (picker.py, cut).
+function cut(whole, seconds) {
+  const rate = whole.sampleRate, x = whole.getChannelData(0), n = Math.min(x.length, Math.round(seconds * rate));
+  let sum = 0, best = 0, start = 0;
+  for (let i = 0; i < n; i++) sum += x[i] * x[i];
+  best = sum;
+  for (let i = n; i < x.length; i++) { sum += x[i] * x[i] - x[i - n] * x[i - n]; if (sum > best) { best = sum; start = i - n + 1; } }
+  const buffer = ctx.createBuffer(1, n, rate), y = buffer.getChannelData(0);
+  y.set(x.subarray(start, start + n));
+  const edge = Math.min(Math.round(.03 * rate), n >> 2), tail = Math.min(Math.floor(n / 3), rate);
+  for (let i = 0; i < edge; i++) { y[i] *= i / edge; y[n - 1 - i] *= i / edge; }
+  for (let i = 0; i < tail; i++) y[n - 1 - i] *= (i / tail) ** 2;
+  let peak = 0;
+  for (const v of y) peak = Math.max(peak, Math.abs(v));
+  for (let i = 0; i < n; i++) y[i] *= .7 / (peak || 1);
+  return buffer;
+}
 
-async function play(name, { rate = 1, gain = 1, keep = false } = {}) {
-  if (byName[name]) name = byName[name].snd;
-  remember(name);
+function shape(buffer) {   // loudness: 60 values a second, 0 to 1
+  const x = buffer.getChannelData(0), n = Math.floor(buffer.sampleRate / 60), loudness = new Float32Array(Math.ceil(x.length / n));
+  let top = 1e-6;
+  for (let i = 0; i < loudness.length; i++) {
+    let s = 0; const end = Math.min(x.length, (i + 1) * n);
+    for (let j = i * n; j < end; j++) s += x[j] * x[j];
+    loudness[i] = Math.sqrt(s / n); top = Math.max(top, loudness[i]);
+  }
+  for (let i = 0, last = 0; i < loudness.length; i++) { const v = loudness[i] / top; last = v > last ? last + (v - last) * .55 : last + (v - last) * .16; loudness[i] = last; }
+  return loudness;
+}
+
+async function play(what, { rate = 1, gain = 1, keep = false } = {}) {
+  const d = typeof what === "object" && what;      // a noise to name; a word is one of the page's own sounds
+  if (d) remember(d.id);
   const ticket = {};
   if (!keep) { stop(); playing = ticket; }
-  let s;
-  try { s = await load(name); } catch { return 0; }
+  let buffer;
+  try { buffer = d ? cut(await load(`${d.id}.mp3`), d.seconds) : await load(`${what}.wav`); } catch { return 0; }
   if (!keep && playing !== ticket) return 0;   // something newer was asked for while this loaded
   const node = ctx.createBufferSource(), g = ctx.createGain();
-  node.buffer = s.buffer; node.playbackRate.value = rate; g.gain.value = gain;
+  node.buffer = buffer; node.playbackRate.value = rate; g.gain.value = gain;
   node.connect(g).connect(out); node.start();
-  if (!keep) Object.assign(ticket, { node, rate, loudness: s.loudness, at: ctx.currentTime });
-  return s.buffer.duration / rate;
+  if (!keep) Object.assign(ticket, { node, rate, loudness: shape(buffer), at: ctx.currentTime });
+  return buffer.duration / rate;
 }
 
 function stop() { if (playing?.node) try { playing.node.stop(); } catch { /* it had already ended */ } playing = null; }
@@ -82,6 +107,7 @@ function picture(src) {
 const wide = () => innerWidth > innerHeight;
 const HILL = () => ({ troll: 1, src: [.503, .74], focus: [.52, wide() ? .25 : .5] });
 const FACE = () => [.52, wide() ? .635 : .5];
+const HIGH = () => wide() ? { focus: [.52, .8] } : { focus: [.55, .63], zoom: 1.35 };      // so his mouth clears the answers
 const target = { night: 0, eye: 0, focus: null };   // what the troll is easing towards
 let peek = 0;
 
@@ -90,6 +116,12 @@ async function showTroll() {
   if (!img) return;
   if (target.eye) $("still").src = img.src;
   paint.show(img, HILL());
+}
+
+async function showFace({ focus = FACE(), zoom = 1 } = {}) {   // awake and close up, as after the roar
+  await showTroll();
+  Object.assign(paint.p, { focus, zoom, night: 1, eye: 1 });
+  Object.assign(target, { focus, night: 1, eye: 1 });
 }
 
 async function showPicture(d) {
@@ -131,12 +163,12 @@ const capital = (s) => s[0].toUpperCase() + s.slice(1);
 async function cross() {
   if (state !== "asleep") return;
   wake(); go("waking");
-  load("roar"); load("creak");
+  load("roar.wav").catch(() => {}); load("creak.wav").catch(() => {});
   target.focus = FACE();
   await play("steps", { gain: .8 });
   await wait(1.1); play("creak", { gain: .9, keep: true });
   await wait(1.3); target.eye = .5;              // one eye, not pleased
-  await wait(.9); await load("roar").catch(() => {});
+  await wait(.9); await load("roar.wav").catch(() => {});
   target.eye = 1; target.night = 1; $("still").src = "art/forest_troll.webp";
   const rate = .9, t = await play("roar", { rate, gain: 1.25 });
   $("title").className = "one";
@@ -147,42 +179,47 @@ async function cross() {
   go("greeting"); $("begin").focus({ preventScroll: true });
 }
 
-// Which recording stands for each picture, and which pictures are still in. Noises people could not name are out.
-let tally = {}, live = deck;
+// Which recording stands for each noise, and which noises are still in. The ones people could not name, or could not stand, are out.
+let tally = {}, live = pictures;
 function cast() {
-  const share = (r) => tally[r.id] ? tally[r.id].right / tally[r.id].total : 0;
-  const best = (d) => Math.max(...d.recordings.map(share));
-  for (const d of deck) {
-    const standing = d.recordings.filter((r) => !tally[r.id]?.out);
-    const need = (r) => (heard.has(`${d.name}-${r.id}`) ? 1e6 : 0) + (tally[r.id]?.total || 0);   // new to this person, then least tried
+  const about = (r) => tally[r.id] || { right: 0, total: 0, likes: 0 };
+  const share = (r) => about(r).total ? about(r).right / about(r).total : 0;
+  const need = (r) => (heard.has(r.id) ? 1e6 : 0)                // new to this person
+    + (owner && r.kept ? 1e5 : 0)                                // the owner has already judged these
+    + (about(r).likes === 1 ? -50 : 0)                           // one more like settles it
+    + about(r).total;                                            // then the least tried
+  for (const d of everything) {
+    const standing = d.recordings.filter((r) => !about(r).out);
     const chosen = standing.length ? shuffle(standing).sort((a, b) => need(a) - need(b))[0] : [...d.recordings].sort((a, b) => share(b) - share(a))[0];
-    d.snd = `${d.name}-${chosen.id}`; d.id = chosen.id; d.out = !standing.length;
+    Object.assign(d, { id: chosen.id, seconds: chosen.s, longest: chosen.max, by: chosen.author, known: share(chosen), need: need(chosen), out: !standing.length });
   }
-  live = deck.filter((d) => !d.out);
-  if (live.length < FEWEST) live = [...live, ...deck.filter((d) => d.out).sort((a, b) => best(b) - best(a)).slice(0, FEWEST - live.length)];
+  live = pictures.filter((d) => !d.out);
+  if (live.length < FEWEST) live = [...live, ...pictures.filter((d) => d.out).sort((a, b) => b.known - a.known).slice(0, FEWEST - live.length)];
 }
 
 function deal() {
   results = [];
   cast();
-  queue = shuffle(shuffle(live).sort((a, b) => heard.has(a.snd) - heard.has(b.snd)).slice(0, ROUNDS));
-  if (queue[0].name === "troll") queue.reverse();
-  $("bridge").innerHTML = "<li></li>".repeat(ROUNDS);
+  const most = (list, n) => shuffle(shuffle(list).sort((a, b) => a.need - b.need).slice(0, n));
+  const seen = most(live, PAINTED), named = most(unpainted.filter((d) => !d.out), ROUNDS - PAINTED);
+  if (seen[0].name === "troll") seen.reverse();
+  queue = seen.flatMap((d, i) => named[i] ? [d, named[i]] : [d]);
+  $("bridge").innerHTML = "<li></li>".repeat(queue.length);
   prepare(queue[0]);
 }
 
 function choices(d) {
-  const unfair = new Set(TWINS.filter((t) => t.includes(d.name)).flat());
-  const others = shuffle(live.filter((o) => o !== d && !unfair.has(o.name)));
-  const chosen = [];
-  for (const o of others) if (chosen.length < 3 && !chosen.some((c) => TWINS.some((t) => t.includes(c.name) && t.includes(o.name)))) chosen.push(o);
-  return shuffle([d, ...chosen]);
+  const alike = (a, b) => KIN.some((k) => k.includes(a.name) && k.includes(b.name));
+  const chosen = [d];
+  for (const o of shuffle(d.artist ? live : everything)) if (chosen.length < 4 && !chosen.some((c) => c === o || alike(c, o))) chosen.push(o);
+  return shuffle(chosen);
 }
 
 function prepare(d) {
   if (!d) return;
   d.choices = choices(d);
-  load(d.snd).catch(() => {}); picture(`art/${d.name}.webp`); d.choices.forEach((c) => picture(`thumb/${c.name}.webp`));
+  load(`${d.id}.mp3`).catch(() => {});
+  if (d.artist) { picture(`art/${d.name}.webp`); d.choices.forEach((c) => picture(`thumb/${c.name}.webp`)); }
 }
 
 function listen() {
@@ -191,14 +228,18 @@ function listen() {
   $("bridge").children[results.length].className = "now";
   const tiles = $("tiles");
   tiles.className = "";
-  tiles.innerHTML = round.choices.map((c) => `<button data-name="${c.name}"><img src="thumb/${c.name}.webp" alt=""><span>${capital(c.label)}</span></button>`).join("");
+  const painted = Boolean(round.artist);
+  stageEl.classList.toggle("unpainted", !painted);
+  tiles.innerHTML = round.choices.map((c) => painted ? `<button data-name="${c.name}"><img src="thumb/${c.name}.webp" alt=""><span>${capital(c.label)}</span></button>`
+    : `<button class="plank" data-name="${c.name}">${capital(c.label)}</button>`).join("");
+  if (!painted) showFace(HIGH());
   void tiles.offsetWidth; tiles.className = "in";
   go("listening");
-  $("live").textContent = `Noise ${results.length + 1} of ${ROUNDS}. Which picture made it?`;
-  $("eye").focus({ preventScroll: true });
+  $("live").textContent = `Noise ${results.length + 1} of ${queue.length}. ${painted ? "Which picture made it?" : "What is the troll doing?"}`;
+  $(painted ? "eye" : "ear").focus({ preventScroll: true });
   const d = round;
-  d.fresh = !heard.has(d.snd);
-  setTimeout(() => state === "listening" && round === d && play(d.name), 550);
+  d.fresh = !heard.has(d.id); d.opinion = "";
+  setTimeout(() => state === "listening" && round === d && play(d), 550);
   prepare(queue[results.length + 1]);
 }
 
@@ -207,16 +248,18 @@ async function answer(tile) {
   const d = round, right = tile.dataset.name === d.name, from = $("tiles").querySelector(`[data-name="${d.name}"]`).getBoundingClientRect(), box = stageEl.getBoundingClientRect();
   go("revealed");
   results.push(right);
-  if (d.fresh) count(d.id, tile.dataset.name);
+  if (d.fresh) tell(d.id, { guess: tile.dataset.name });
   $("bridge").children[results.length - 1].className = right ? "safe" : "gone";
   $("verdict").textContent = `${pick(right ? RIGHT : WRONG)} ${right ? capital(d.label) : `That was ${d.label}`}.`;
-  credit(d);
-  $("next").textContent = results.length < ROUNDS ? "Next noise" : "Off the bridge";
+  credit(d); ask(d);
+  $("next").textContent = results.length < queue.length ? "Next noise" : "Off the bridge";
   $("next").hidden = false;
-  await showPicture(d);
-  if (state !== "revealed" || round !== d) return;   // they were quicker than the picture
-  open(from, box);
-  play(d.name);
+  if (d.artist) {
+    await showPicture(d);
+    if (state !== "revealed" || round !== d) return;   // they were quicker than the picture
+    open(from, box);
+  }
+  play(d);
   $("live").textContent = $("verdict").textContent;
   $("next").focus({ preventScroll: true });
 }
@@ -228,22 +271,40 @@ function open(from, box) {
   for (const el of [$("paint"), $("still")]) el.animate([{ clipPath: inset }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 750, easing: "cubic-bezier(.16,1,.3,1)" });
 }
 
-function credit(d) { $("credit").innerHTML = ""; const c = document.createElement("cite"); c.textContent = d.title; $("credit").append(c, `, ${d.artist}, ${d.year}`); }
+function credit(d) { $("credit").innerHTML = ""; if (!d.artist) { $("credit").textContent = `Recorded by ${d.by}.`; return; } const c = document.createElement("cite"); c.textContent = d.title; $("credit").append(c, `, ${d.artist}, ${d.year}`); }
+
+// ---- should the toys have this one, and how long? -----------------------------------------------------------
+function ask(d) {
+  $("length").max = d.longest; $("length").value = d.seconds;
+  $("length").parentElement.hidden = d.longest < 1;
+  vote(d);
+}
+function vote(d) {
+  $("like").setAttribute("aria-pressed", d.opinion === "like"); $("bad").setAttribute("aria-pressed", d.opinion === "bad");
+  $("seconds").textContent = `${d.seconds.toFixed(1)} s`; $("length").setAttribute("aria-valuetext", `${d.seconds.toFixed(1)} seconds`);
+}
+function judge(opinion) {
+  const d = round;
+  d.opinion = d.opinion === opinion ? "" : opinion;      // a second tap takes it back
+  tell(d.id, { opinion: d.opinion, ...(d.opinion === "like" && { seconds: d.seconds }) });
+  vote(d);
+}
 
 async function finish() {
   const n = results.filter(Boolean).length;
-  stop(); target.eye = 1; await showTroll();
+  stop(); await showFace();
   $("share").textContent = "Dare a friend";
-  paint.p.focus = FACE(); paint.p.night = 1; paint.p.eye = 1; target.focus = FACE(); target.eye = 1; target.night = 1;
-  $("score").textContent = `${n} of ${ROUNDS}`;
-  $("farewell").textContent = n === ROUNDS ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
+  $("score").textContent = `${n} of ${queue.length}`;
+  $("farewell").textContent = n === queue.length ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
+  const total = everything.reduce((sum, d) => sum + d.recordings.length, 0);
+  $("more").textContent = heard.size < total ? `You have heard ${heard.size} of my ${total} noises. Cross again and they will be new ones.` : "You have heard every noise I know.";
   go("ended"); $("ended").focus({ preventScroll: true });
-  play("troll", { rate: .9 });
+  play(best(byName.troll), { rate: .9 });
 }
 
 async function share() {
   const n = results.filter(Boolean).length;
-  const text = `I got ${n} of ${ROUNDS} past the troll.\n${results.map((r) => r ? "🟫" : "🕳️").join("")}\nTurn your sound on.`;
+  const text = `I got ${n} of ${queue.length} past the troll.\n${results.map((r) => r ? "🟫" : "🕳️").join("")}\nTurn your sound on.`;
   const url = "https://patrick-hanley.github.io/sound-picker/";
   try {
     if (navigator.share) return await navigator.share({ title: document.title, text, url });
@@ -254,17 +315,18 @@ async function share() {
 
 // ---- looking at one picture from the wall -------------------------------------------------------------------
 async function view(d, tile) {
+  d = best(d);
   wake();
   if (cameFrom) return;
-  cameFrom = { state, tile, paint: { ...paint.p }, image: paint.image, verdict: $("verdict").textContent, credit: $("credit").innerHTML, next: $("next").textContent };
+  cameFrom = { state, tile, unpainted: stageEl.classList.contains("unpainted"), paint: { ...paint.p }, image: paint.image, verdict: $("verdict").textContent, credit: $("credit").innerHTML, next: $("next").textContent };
   const from = tile.getBoundingClientRect();
   $("verdict").textContent = `${capital(d.label)}.`; credit(d); $("next").textContent = "Back to the wall";
   await showPicture(d);
-  stageEl.classList.add("open"); document.documentElement.style.overflow = "hidden";
+  stageEl.classList.remove("unpainted"); stageEl.classList.add("open"); document.documentElement.style.overflow = "hidden";
   document.querySelector("main").style.paddingTop = "100svh";
   behind.forEach((e) => { e.inert = true; });
-  go("viewing"); open(from, { top: 0, left: 0, right: innerWidth, bottom: innerHeight });
-  play(d.name); round = d; $("next").focus({ preventScroll: true });
+  round = d; go("viewing"); open(from, { top: 0, left: 0, right: innerWidth, bottom: innerHeight });
+  play(round); $("next").focus({ preventScroll: true });
 }
 
 function leave() {
@@ -273,6 +335,7 @@ function leave() {
   stageEl.classList.remove("open"); document.documentElement.style.overflow = ""; document.querySelector("main").style.paddingTop = "";
   $("verdict").textContent = c.verdict; $("credit").innerHTML = c.credit; $("next").textContent = c.next;
   if (c.image) { $("still").src = c.image.src; paint.show(c.image, c.paint); }
+  stageEl.classList.toggle("unpainted", c.unpainted);
   round = queue[results.length - (c.state === "revealed" ? 1 : 0)] || null;
   go(c.state); c.tile.focus({ preventScroll: true });
 }
@@ -281,40 +344,50 @@ function leave() {
 for (const kind of ["pointerup", "keydown"]) addEventListener(kind, () => { if (ctx && ctx.state !== "running") ctx.resume(); });   // after a phone call or a locked screen
 $("cross").onclick = cross;
 $("begin").onclick = listen;
-$("eye").onclick = () => play(round.name);
+$("eye").onclick = $("ear").onclick = () => play(round);
+$("like").onclick = () => judge("like");
+$("bad").onclick = () => judge("bad");
+$("length").oninput = (e) => { round.seconds = Number(e.target.value); vote(round); };
+$("length").onchange = () => { play(round); if (round.opinion === "like") tell(round.id, { opinion: "like", seconds: round.seconds }); };
 $("tiles").onclick = (e) => { const b = e.target.closest("button"); if (b) answer(b); };
-$("next").onclick = () => state === "viewing" ? leave() : results.length < ROUNDS ? listen() : finish();
-$("again").onclick = () => play(round.name);
+$("next").onclick = () => state === "viewing" ? leave() : results.length < queue.length ? listen() : finish();
+$("again").onclick = () => play(round);
 $("replay").onclick = () => { deal(); listen(); };
 $("share").onclick = share;
-$("paint").onclick = () => { if (state === "revealed" || state === "viewing") play(round.name); else if (state === "ended" || state === "greeting") play("roar", { rate: .9 }); };
+$("paint").onclick = () => { if (state === "revealed" || state === "viewing") play(round); else if (state === "ended" || state === "greeting") play("roar", { rate: .9 }); };
 addEventListener("keydown", (e) => {
   if (state === "viewing" && e.key === "Escape") leave();
-  if (state === "listening" && "1234".includes(e.key)) answer($("tiles").children[e.key - 1]);
+  if (e.target.type !== "range" && state === "listening" && "1234".includes(e.key)) answer($("tiles").children[e.key - 1]);
 });
 
 const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };
 cast(); hang();
-readTally().then((t) => { tally = t; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
+readTally().then((t) => { tally = t?.recordings || {}; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
 $("pictures").onclick = (e) => { const b = e.target.closest("button"); if (b) view(byName[b.dataset.name], b); };
 
 for (const b of document.querySelectorAll("[data-play]")) b.onclick = async () => {
   wake();
   document.querySelectorAll("[data-play].on").forEach((o) => o.classList.remove("on"));
   b.classList.add("on");
-  const t = await play(b.dataset.play);
+  const t = await play(byName[b.dataset.play] ? best(byName[b.dataset.play]) : b.dataset.play);
   setTimeout(() => b.classList.remove("on"), t * 1000);
 };
 
 const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
-for (const d of deck) {
-  const li = document.createElement("li"), c = document.createElement("cite"); c.append(link(d.page, d.title));
-  li.append(`${capital(d.label)}: `, c, `, ${d.artist}, ${d.year}. Recorded by `, ...d.recordings.flatMap((r, i) => [i ? ", " : "", link(r.url, r.author)]), ".");
-  $("credits").append(li);
-}
-const more = document.createElement("li");
-more.append("Also heard: ", ...Object.values(extra).flatMap((r, i) => [i ? ", " : "", link(r.url, `${r.title} by ${r.author}`)]), ".");
-$("credits").append(more);
+document.querySelector("footer details").addEventListener("toggle", () => {
+  const people = (list) => list.flatMap((r, i) => [i ? ", " : "", link(r.url || `https://freesound.org/people/${r.author}/sounds/${r.id}/`, r.author)]);
+  for (const d of everything) {
+    const li = document.createElement("li");
+    if (d.artist) { const c = document.createElement("cite"); c.append(link(d.page, d.title)); li.append(`${capital(d.label)}: `, c, `, ${d.artist}, ${d.year}. Recorded by `); }
+    else li.append(`${capital(d.label)}: recorded by `);
+    li.append(...people(d.recordings), ".");
+    $("credits").append(li);
+  }
+  const more = document.createElement("li");
+  more.append("Also heard: ", ...Object.values(extra).flatMap((r, i) => [i ? ", " : "", link(r.url, `${r.title} by ${r.author}`)]), ".");
+  $("credits").append(more);
+}, { once: true });
+for (const e of document.querySelectorAll("[data-counted]")) e.hidden = !TALLY;
 
 if (paint.ok) stageEl.classList.add("gl");
 $("paint").addEventListener("webglcontextlost", () => stageEl.classList.remove("gl"));   // the plain picture is underneath

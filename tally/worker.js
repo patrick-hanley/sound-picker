@@ -1,49 +1,72 @@
-// Counts which noises people name right. It stores three things: a recording, what it was taken for, how many times.
+// Counts which noises people name right, like, and can't stand. One row per browser and recording.
 import { DurableObject } from "cloudflare:workers";
 import recordings from "./recordings.json";
+import { judge } from "./judge.js";
 
-const ENOUGH = 20;      // first hearings before a recording is judged
-const PASS = .6;        // right less often than this, and it is out of the game
 const NAMES = new Set(Object.values(recordings));
 const ORIGINS = ["https://patrick-hanley.github.io", "http://127.0.0.1:8899"];
 
 export class Tally extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS guesses (recording TEXT, guess TEXT, n INTEGER NOT NULL, PRIMARY KEY (recording, guess)) WITHOUT ROWID");
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS answers (player TEXT, recording TEXT, guess TEXT, opinion TEXT, seconds REAL, owner INTEGER NOT NULL, at INTEGER NOT NULL,
+      PRIMARY KEY (player, recording)) WITHOUT ROWID`);
   }
-  add(recording, guess) {
-    this.ctx.storage.sql.exec("INSERT INTO guesses VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1", recording, guess);
+  add(a) {   // the first guess stands; an opinion can be changed
+    this.sql.exec(`INSERT INTO answers VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET guess = COALESCE(guess, excluded.guess),
+      opinion = COALESCE(excluded.opinion, opinion), seconds = COALESCE(excluded.seconds, seconds), owner = excluded.owner`,
+      a.player, a.recording, a.guess ?? null, a.opinion ?? null, a.seconds ?? null, a.owner ? 1 : 0, Date.now());
+    this.stale = true;
   }
-  all() { return this.ctx.storage.sql.exec("SELECT recording, guess, n FROM guesses").toArray(); }
+  results() {   // worked out at most every 10 seconds, however many people ask
+    if (!this.kept || (this.stale && Date.now() - this.when > 1e4)) {
+      const rows = this.sql.exec("SELECT * FROM answers").toArray();
+      this.kept = { recordings: judge(rows, recordings), players: new Set(rows.map((r) => r.player)).size };
+      this.when = Date.now(); this.stale = false;
+    }
+    return this.kept;
+  }
+  players() {
+    const rows = this.sql.exec("SELECT * FROM answers").toArray(), people = {};
+    for (const r of rows) {
+      const p = people[r.player] ??= { first: r.at, last: r.at, answers: 0, right: 0, likes: 0, bads: 0, owner: 0 };
+      p.first = Math.min(p.first, r.at); p.last = Math.max(p.last, r.at); p.owner ||= r.owner;
+      if (r.guess) { p.answers++; if (r.guess === recordings[r.recording]) p.right++; }
+      if (r.opinion === "like") p.likes++; if (r.opinion === "bad") p.bads++;
+    }
+    return Object.values(people).sort((a, b) => b.last - a.last);
+  }
 }
 
-export function judge(rows) {
-  const result = {};
-  for (const { recording, guess, n } of rows) {
-    const r = result[recording] ??= { right: 0, total: 0, judged: false, out: false, guesses: {} };
-    r.guesses[guess] = n; r.total += n;
-    if (guess === recordings[recording]) r.right += n;
-  }
-  for (const r of Object.values(result)) { r.judged = r.total >= ENOUGH; r.out = r.judged && r.right / r.total < PASS; }
-  return result;
+function read(text) {   // -> an answer, or null if anything about it is wrong
+  let a; try { a = JSON.parse(text); } catch { return null; }
+  const { player, recording, guess, opinion, seconds } = a ?? {};
+  if (typeof player !== "string" || !/^[0-9a-f]{32}$/.test(player) || typeof recording !== "string" || !Object.hasOwn(recordings, recording)) return null;
+  if (guess === undefined && opinion === undefined) return null;
+  if (guess !== undefined && !NAMES.has(guess)) return null;
+  if (opinion !== undefined && !["like", "bad", ""].includes(opinion)) return null;
+  if (opinion === "like" ? !(typeof seconds === "number" && seconds >= .5 && seconds <= 10) : seconds !== undefined) return null;
+  return { player, recording, guess, opinion, seconds };
 }
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url), tally = env.TALLY.get(env.TALLY.idFromName("guesses"));
+    const { pathname } = new URL(request.url), tally = env.TALLY.get(env.TALLY.idFromName("answers"));
     const reply = (body, status = 200, more = {}) => new Response(body, { status, headers: { "Access-Control-Allow-Origin": "*", ...more } });
-    if (request.method === "GET" && url.pathname === "/")
-      return reply(JSON.stringify(judge(await tally.all())), 200, { "Content-Type": "application/json", "Cache-Control": "max-age=30" });
-    if (request.method === "POST" && url.pathname === "/guess") {
-      if (!ORIGINS.includes(request.headers.get("Origin"))) return reply("", 403);
-      const { success } = await env.LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "local" });
-      if (!success) return reply("", 429);
-      const [recording, guess, extra] = (await request.text()).slice(0, 80).split(" ");
-      if (!Object.hasOwn(recordings, recording) || !NAMES.has(guess) || extra !== undefined) return reply("", 400);
-      await tally.add(recording, guess);
-      return reply(null, 204);
-    }
-    return reply("", 404);
+    const json = (value, more) => reply(JSON.stringify(value), 200, { "Content-Type": "application/json", ...more });
+    if (request.method === "GET" && pathname === "/") return json(await tally.results(), { "Cache-Control": "max-age=10" });
+    if (request.method !== "POST") return reply("", 404);
+    if (!ORIGINS.includes(request.headers.get("Origin"))) return reply("", 403);
+    const { success } = await env.LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "local" });      // the address is used here and never kept
+    if (!success) return reply("", 429);
+    const text = (await request.text()).slice(0, 400);
+    const owner = (key) => Boolean(env.OWNER_KEY) && key === env.OWNER_KEY;
+    if (pathname === "/players") return owner(text) ? json(await tally.players(), { "Cache-Control": "no-store" }) : reply("", 403);
+    if (pathname !== "/answer") return reply("", 404);
+    const answer = read(text);
+    if (!answer) return reply("", 400);
+    await tally.add({ ...answer, owner: owner(JSON.parse(text).key) });
+    return reply(null, 204);
   },
 };

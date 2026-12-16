@@ -13,15 +13,24 @@ There are two things in this repository:
 
 - `docs/alive.js` is the WebGL shader that moves the paint; `docs/game.js` is the game and its sound. No libraries, no tracking.
 - `site/pictures.json` pairs each noise with a picture: artist, year, source page, and the spot the sound comes from.
-- `site/build.py` (needs `pillow` and `numpy`) makes `docs/art`, `docs/thumb`, `docs/snd` and `docs/deck.js` from that list, `library/`, and the original pictures in `site/art-src/`. The originals are not committed; each one's source page is in `pictures.json`.
+- `site/build.py` (needs `pillow` and `numpy`) makes `docs/art`, `docs/thumb` and `docs/deck.js` from that list and the original pictures in `site/art-src/`. The originals are not committed; each one's source page is in `pictures.json`.
+- `site/sounds.py` makes `docs/snd/*.mp3` and `docs/noises.js`: for each of the 273 noises, every kept recording, the one the toys started with, and three nobody has settled yet. Half of a game has pictures; in the other half the troll makes the noise himself and the answers are words. `site/kin.json` lists noises too alike to be offered against each other.
 
 Try it locally: `python3 -m http.server 8899` in this folder, then open http://127.0.0.1:8899/docs/
 
-### Which noises people get
+### What players decide (built; the counter is not online yet, so the live game hides these buttons)
 
-The game counts how often each recording is named right, and what it is mistaken for: [see the results](https://patrick-hanley.github.io/sound-picker/results.html). Only a browser's first hearing of a recording counts. Each noise rotates through all its kept recordings plus the one the toys play now (`site/toys.json`, `site/toy-sounds/`). After 20 answers, a recording named right less than 60% of the time leaves the game by itself; a picture leaves when all its recordings have. Both numbers are at the top of `tally/worker.js`.
+After each answer a player can say "I like it" or "It's bad", and drag the length (up to 10 s). [See the results](https://patrick-hanley.github.io/sound-picker/results.html).
 
-The counter is a Cloudflare Worker that stores three things: a recording, what it was taken for, and how many times. Deploy it from `tally/` with `npx wrangler deploy` (again after `site/build.py` adds a recording). To try it locally, run `npx wrangler dev --port 8787` there and open the game on port 8899.
+- **Liked:** two people like a recording and fewer call it bad, or the owner likes it.
+- **Out:** two people call it bad and no more than that like it, or the owner calls it bad, or fewer than 60% of its first 20 listeners can name it.
+- The numbers are at the top of `tally/judge.js`.
+
+A person is a browser: a random number kept in it. Names and addresses are not stored. The same browser gets recordings it has not heard before, until it has heard them all. The owner opens the game once with `?me=<key>` to be recognised; that browser also sees a list of players on the results page.
+
+To move on: run `.venv/bin/python site/sounds.py` (liked recordings join `library.json`, settled ones make room for new ones), deploy the counter again, push, then run `tools/import_sounds.py` in the [toys' repository](https://github.com/patrick-hanley/sentient).
+
+The counter is a Cloudflare Worker. Deploy it from `tally/` with `npx wrangler deploy`, and set the owner's key with `npx wrangler secret put OWNER_KEY`. To try it locally, run `npx wrangler dev --port 8787` there and open the game on port 8899. Tests: `node --test tally/*.test.js`.
 
 ## The picker
 
