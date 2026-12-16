@@ -1,5 +1,6 @@
 import { Stage } from "./alive.js";
 import { deck, extra } from "./deck.js";
+import { count, readTally } from "./tally.js";
 
 const $ = (id) => document.getElementById(id);
 const stageEl = $("stage"), paint = new Stage($("paint"));
@@ -12,6 +13,7 @@ const TWINS = [["rooster", "donkey", "dog", "hen", "cat"], ["sheep", "hen", "roo
 const RIGHT = ["Hmph.", "Lucky.", "Grr. Yes.", "You have ears, then.", "Fine.", "Who told you?", "Hmm. Correct."];
 const WRONG = ["Ha!", "Wrong!", "No, no, no.", "One board fewer.", "Hee hee. No."];
 
+const FEWEST = 14;   // pictures needed for a fair game, however many noises have failed
 const byName = Object.fromEntries(deck.map((d) => [d.name, d]));
 
 // ---- sound ------------------------------------------------------------------------------------------------
@@ -44,7 +46,13 @@ function load(name) {   // -> { buffer, loudness: 60 values a second, 0 to 1 }
   return buffers.get(name);
 }
 
+// Recordings this browser has already played: only a first hearing is a fair test of a noise.
+const heard = new Set((() => { try { return JSON.parse(localStorage.heard || "[]"); } catch { return []; } })());
+function remember(name) { heard.add(name); try { localStorage.heard = JSON.stringify([...heard]); } catch { /* private window */ } }
+
 async function play(name, { rate = 1, gain = 1, keep = false } = {}) {
+  if (byName[name]) name = byName[name].snd;
+  remember(name);
   const ticket = {};
   if (!keep) { stop(); playing = ticket; }
   let s;
@@ -139,9 +147,25 @@ async function cross() {
   go("greeting"); $("begin").focus({ preventScroll: true });
 }
 
+// Which recording stands for each picture, and which pictures are still in. Noises people could not name are out.
+let tally = {}, live = deck;
+function cast() {
+  const share = (r) => tally[r.id] ? tally[r.id].right / tally[r.id].total : 0;
+  const best = (d) => Math.max(...d.recordings.map(share));
+  for (const d of deck) {
+    const standing = d.recordings.filter((r) => !tally[r.id]?.out);
+    const need = (r) => (heard.has(`${d.name}-${r.id}`) ? 1e6 : 0) + (tally[r.id]?.total || 0);   // new to this person, then least tried
+    const chosen = standing.length ? shuffle(standing).sort((a, b) => need(a) - need(b))[0] : [...d.recordings].sort((a, b) => share(b) - share(a))[0];
+    d.snd = `${d.name}-${chosen.id}`; d.id = chosen.id; d.out = !standing.length;
+  }
+  live = deck.filter((d) => !d.out);
+  if (live.length < FEWEST) live = [...live, ...deck.filter((d) => d.out).sort((a, b) => best(b) - best(a)).slice(0, FEWEST - live.length)];
+}
+
 function deal() {
   results = [];
-  queue = shuffle(deck).slice(0, ROUNDS);
+  cast();
+  queue = shuffle(shuffle(live).sort((a, b) => heard.has(a.snd) - heard.has(b.snd)).slice(0, ROUNDS));
   if (queue[0].name === "troll") queue.reverse();
   $("bridge").innerHTML = "<li></li>".repeat(ROUNDS);
   prepare(queue[0]);
@@ -149,7 +173,7 @@ function deal() {
 
 function choices(d) {
   const unfair = new Set(TWINS.filter((t) => t.includes(d.name)).flat());
-  const others = shuffle(deck.filter((o) => o !== d && !unfair.has(o.name)));
+  const others = shuffle(live.filter((o) => o !== d && !unfair.has(o.name)));
   const chosen = [];
   for (const o of others) if (chosen.length < 3 && !chosen.some((c) => TWINS.some((t) => t.includes(c.name) && t.includes(o.name)))) chosen.push(o);
   return shuffle([d, ...chosen]);
@@ -158,7 +182,7 @@ function choices(d) {
 function prepare(d) {
   if (!d) return;
   d.choices = choices(d);
-  load(d.name).catch(() => {}); picture(`art/${d.name}.webp`); d.choices.forEach((c) => picture(`thumb/${c.name}.webp`));
+  load(d.snd).catch(() => {}); picture(`art/${d.name}.webp`); d.choices.forEach((c) => picture(`thumb/${c.name}.webp`));
 }
 
 function listen() {
@@ -173,6 +197,7 @@ function listen() {
   $("live").textContent = `Noise ${results.length + 1} of ${ROUNDS}. Which picture made it?`;
   $("eye").focus({ preventScroll: true });
   const d = round;
+  d.fresh = !heard.has(d.snd);
   setTimeout(() => state === "listening" && round === d && play(d.name), 550);
   prepare(queue[results.length + 1]);
 }
@@ -182,6 +207,7 @@ async function answer(tile) {
   const d = round, right = tile.dataset.name === d.name, from = $("tiles").querySelector(`[data-name="${d.name}"]`).getBoundingClientRect(), box = stageEl.getBoundingClientRect();
   go("revealed");
   results.push(right);
+  if (d.fresh) count(d.id, tile.dataset.name);
   $("bridge").children[results.length - 1].className = right ? "safe" : "gone";
   $("verdict").textContent = `${pick(right ? RIGHT : WRONG)} ${right ? capital(d.label) : `That was ${d.label}`}.`;
   credit(d);
@@ -267,7 +293,9 @@ addEventListener("keydown", (e) => {
   if (state === "listening" && "1234".includes(e.key)) answer($("tiles").children[e.key - 1]);
 });
 
-$("pictures").innerHTML = deck.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join("");
+const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };
+cast(); hang();
+readTally().then((t) => { tally = t; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
 $("pictures").onclick = (e) => { const b = e.target.closest("button"); if (b) view(byName[b.dataset.name], b); };
 
 for (const b of document.querySelectorAll("[data-play]")) b.onclick = async () => {
@@ -281,7 +309,7 @@ for (const b of document.querySelectorAll("[data-play]")) b.onclick = async () =
 const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
 for (const d of deck) {
   const li = document.createElement("li"), c = document.createElement("cite"); c.append(link(d.page, d.title));
-  li.append(`${capital(d.label)}: `, c, `, ${d.artist}, ${d.year}. Recorded by `, link(d.recording.url, d.recording.author), ".");
+  li.append(`${capital(d.label)}: `, c, `, ${d.artist}, ${d.year}. Recorded by `, ...d.recordings.flatMap((r, i) => [i ? ", " : "", link(r.url, r.author)]), ".");
   $("credits").append(li);
 }
 const more = document.createElement("li");

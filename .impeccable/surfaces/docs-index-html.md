@@ -5,7 +5,7 @@ primary_target: "docs/index.html"
 related_targets: []
 ---
 
-Mode: Experience. Public game at docs/index.html, separate from the private judging app. Audience: people sent a link, mostly on phones, adults and children. Job: laugh at the troll, play ten rounds, pass it on. Constraints: static, no tracking, no stored data, out-of-copyright art, CC0 sound, nothing plays before a tap.
+Mode: Experience. Public game at docs/index.html, separate from the private judging app. Audience: people sent a link, mostly on phones, adults and children. Job: laugh at the troll, play ten rounds, pass it on. Constraints: static, no tracking, only an anonymous count of right and wrong answers, out-of-copyright art, CC0 sound, nothing plays before a tap.
 
 ## Direction contract
 

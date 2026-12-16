@@ -17,6 +17,12 @@ There are two things in this repository:
 
 Try it locally: `python3 -m http.server 8899` in this folder, then open http://127.0.0.1:8899/docs/
 
+### Which noises people get
+
+The game counts how often each recording is named right, and what it is mistaken for: [see the results](https://patrick-hanley.github.io/sound-picker/results.html). Only a browser's first hearing of a recording counts. Each noise rotates through all its kept recordings plus the one the toys play now (`site/toys.json`, `site/toy-sounds/`). After 20 answers, a recording named right less than 60% of the time leaves the game by itself; a picture leaves when all its recordings have. Both numbers are at the top of `tally/worker.js`.
+
+The counter is a Cloudflare Worker that stores three things: a recording, what it was taken for, and how many times. Deploy it from `tally/` with `npx wrangler deploy` (again after `site/build.py` adds a recording). To try it locally, run `npx wrangler dev --port 8787` there and open the game on port 8899.
+
 ## The picker
 
 It plays one candidate sound from Freesound, you pick what you think it is from four choices (a blind test of whether it is recognisable), or mark it Bad. After a guess you can drag a length slider, then Keep or Skip. A sound can have several kept recordings; sounds with no pick yet are offered first. Kept sounds are saved as a database another project can import.

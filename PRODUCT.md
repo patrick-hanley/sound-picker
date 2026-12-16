@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Two surfaces share this repository. The private judging app is a Python standard-library server with one `index.html`. The public game is static files in `docs/`, served by GitHub Pages, with no build step and no server (chosen Dec 15 2026: visitors play only, nothing they do is stored).
+Two surfaces share this repository. The private judging app is a Python standard-library server with one `index.html`. The public game is static files in `docs/`, served by GitHub Pages, with no build step (chosen Dec 15 2026: visitors play only, no voting). Each answer is added to an anonymous count on a small Cloudflare Worker (`tally/`), asked for later the same day: recordings people cannot name are removed, so the toys get sounds people recognise.
 
 ## Users
 
@@ -31,7 +31,7 @@ Every sound in the game was kept by ear after a blind guess. They are picked for
 
 ## Capabilities and Constraints
 
-- The public game has no accounts, no tracking and no stored visitor data.
+- The public game has no accounts and no tracking. The only thing stored is a count per recording of what it was taken for; nothing identifies a visitor. The page says so.
 - Sounds are CC0 recordings from Freesound. Pictures must be out of copyright, or Patrick's own photographs.
 - Browsers play no sound before the first tap.
 

@@ -1,7 +1,6 @@
 {
  "wolf": {
   "label": "a wolf howling",
-  "sound": "380156",
   "title": "Little Red Riding Hood",
   "artist": "Gustave Doré",
   "year": "about 1862",
@@ -28,7 +27,6 @@
  },
  "cat": {
   "label": "a cat meowing",
-  "sound": "110011",
   "title": "Puss in Boots",
   "artist": "Gustave Doré",
   "year": "1867",
@@ -55,7 +53,6 @@
  },
  "frog": {
   "label": "a frog croaking",
-  "sound": "391520",
   "title": "Do Animals Have Souls?",
   "artist": "Theodor Kittelsen",
   "year": "about 1894",
@@ -86,7 +83,6 @@
  },
  "goat": {
   "label": "a goat bleating",
-  "sound": "581240",
   "title": "What Happened Then Stories",
   "artist": "unknown illustrator",
   "year": "1918",
@@ -113,7 +109,6 @@
  },
  "troll": {
   "label": "a troll roaring",
-  "sound": "444445",
   "title": "Three Billy Goats Gruff, from Christmas Fireside Stories",
   "artist": "illustrator of Asbjørnsen's tales",
   "year": "1800s",
@@ -140,7 +135,6 @@
  },
  "pig": {
   "label": "a pig oinking",
-  "sound": "442906",
   "title": "The Story of the Three Little Pigs",
   "artist": "L. Leslie Brooke",
   "year": "1905",
@@ -167,7 +161,6 @@
  },
  "stream": {
   "label": "a stream running",
-  "sound": "846435",
   "title": "The Frog Prince",
   "artist": "Walter Crane",
   "year": "1874",
@@ -194,7 +187,6 @@
  },
  "ghost_moan": {
   "label": "a ghost moaning",
-  "sound": "175944",
   "title": "Marley's Ghost, from A Christmas Carol",
   "artist": "John Leech",
   "year": "1843",
@@ -221,7 +213,6 @@
  },
  "clock": {
   "label": "a clock ticking",
-  "sound": "412751",
   "title": "The White Rabbit, from The Nursery Alice",
   "artist": "John Tenniel",
   "year": "1890",
@@ -248,7 +239,6 @@
  },
  "trumpet": {
   "label": "a trumpet fanfare",
-  "sound": "350428",
   "title": "The White Rabbit as herald, from Alice's Adventures in Wonderland",
   "artist": "John Tenniel",
   "year": "1865",
@@ -275,7 +265,6 @@
  },
  "dino_roar": {
   "label": "a dinosaur roaring",
-  "sound": "320345",
   "title": "Tyrannosaurus and Triceratops",
   "artist": "Charles R. Knight",
   "year": "about 1928",
@@ -302,7 +291,6 @@
  },
  "rooster": {
   "label": "a rooster crowing",
-  "sound": "200339",
   "title": "The Bremen Town Musicians",
   "artist": "Oskar Herrfurth",
   "year": "before 1934",
@@ -329,7 +317,6 @@
  },
  "monster_laugh": {
   "label": "a giant laughing",
-  "sound": "337164",
   "title": "Jack and the Beanstalk",
   "artist": "Arthur Rackham",
   "year": "1918",
@@ -356,7 +343,6 @@
  },
  "cauldron": {
   "label": "a cauldron bubbling",
-  "sound": "361540",
   "title": "The Three Witches from Macbeth",
   "artist": "Daniel Gardner",
   "year": "1775",
@@ -383,7 +369,6 @@
  },
  "bats": {
   "label": "a bat flapping",
-  "sound": "546823",
   "title": "Long-eared bat, from Art Forms in Nature",
   "artist": "Ernst Haeckel",
   "year": "1904",
@@ -410,7 +395,6 @@
  },
  "thunder": {
   "label": "a clap of thunder",
-  "sound": "399656",
   "title": "The Storm Spirits",
   "artist": "Evelyn De Morgan",
   "year": "about 1900",
@@ -437,7 +421,6 @@
  },
  "applause": {
   "label": "children cheering",
-  "sound": "736924",
   "title": "The Pied Piper of Hamelin",
   "artist": "Kate Greenaway",
   "year": "1888",
@@ -464,7 +447,6 @@
  },
  "witch_cackle": {
   "label": "a witch cackling",
-  "sound": "223851",
   "title": "Gems from Mother Goose",
   "artist": "unknown illustrator",
   "year": "1899",
@@ -491,7 +473,6 @@
  },
  "owl": {
   "label": "an owl hooting",
-  "sound": "465697",
   "title": "Snowy Owl, from The Birds of America",
   "artist": "John James Audubon",
   "year": "1827 to 1838",
@@ -518,7 +499,6 @@
  },
  "hen": {
   "label": "a hen clucking",
-  "sound": "456803",
   "title": "Hen with Twelve Chicks",
   "artist": "Ben Austrian",
   "year": "1900",
@@ -545,7 +525,6 @@
  },
  "sheep": {
   "label": "a sheep baaing",
-  "sound": "171149",
   "title": "Idyll with Sheep and Poultry",
   "artist": "Cornelius van Leemputten",
   "year": "before 1882",
@@ -572,7 +551,6 @@
  },
  "cow": {
   "label": "a cow mooing",
-  "sound": "163727",
   "title": "Study of a Cow",
   "artist": "Rosa Bonheur",
   "year": "1870s",
@@ -599,7 +577,6 @@
  },
  "donkey": {
   "label": "a donkey braying",
-  "sound": "560692",
   "title": "Young Lady with a Donkey on the Beach",
   "artist": "Albert Roosenboom",
   "year": "about 1870",
@@ -630,7 +607,6 @@
  },
  "snore_big": {
   "label": "somebody snoring",
-  "sound": "432996",
   "title": "The Land of Cockaigne",
   "artist": "Pieter Bruegel the Elder",
   "year": "1567",
@@ -657,7 +633,6 @@
  },
  "piano": {
   "label": "a piano playing",
-  "sound": "44353",
   "title": "Two Young Girls at the Piano",
   "artist": "Pierre-Auguste Renoir",
   "year": "1892",
@@ -684,7 +659,6 @@
  },
  "drum": {
   "label": "a drum beating",
-  "sound": "517860",
   "title": "Drummer Boy",
   "artist": "Thomas Couture",
   "year": "1857",
@@ -711,7 +685,6 @@
  },
  "yawn": {
   "label": "somebody yawning",
-  "sound": "151240",
   "title": "Self-Portrait, Yawning",
   "artist": "Joseph Ducreux",
   "year": "by 1783",
@@ -738,7 +711,6 @@
  },
  "dog": {
   "label": "a dog barking",
-  "sound": "180977",
   "title": "Lion: A Newfoundland Dog",
   "artist": "Edwin Landseer",
   "year": "1824",
@@ -765,7 +737,6 @@
  },
  "big_splash": {
   "label": "a big splash",
-  "sound": "442773",
   "title": "The Water Sprite",
   "artist": "Theodor Kittelsen",
   "year": "1904",
