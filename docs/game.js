@@ -16,8 +16,8 @@ const WRONG = ["Ha!", "Wrong!", "No, no, no.", "One board fewer.", "Hee hee. No.
 
 const FEWEST = 14;   // pictures needed for a fair game, however many noises have failed
 const everything = Object.entries(noises).map(([name, n]) => ({ name, ...n, ...deck.find((d) => d.name === name) }));
-const told = new URLSearchParams(location.search).get("story"), story = Object.hasOwn(stories, told || "") ? stories[told] : null;   // ?story=peter-and-the-wolf: only its noises
-const pool = story ? everything.filter((d) => story.names.includes(d.name)) : everything;
+let told = "", story = null, pool = everything;   // a story or a place: only its noises, also at ?story=peter-and-the-wolf
+const whence = () => story ? ` from ${story.title.replace(/^The /, "the ")}` : "";
 const pictures = everything.filter((d) => d.artist), unpainted = everything.filter((d) => !d.artist);
 const byName = Object.fromEntries(everything.map((d) => [d.name, d]));
 const KIN = [...kin, ...TWINS];
@@ -79,7 +79,7 @@ function shape(buffer) {   // loudness: 60 values a second, 0 to 1
 
 async function play(what, { rate = 1, gain = 1, keep = false } = {}) {
   const d = typeof what === "object" && what;      // a noise to name; a word is one of the page's own sounds
-  if (d) remember(d.id);
+  if (d && d === round && state !== "viewing" && state !== "ended") remember(d.id);      // his own roar at the end and the wall are not rounds
   const ticket = {};
   if (!keep) { stop(); playing = ticket; }
   let buffer;
@@ -206,6 +206,15 @@ function ranked(list) {
   const old = (d) => d.need > 9e5 ? 2 : d.need > 9e4 ? 1 : 0;      // heard, already judged, new: see need() above
   return shuffle(list).sort((a, b) => old(a) - old(b) || lately.get(a) - lately.get(b) || a.need - b.need);
 }
+function place(slug) {
+  told = slug; story = stories[slug] || null;
+  pool = story ? everything.filter((d) => story.names.includes(d.name)) : everything;
+  $("dare").textContent = `Ten noises${whence()}. Name them and I might let you\u00a0past.`;
+  for (const b of $("places").children) b.setAttribute("aria-pressed", b.dataset.place === slug);
+  const url = new URL(location); if (slug) url.searchParams.set("story", slug); else url.searchParams.delete("story");
+  if (url.href !== location.href) history.replaceState(null, "", url);
+}
+
 function deal() {
   results = [];
   cast();
@@ -328,11 +337,43 @@ async function finish() {
   stop(); await showFace();
   $("share").textContent = "Dare a friend";
   $("score").textContent = `${n} of ${queue.length}`;
-  $("farewell").textContent = n === queue.length ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
-  const all = pool.flatMap((d) => d.recordings), known = all.filter((r) => heard.has(r.id)).length, mine = story ? `noises from ${story.title}` : "noises";
+  $("farewell").textContent = $("farewell").dataset.said = n === queue.length ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
+  const all = pool.flatMap((d) => d.recordings), known = all.filter((r) => heard.has(r.id)).length, mine = `noises${whence()}`;
   $("more").textContent = known < all.length ? `You have heard ${known} of my ${all.length} ${mine}. ${all.length - known >= ROUNDS ? "Cross again and they will be new ones." : "That is nearly all of them."}` : `You have heard all my ${mine}.`;
   go("ended"); $("ended").focus({ preventScroll: true });
   play(best(byName.troll), { rate: .9 });
+}
+
+// The game's noises again, as one scene: the longest lies underneath, the others come and go from left to right.
+async function film() {
+  stop();
+  const players = queue.filter((d) => d.opinion !== "bad"), rate = 44100;
+  if (!players.length) return;
+  const button = $("film"), words = $("farewell"), before = words.dataset.said;
+  button.disabled = true;
+  const loaded = (await Promise.all(players.map((d) => load(`${d.id}.mp3`).then((b) => [d, b], () => null)))).filter(Boolean);
+  button.disabled = false;
+  if (state !== "ended" || !loaded.length) return;
+  const under = loaded.reduce((a, b) => b[1].duration > a[1].duration ? b : a), scenes = [];
+  let at = 1.2;
+  for (const pair of loaded) if (pair !== under) { const s = Math.min(pair[0].seconds, 4.5); scenes.push({ d: pair[0], cut: cut(pair[1], s), at }); at += Math.max(.8, s * .6); }
+  const length = Math.max(at + 2.5, Math.min(under[1].duration, 10)), studio = new OfflineAudioContext(2, Math.ceil(length * rate), rate);
+  const add = (buffer, start, gain, pan, loop) => {
+    const node = studio.createBufferSource(), g = studio.createGain(), p = studio.createStereoPanner();
+    node.buffer = buffer; node.loop = loop; p.pan.value = pan; g.gain.value = gain;
+    if (loop) { g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(gain, 1.2); g.gain.setValueAtTime(gain, length - 1.8); g.gain.linearRampToValueAtTime(0, length); }
+    node.connect(g).connect(p).connect(studio.destination); node.start(start);
+  };
+  add(under[1], 0, .3, 0, true);
+  scenes.forEach((s, i) => add(s.cut, s.at, .75, scenes.length > 1 ? (i % 2 ? .75 : -.75) * (.4 + .6 * i / (scenes.length - 1)) : 0, false));
+  buffers.set("film.wav", studio.startRendering());
+  await buffers.get("film.wav");
+  if (state !== "ended") return;
+  play("film");      // a moment later it is the ticket in `playing`
+  const mine = playing, say = (text, when) => setTimeout(() => { if (playing === mine && state === "ended") words.textContent = text; }, when * 1000);
+  say(`${capital(under[0].label)}.`, 0);
+  for (const s of scenes) say(`${capital(s.d.label)}.`, s.at);
+  say(before, length);
 }
 
 async function share() {
@@ -388,6 +429,8 @@ $("next").onclick = () => state === "viewing" ? leave() : results.length < queue
 $("again").onclick = () => play(round);
 $("replay").onclick = () => { deal(); listen(); };
 $("share").onclick = share;
+$("film").onclick = film;
+$("elsewhere").onclick = () => { stop(); deal(); go("greeting"); $("places").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); };
 $("paint").onclick = () => { if (state === "revealed" || state === "viewing") play(round); else if (state === "ended" || state === "greeting") play("roar", { rate: .9 }); };
 addEventListener("keydown", (e) => {
   if (state === "viewing" && e.key === "Escape") leave();
@@ -397,7 +440,12 @@ addEventListener("keydown", (e) => {
 
 const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };
 cast(); hang();
-if (story) $("greeting").querySelector(".big").textContent = `Ten noises from ${story.title}. Name them and I might let you past.`;
+$("places").append(...[["", { title: "Everywhere" }], ...Object.entries(stories)].map(([slug, s]) => {
+  const b = document.createElement("button"); b.textContent = s.title; b.dataset.place = slug; return b;
+}));
+const asked = new URLSearchParams(location.search).get("story") || "";
+place(Object.hasOwn(stories, asked) ? asked : "");
+$("places").onclick = (e) => { const b = e.target.closest("button"); if (b) { place(b.dataset.place); deal(); } };
 readMine();
 readTally().then((t) => { tally = t?.recordings || {}; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
 $("pictures").onclick = (e) => { const b = e.target.closest("button"); if (b) view(byName[b.dataset.name], b); };

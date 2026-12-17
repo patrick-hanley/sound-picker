@@ -52,19 +52,29 @@
  "doorbell": {
   "label": "a doorbell",
   "query": "doorbell ding dong",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "The Big City"
+  ]
  },
  "door_creak": {
   "label": "a creaky door",
   "query": "door creak",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "The Office",
+   "The Cinema"
+  ]
  },
  "footsteps": {
   "label": "footsteps",
   "query": "footsteps wood",
   "seconds": 2.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Big City",
+   "The Office",
+   "The Cinema"
   ]
  },
  "birds": {
@@ -88,7 +98,10 @@
  "thunder": {
   "label": "thunder",
   "query": "thunder",
-  "seconds": 2.5
+  "seconds": 2.5,
+  "stories": [
+   "The Cinema"
+  ]
  },
  "owl": {
   "label": "an owl hooting",
@@ -98,7 +111,10 @@
  "dog": {
   "label": "a dog barking",
   "query": "dog bark",
-  "seconds": 1.2
+  "seconds": 1.2,
+  "stories": [
+   "The Big City"
+  ]
  },
  "cat": {
   "label": "a cat meowing",
@@ -165,12 +181,18 @@
  "bubbles": {
   "label": "bubbles",
   "query": "bubbles",
-  "seconds": 1.5
+  "seconds": 1.5,
+  "stories": [
+   "The Ocean"
+  ]
  },
  "clock": {
   "label": "a clock ticking",
   "query": "clock ticking",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "The Office"
+  ]
  },
  "school_bell": {
   "label": "a school bell",
@@ -180,22 +202,34 @@
  "applause": {
   "label": "children cheering",
   "query": "kids cheering applause",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "The Orchestra"
+  ]
  },
  "yawn": {
   "label": "a big yawn",
   "query": "yawn",
-  "seconds": 2.2
+  "seconds": 2.2,
+  "stories": [
+   "The Office"
+  ]
  },
  "giggle": {
   "label": "a giggle",
   "query": "child giggle",
-  "seconds": 1.8
+  "seconds": 1.8,
+  "stories": [
+   "Art Class"
+  ]
  },
  "sigh": {
   "label": "a sigh",
   "query": "sighing",
-  "seconds": 1.8
+  "seconds": 1.8,
+  "stories": [
+   "The Office"
+  ]
  },
  "goat": {
   "label": "a goat bleating",
@@ -217,7 +251,8 @@
   "query": "big splash water",
   "seconds": 3.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Ocean"
   ]
  },
  "troll": {
@@ -275,13 +310,18 @@
   "query": "trumpet fanfare",
   "seconds": 2.5,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra",
+   "The Cinema"
   ]
  },
  "crowd": {
   "label": "a crowd murmuring",
   "query": "crowd murmur",
-  "seconds": 2.5
+  "seconds": 2.5,
+  "stories": [
+   "The Big City"
+  ]
  },
  "snore_big": {
   "label": "a big creature snoring",
@@ -371,7 +411,8 @@
   "seconds": 4.0,
   "stories": [
    "Sleeping Beauty",
-   "The Legend of Sleepy Hollow"
+   "The Legend of Sleepy Hollow",
+   "The Cinema"
   ]
  },
  "horse_snort": {
@@ -467,7 +508,8 @@
   "query": "seagulls",
   "seconds": 3.0,
   "stories": [
-   "Treasure Island"
+   "Treasure Island",
+   "The Ocean"
   ]
  },
  "whale": {
@@ -475,7 +517,8 @@
   "query": "whale song",
   "seconds": 4.0,
   "stories": [
-   "Pinocchio"
+   "Pinocchio",
+   "The Ocean"
   ]
  },
  "dolphin": {
@@ -483,7 +526,8 @@
   "query": "dolphin",
   "seconds": 2.5,
   "stories": [
-   "The Little Mermaid"
+   "The Little Mermaid",
+   "The Ocean"
   ]
  },
  "cricket": {
@@ -655,7 +699,9 @@
   "label": "a seal barking",
   "query": "seal bark",
   "seconds": 2.5,
-  "stories": []
+  "stories": [
+   "The Ocean"
+  ]
  },
  "dragon_roar": {
   "label": "a dragon roaring",
@@ -696,7 +742,8 @@
   "seconds": 5.0,
   "stories": [
    "Treasure Island",
-   "Where the Wild Things Are"
+   "Where the Wild Things Are",
+   "The Ocean"
   ]
  },
  "storm": {
@@ -705,7 +752,8 @@
   "seconds": 5.0,
   "stories": [
    "Robinson Crusoe",
-   "The Little Mermaid"
+   "The Little Mermaid",
+   "The Ocean"
   ]
  },
  "wind_howl": {
@@ -735,7 +783,9 @@
   "label": "water dripping",
   "query": "water drip",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "Art Class"
+  ]
  },
  "waterfall": {
   "label": "a waterfall",
@@ -749,7 +799,8 @@
   "seconds": 4.0,
   "stories": [
    "The Wind in the Willows",
-   "The Owl and the Pussycat"
+   "The Owl and the Pussycat",
+   "The Ocean"
   ]
  },
  "fire_crackle": {
@@ -885,7 +936,8 @@
   "query": "underwater",
   "seconds": 4.0,
   "stories": [
-   "The Little Mermaid"
+   "The Little Mermaid",
+   "The Ocean"
   ]
  },
  "puddle": {
@@ -901,7 +953,8 @@
   "stories": [
    "The Ugly Duckling",
    "The Gingerbread Man",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Ocean"
   ]
  },
  "door_slam": {
@@ -917,7 +970,8 @@
   "stories": [
    "The Secret Garden",
    "Bluebeard",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Office"
   ]
  },
  "gate_creak": {
@@ -1027,7 +1081,9 @@
   "label": "church bells",
   "query": "church bells",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "The Big City"
+  ]
  },
  "sleigh_bells": {
   "label": "sleigh bells",
@@ -1048,7 +1104,8 @@
   "query": "gong",
   "seconds": 4.0,
   "stories": [
-   "Aladdin"
+   "Aladdin",
+   "The Orchestra"
   ]
  },
  "tea_pour": {
@@ -1088,7 +1145,8 @@
   "seconds": 3.0,
   "stories": [
    "Stone Soup",
-   "The Magic Porridge Pot"
+   "The Magic Porridge Pot",
+   "Art Class"
   ]
  },
  "sizzle": {
@@ -1196,7 +1254,8 @@
   "query": "scissors",
   "seconds": 2.0,
   "stories": [
-   "Rapunzel"
+   "Rapunzel",
+   "Art Class"
   ]
  },
  "spinning_wheel": {
@@ -1213,7 +1272,8 @@
   "query": "hammer nail",
   "seconds": 3.0,
   "stories": [
-   "The Three Little Pigs"
+   "The Three Little Pigs",
+   "The Building Site"
   ]
  },
  "tapping": {
@@ -1229,7 +1289,8 @@
   "query": "hand saw wood",
   "seconds": 3.0,
   "stories": [
-   "The Three Little Pigs"
+   "The Three Little Pigs",
+   "The Building Site"
   ]
  },
  "axe": {
@@ -1247,7 +1308,8 @@
   "seconds": 3.0,
   "stories": [
    "The Tale of Peter Rabbit",
-   "Treasure Island"
+   "Treasure Island",
+   "The Building Site"
   ]
  },
  "pickaxe": {
@@ -1255,7 +1317,8 @@
   "query": "pickaxe",
   "seconds": 3.0,
   "stories": [
-   "Snow White"
+   "Snow White",
+   "The Building Site"
   ]
  },
  "coins": {
@@ -1264,7 +1327,8 @@
   "seconds": 2.0,
   "stories": [
    "Jack and the Beanstalk",
-   "Treasure Island"
+   "Treasure Island",
+   "The Office"
   ]
  },
  "chest_open": {
@@ -1279,19 +1343,27 @@
   "label": "a page turning",
   "query": "page turn",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "Art Class",
+   "The Office"
+  ]
  },
  "pencil": {
   "label": "a pencil scribbling",
   "query": "pencil writing",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "Art Class"
+  ]
  },
  "paper": {
   "label": "paper crumpling",
   "query": "paper crumple",
   "seconds": 2.0,
-  "stories": []
+  "stories": [
+   "Art Class",
+   "The Office"
+  ]
  },
  "zip": {
   "label": "a zip",
@@ -1320,7 +1392,8 @@
   "query": "bricks",
   "seconds": 2.5,
   "stories": [
-   "The Three Little Pigs"
+   "The Three Little Pigs",
+   "The Building Site"
   ]
  },
  "collapse": {
@@ -1328,7 +1401,8 @@
   "query": "collapse crash",
   "seconds": 3.0,
   "stories": [
-   "The Three Little Pigs"
+   "The Three Little Pigs",
+   "The Building Site"
   ]
  },
  "crash": {
@@ -1337,7 +1411,8 @@
   "seconds": 2.5,
   "stories": [
    "Humpty Dumpty",
-   "Jack and the Beanstalk"
+   "Jack and the Beanstalk",
+   "The Building Site"
   ]
  },
  "bang": {
@@ -1359,7 +1434,8 @@
   "query": "whoosh",
   "seconds": 1.5,
   "stories": [
-   "Peter Pan"
+   "Peter Pan",
+   "The Cinema"
   ]
  },
  "splat": {
@@ -1397,7 +1473,8 @@
   "seconds": 2.0,
   "stories": [
    "Peter Pan",
-   "Treasure Island"
+   "Treasure Island",
+   "The Cinema"
   ]
  },
  "arrow": {
@@ -1414,7 +1491,8 @@
   "seconds": 3.0,
   "stories": [
    "Peter Pan",
-   "Treasure Island"
+   "Treasure Island",
+   "The Cinema"
   ]
  },
  "ship_creak": {
@@ -1423,7 +1501,8 @@
   "seconds": 4.0,
   "stories": [
    "Treasure Island",
-   "Peter Pan"
+   "Peter Pan",
+   "The Ocean"
   ]
  },
  "sail": {
@@ -1431,7 +1510,8 @@
   "query": "sail flapping",
   "seconds": 3.0,
   "stories": [
-   "Treasure Island"
+   "Treasure Island",
+   "The Ocean"
   ]
  },
  "chain": {
@@ -1439,7 +1519,8 @@
   "query": "chain rattle",
   "seconds": 2.5,
   "stories": [
-   "A Christmas Carol"
+   "A Christmas Carol",
+   "The Building Site"
   ]
  },
  "castle_gate": {
@@ -1464,14 +1545,17 @@
   "seconds": 3.0,
   "stories": [
    "Robin Hood",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "ship_horn": {
   "label": "a ship's horn",
   "query": "ship horn",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Ocean"
+  ]
  },
  "pirate": {
   "label": "a pirate saying arr",
@@ -1487,7 +1571,8 @@
   "seconds": 3.0,
   "stories": [
    "Where the Wild Things Are",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "drum_roll": {
@@ -1495,7 +1580,9 @@
   "query": "drum roll",
   "seconds": 3.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra",
+   "The Cinema"
   ]
  },
  "harp": {
@@ -1503,7 +1590,8 @@
   "query": "harp glissando",
   "seconds": 3.0,
   "stories": [
-   "Jack and the Beanstalk"
+   "Jack and the Beanstalk",
+   "The Orchestra"
   ]
  },
  "flute": {
@@ -1512,7 +1600,8 @@
   "seconds": 4.0,
   "stories": [
    "The Pied Piper of Hamelin",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "fiddle": {
@@ -1521,20 +1610,25 @@
   "seconds": 4.0,
   "stories": [
    "Hey Diddle Diddle",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "piano": {
   "label": "a piano",
   "query": "piano melody",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "The Orchestra"
+  ]
  },
  "music_box": {
   "label": "a music box",
   "query": "music box",
   "seconds": 5.0,
-  "stories": []
+  "stories": [
+   "The Orchestra"
+  ]
  },
  "whistling": {
   "label": "someone whistling a tune",
@@ -1557,7 +1651,8 @@
   "query": "waltz",
   "seconds": 5.0,
   "stories": [
-   "Cinderella"
+   "Cinderella",
+   "The Orchestra"
   ]
  },
  "circus": {
@@ -1647,7 +1742,9 @@
   "label": "a gasp",
   "query": "gasp",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "The Cinema"
+  ]
  },
  "laugh": {
   "label": "a grown-up laughing",
@@ -1660,7 +1757,8 @@
   "query": "evil laugh",
   "seconds": 3.0,
   "stories": [
-   "Snow White"
+   "Snow White",
+   "The Cinema"
   ]
  },
  "baby_cry": {
@@ -1712,7 +1810,9 @@
   "label": "a loud whistle",
   "query": "whistle",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "The Building Site"
+  ]
  },
  "ho_ho_ho": {
   "label": "Santa laughing ho ho ho",
@@ -1726,7 +1826,9 @@
   "label": "a heartbeat",
   "query": "heartbeat",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Cinema"
+  ]
  },
  "blow_candle": {
   "label": "blowing out a candle",
@@ -1764,14 +1866,17 @@
   "seconds": 1.5,
   "stories": [
    "The Wind in the Willows",
-   "The Wheels on the Bus"
+   "The Wheels on the Bus",
+   "The Big City"
   ]
  },
  "car_start": {
   "label": "a car starting",
   "query": "car start",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Big City"
+  ]
  },
  "old_car": {
   "label": "an old motor car",
@@ -1786,7 +1891,8 @@
   "query": "windshield wipers",
   "seconds": 3.0,
   "stories": [
-   "The Wheels on the Bus"
+   "The Wheels on the Bus",
+   "The Big City"
   ]
  },
  "bus_door": {
@@ -1794,33 +1900,41 @@
   "query": "bus door",
   "seconds": 2.5,
   "stories": [
-   "The Wheels on the Bus"
+   "The Wheels on the Bus",
+   "The Big City"
   ]
  },
  "bicycle_bell": {
   "label": "a bicycle bell",
   "query": "bicycle bell",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "The Big City"
+  ]
  },
  "fire_engine": {
   "label": "a fire engine siren",
   "query": "fire truck siren",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "The Big City"
+  ]
  },
  "tractor": {
   "label": "a tractor",
   "query": "tractor",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "The Building Site"
+  ]
  },
  "digger": {
   "label": "a digger",
   "query": "excavator",
   "seconds": 4.0,
   "stories": [
-   "Mike Mulligan and His Steam Shovel"
+   "Mike Mulligan and His Steam Shovel",
+   "The Building Site"
   ]
  },
  "airplane": {
@@ -1833,19 +1947,25 @@
   "label": "a helicopter",
   "query": "helicopter",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "The Big City"
+  ]
  },
  "rocket": {
   "label": "a rocket launching",
   "query": "rocket launch",
   "seconds": 5.0,
-  "stories": []
+  "stories": [
+   "The Cinema"
+  ]
  },
  "robot": {
   "label": "a robot beeping",
   "query": "robot beep",
   "seconds": 2.5,
-  "stories": []
+  "stories": [
+   "The Cinema"
+  ]
  },
  "carriage": {
   "label": "a horse and carriage",
@@ -1885,7 +2005,9 @@
   "label": "an old telephone ringing",
   "query": "old telephone ring",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Office"
+  ]
  },
  "fireworks": {
   "label": "fireworks",
@@ -1905,7 +2027,8 @@
   "seconds": 4.0,
   "stories": [
    "The Elves and the Shoemaker",
-   "Pinocchio"
+   "Pinocchio",
+   "The Building Site"
   ]
  },
  "water_mill": {
@@ -2002,7 +2125,8 @@
   "query": "timpani",
   "seconds": 3.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "oboe": {
@@ -2010,7 +2134,8 @@
   "query": "oboe",
   "seconds": 4.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "clarinet": {
@@ -2018,7 +2143,8 @@
   "query": "clarinet",
   "seconds": 4.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "bassoon": {
@@ -2026,7 +2152,8 @@
   "query": "bassoon",
   "seconds": 4.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "french_horn": {
@@ -2034,7 +2161,8 @@
   "query": "french horn",
   "seconds": 4.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "strings": {
@@ -2042,7 +2170,8 @@
   "query": "violins",
   "seconds": 5.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
   ]
  },
  "marching_band": {
@@ -2050,7 +2179,936 @@
   "query": "marching band",
   "seconds": 5.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Orchestra"
+  ]
+ },
+ "paint_brush": {
+  "label": "a paintbrush on paper",
+  "query": "paint brush paper",
+  "seconds": 3.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "crayon": {
+  "label": "a crayon scribbling",
+  "query": "crayon",
+  "seconds": 3.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "marker": {
+  "label": "a squeaky marker pen",
+  "query": "marker pen",
+  "seconds": 3.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "chalk": {
+  "label": "chalk on a blackboard",
+  "query": "chalk",
+  "seconds": 3.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "spray_paint": {
+  "label": "a can of spray paint",
+  "query": "spray paint",
+  "seconds": 3.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "tape_pull": {
+  "label": "sticky tape coming off the roll",
+  "query": "tape pull",
+  "seconds": 2.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "paper_tear": {
+  "label": "paper tearing",
+  "query": "paper tear",
+  "seconds": 2.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "sharpener": {
+  "label": "a pencil being sharpened",
+  "query": "pencil sharpener",
+  "seconds": 3.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "sandpaper": {
+  "label": "sandpaper rubbing",
+  "query": "sandpaper",
+  "seconds": 3.0,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "camera": {
+  "label": "a camera clicking",
+  "query": "camera shutter",
+  "seconds": 1.5,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "glitter": {
+  "label": "a jar of beads rattling",
+  "query": "beads",
+  "seconds": 2.5,
+  "stories": [
+   "Art Class"
+  ]
+ },
+ "cello": {
+  "label": "a cello playing",
+  "query": "cello",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "double_bass": {
+  "label": "a double bass being plucked",
+  "query": "double bass",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "saxophone": {
+  "label": "a saxophone playing",
+  "query": "saxophone",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "trombone": {
+  "label": "a trombone playing",
+  "query": "trombone",
+  "seconds": 3.5,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "tuba": {
+  "label": "a tuba playing",
+  "query": "tuba",
+  "seconds": 3.5,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "accordion": {
+  "label": "an accordion playing",
+  "query": "accordion",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "banjo": {
+  "label": "a banjo playing",
+  "query": "banjo",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "guitar": {
+  "label": "a guitar playing",
+  "query": "acoustic guitar",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "electric_guitar": {
+  "label": "an electric guitar",
+  "query": "electric guitar riff",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "ukulele": {
+  "label": "a ukulele playing",
+  "query": "ukulele",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "harmonica": {
+  "label": "a harmonica playing",
+  "query": "harmonica",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "xylophone": {
+  "label": "a xylophone playing",
+  "query": "xylophone",
+  "seconds": 3.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "triangle": {
+  "label": "a triangle ringing",
+  "query": "triangle instrument",
+  "seconds": 3.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "tambourine": {
+  "label": "a tambourine shaking",
+  "query": "tambourine",
+  "seconds": 3.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "maracas": {
+  "label": "maracas shaking",
+  "query": "maracas",
+  "seconds": 3.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "cymbal": {
+  "label": "a cymbal crashing",
+  "query": "cymbal crash",
+  "seconds": 3.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "bagpipes": {
+  "label": "bagpipes playing",
+  "query": "bagpipes",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "recorder": {
+  "label": "a recorder playing",
+  "query": "recorder flute",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "pan_pipes": {
+  "label": "pan pipes playing",
+  "query": "pan flute",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "bongos": {
+  "label": "bongo drums",
+  "query": "bongo",
+  "seconds": 3.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "sitar": {
+  "label": "a sitar playing",
+  "query": "sitar",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "didgeridoo": {
+  "label": "a didgeridoo droning",
+  "query": "didgeridoo",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "kazoo": {
+  "label": "a kazoo",
+  "query": "kazoo",
+  "seconds": 3.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "steel_drum": {
+  "label": "a steel drum playing",
+  "query": "steel drum",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "castanets": {
+  "label": "castanets clicking",
+  "query": "castanets",
+  "seconds": 2.5,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "harpsichord": {
+  "label": "a harpsichord playing",
+  "query": "harpsichord",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "kalimba": {
+  "label": "a thumb piano playing",
+  "query": "kalimba",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "drum_kit": {
+  "label": "somebody playing a drum kit",
+  "query": "drum solo",
+  "seconds": 4.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "tuning_up": {
+  "label": "an orchestra tuning up",
+  "query": "orchestra tuning",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "choir": {
+  "label": "a choir singing",
+  "query": "choir",
+  "seconds": 5.0,
+  "stories": [
+   "The Orchestra"
+  ]
+ },
+ "traffic": {
+  "label": "busy city traffic",
+  "query": "city traffic",
+  "seconds": 5.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "subway": {
+  "label": "an underground train rushing in",
+  "query": "subway train arriving",
+  "seconds": 6.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "police_siren": {
+  "label": "a police siren",
+  "query": "police siren",
+  "seconds": 4.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "crossing_beep": {
+  "label": "a crossing signal beeping",
+  "query": "crosswalk signal",
+  "seconds": 3.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "skateboard": {
+  "label": "a skateboard rolling past",
+  "query": "skateboard",
+  "seconds": 4.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "motorbike": {
+  "label": "a motorbike roaring off",
+  "query": "motorcycle",
+  "seconds": 4.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "elevator": {
+  "label": "a lift arriving with a ding",
+  "query": "elevator ding",
+  "seconds": 3.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "garbage_truck": {
+  "label": "a rubbish truck",
+  "query": "garbage truck",
+  "seconds": 5.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "car_door": {
+  "label": "a car door shutting",
+  "query": "car door close",
+  "seconds": 1.5,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "pigeons": {
+  "label": "pigeons cooing",
+  "query": "pigeon cooing",
+  "seconds": 3.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "cash_register": {
+  "label": "a cash register",
+  "query": "cash register",
+  "seconds": 2.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "coffee_machine": {
+  "label": "a coffee machine hissing",
+  "query": "espresso machine",
+  "seconds": 4.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "tram": {
+  "label": "a tram going by",
+  "query": "tram",
+  "seconds": 5.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "basketball": {
+  "label": "a basketball bouncing",
+  "query": "basketball bounce",
+  "seconds": 3.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "street_crowd": {
+  "label": "a crowded street",
+  "query": "city street people",
+  "seconds": 5.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "fountain": {
+  "label": "a city fountain",
+  "query": "fountain",
+  "seconds": 4.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "shop_bell": {
+  "label": "a shop door bell tinkling",
+  "query": "shop door bell",
+  "seconds": 2.0,
+  "stories": [
+   "The Big City"
+  ]
+ },
+ "foghorn": {
+  "label": "a foghorn in the mist",
+  "query": "foghorn",
+  "seconds": 5.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "sonar": {
+  "label": "a submarine's sonar",
+  "query": "sonar ping",
+  "seconds": 4.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "buoy_bell": {
+  "label": "a bell on a buoy",
+  "query": "buoy bell",
+  "seconds": 5.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "motorboat": {
+  "label": "a motorboat speeding by",
+  "query": "motorboat",
+  "seconds": 4.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "diver": {
+  "label": "a diver breathing underwater",
+  "query": "scuba breathing",
+  "seconds": 5.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "pebble_beach": {
+  "label": "waves dragging over pebbles",
+  "query": "pebble beach waves",
+  "seconds": 6.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "wave_crash": {
+  "label": "a huge wave crashing",
+  "query": "wave crash",
+  "seconds": 5.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "anchor": {
+  "label": "an anchor chain dropping",
+  "query": "anchor chain",
+  "seconds": 4.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "flag_flap": {
+  "label": "a flag flapping in the wind",
+  "query": "flag flapping",
+  "seconds": 4.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "fishing_reel": {
+  "label": "a fishing reel spinning",
+  "query": "fishing reel",
+  "seconds": 3.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "seal_colony": {
+  "label": "a beach full of sea lions",
+  "query": "sea lions",
+  "seconds": 5.0,
+  "stories": [
+   "The Ocean"
+  ]
+ },
+ "jackhammer": {
+  "label": "a jackhammer",
+  "query": "jackhammer",
+  "seconds": 3.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "drill": {
+  "label": "an electric drill",
+  "query": "electric drill",
+  "seconds": 3.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "electric_saw": {
+  "label": "an electric saw",
+  "query": "circular saw",
+  "seconds": 3.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "truck_reversing": {
+  "label": "a lorry beeping as it reverses",
+  "query": "truck reversing",
+  "seconds": 4.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "cement_mixer": {
+  "label": "a cement mixer turning",
+  "query": "cement mixer",
+  "seconds": 4.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "nail_gun": {
+  "label": "a nail gun",
+  "query": "nail gun",
+  "seconds": 2.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "welding": {
+  "label": "sparks from a welder",
+  "query": "welding",
+  "seconds": 3.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "rocks_tipping": {
+  "label": "a load of rocks tipping out",
+  "query": "rocks falling",
+  "seconds": 4.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "ratchet": {
+  "label": "a ratchet clicking",
+  "query": "ratchet",
+  "seconds": 2.5,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "metal_pipe": {
+  "label": "a metal pipe dropping",
+  "query": "metal pipe falling",
+  "seconds": 2.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "grinder": {
+  "label": "a grinder throwing sparks",
+  "query": "angle grinder",
+  "seconds": 3.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "sledgehammer": {
+  "label": "a sledgehammer smashing a wall",
+  "query": "sledgehammer",
+  "seconds": 3.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "tape_measure": {
+  "label": "a tape measure snapping back",
+  "query": "tape measure",
+  "seconds": 2.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "air_hiss": {
+  "label": "air hissing out of a hose",
+  "query": "air compressor release",
+  "seconds": 2.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "crane": {
+  "label": "a crane's winch whining",
+  "query": "crane",
+  "seconds": 4.0,
+  "stories": [
+   "The Building Site"
+  ]
+ },
+ "typing": {
+  "label": "fingers typing on a keyboard",
+  "query": "keyboard typing",
+  "seconds": 3.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "typewriter": {
+  "label": "a typewriter",
+  "query": "typewriter",
+  "seconds": 4.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "printer": {
+  "label": "a printer printing",
+  "query": "printer printing",
+  "seconds": 4.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "stapler": {
+  "label": "a stapler",
+  "query": "stapler",
+  "seconds": 1.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "phone_buzz": {
+  "label": "a phone buzzing on a desk",
+  "query": "phone vibrating",
+  "seconds": 3.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "mouse_click": {
+  "label": "a computer mouse clicking",
+  "query": "mouse click",
+  "seconds": 1.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "drawer": {
+  "label": "a drawer opening and closing",
+  "query": "drawer open close",
+  "seconds": 2.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "shredder": {
+  "label": "a paper shredder",
+  "query": "paper shredder",
+  "seconds": 3.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "squeaky_chair": {
+  "label": "a squeaky chair",
+  "query": "chair squeak",
+  "seconds": 2.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "pen_click": {
+  "label": "a pen clicking",
+  "query": "pen click",
+  "seconds": 1.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "water_cooler": {
+  "label": "a water cooler glugging",
+  "query": "water cooler",
+  "seconds": 3.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "message_ping": {
+  "label": "a message pinging",
+  "query": "notification ding",
+  "seconds": 1.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "rubber_stamp": {
+  "label": "a rubber stamp thumping",
+  "query": "rubber stamp",
+  "seconds": 1.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "dial_up": {
+  "label": "an old computer dialling up",
+  "query": "dial up modem",
+  "seconds": 5.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "microwave": {
+  "label": "a microwave finishing",
+  "query": "microwave beep",
+  "seconds": 4.0,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "hole_punch": {
+  "label": "a hole punch",
+  "query": "hole punch",
+  "seconds": 1.5,
+  "stories": [
+   "The Office"
+  ]
+ },
+ "projector": {
+  "label": "an old film projector",
+  "query": "film projector",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "popcorn": {
+  "label": "popcorn popping",
+  "query": "popcorn popping",
+  "seconds": 4.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "radio_tuning": {
+  "label": "somebody tuning an old radio",
+  "query": "radio tuning",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "record_scratch": {
+  "label": "a record scratching",
+  "query": "record scratch",
+  "seconds": 1.5,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "ufo": {
+  "label": "a flying saucer landing",
+  "query": "ufo",
+  "seconds": 4.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "spaceship": {
+  "label": "a spaceship humming",
+  "query": "spaceship hum",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "alien": {
+  "label": "an alien talking",
+  "query": "alien voice",
+  "seconds": 3.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "riser": {
+  "label": "something big about to happen",
+  "query": "cinematic riser",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "boom": {
+  "label": "a huge movie boom",
+  "query": "cinematic boom",
+  "seconds": 3.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "suspense": {
+  "label": "spooky suspense music",
+  "query": "suspense",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "time_machine": {
+  "label": "a time machine",
+  "query": "time machine",
+  "seconds": 4.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "space_door": {
+  "label": "a spaceship door sliding open",
+  "query": "sci fi door",
+  "seconds": 2.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "avalanche": {
+  "label": "an avalanche",
+  "query": "avalanche",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "volcano": {
+  "label": "a volcano rumbling",
+  "query": "volcano",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "steam_train": {
+  "label": "a steam train chuffing",
+  "query": "steam train",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
+  ]
+ },
+ "rain_window": {
+  "label": "rain lashing a window",
+  "query": "rain window",
+  "seconds": 5.0,
+  "stories": [
+   "The Cinema"
   ]
  }
 }
