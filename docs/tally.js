@@ -1,5 +1,5 @@
 // Counts which noises people can name and like. The counter is in tally/.
-const LIVE = "";
+const LIVE = "https://whos-that-tally.troll-bridge.workers.dev";
 export const TALLY = location.hostname === "127.0.0.1" ? "http://127.0.0.1:8787" : LIVE;
 
 const stored = (key) => { try { return localStorage[key]; } catch { return undefined; } };

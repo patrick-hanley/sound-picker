@@ -18,7 +18,7 @@ There are two things in this repository:
 
 Try it locally: `python3 -m http.server 8899` in this folder, then open http://127.0.0.1:8899/docs/
 
-### What players decide (built; the counter is not online yet, so the live game hides these buttons)
+### What players decide
 
 After each answer a player can say "I like it" or "It's bad", and drag the length (up to 10 s). [See the results](https://patrick-hanley.github.io/sound-picker/results.html).
 
