@@ -1,12 +1,12 @@
 import { Stage } from "./alive.js";
 import { deck, extra } from "./deck.js";
 import { noises, kin, stories } from "./noises.js";
-import { TALLY, heard, owner, readTally, remember, tell } from "./tally.js";
+import { TALLY, heard, owner, readMine, readTally, remember, tell } from "./tally.js";
 
 const $ = (id) => document.getElementById(id);
 const stageEl = $("stage"), paint = new Stage($("paint"));
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const ROUNDS = 10, PAINTED = 5;   // half of a game has pictures to choose from, the other half only names: most noises were never painted
+const ROUNDS = 10, PAINTED = 3;   // rounds with pictures to choose from; the rest have only names, as most noises were never painted
 
 // Pictures that would be unfair side by side: one holds the other's animal, or the two noises are near twins.
 const TWINS = [["rooster", "donkey", "dog", "hen", "cat"], ["sheep", "hen", "rooster", "goat"], ["troll", "goat", "monster_laugh", "dino_roar"], ["stream", "big_splash", "cauldron", "frog"],
@@ -199,14 +199,21 @@ function cast() {
   if (live.length < FEWEST) live = [...live, ...pictures.filter((d) => d.out).sort((a, b) => b.known - a.known).slice(0, FEWEST - live.length)];
 }
 
-const most = (list, n) => shuffle(shuffle(list).sort((a, b) => a.need - b.need).slice(0, n));
+// Best first: noises with a recording this person has not heard, and among those the ones they last heard longest ago.
+function ranked(list) {
+  const at = new Map([...heard].map((id, i) => [id, i]));
+  const lately = new Map(list.map((d) => [d, Math.max(-1, ...d.recordings.map((r) => at.get(r.id) ?? -1))]));
+  const old = (d) => d.need > 9e5 ? 2 : d.need > 9e4 ? 1 : 0;      // heard, already judged, new: see need() above
+  return shuffle(list).sort((a, b) => old(a) - old(b) || lately.get(a) - lately.get(b) || a.need - b.need);
+}
 function deal() {
   results = [];
   cast();
-  const left = pool.filter((d) => !d.out);
-  const seen = most(left.filter((d) => live.includes(d)), PAINTED), named = most(left.filter((d) => !d.artist), ROUNDS - seen.length);
-  if (seen[0]?.name === "troll") seen.reverse();
-  queue = named.flatMap((d, i) => seen[i] ? [seen[i], d] : [d]).concat(seen.slice(named.length));
+  const left = ranked(pool.filter((d) => !d.out));
+  const seen = story ? [] : left.filter((d) => live.includes(d)).slice(0, PAINTED);      // a story has too few painted noises to promise any
+  queue = shuffle([...seen, ...left.filter((d) => story || !d.artist).slice(0, ROUNDS - seen.length)]);
+  const first = queue.findIndex((d) => d.artist && d.name !== "troll");      // open with a picture when there is one
+  if (first > 0) queue.unshift(...queue.splice(first, 1));
   dealt = new Set(queue);
   $("bridge").innerHTML = "<li></li>".repeat(queue.length);
   prepare(queue[0]);
@@ -214,8 +221,8 @@ function deal() {
 
 function another(d) {   // a noise to take the place of one that was too bad to guess
   const fresh = (list) => list.filter((o) => !o.out && !dealt.has(o));
-  const list = [fresh(pool.filter((o) => Boolean(o.artist) === Boolean(d.artist))), fresh(pool), fresh(everything), everything.filter((o) => !queue.includes(o))].find((l) => l.length);
-  const [next] = most(list, 1);
+  const list = [fresh(pool.filter((o) => story || Boolean(o.artist) === Boolean(d.artist))), fresh(pool), fresh(everything), everything.filter((o) => !queue.includes(o))].find((l) => l.length);
+  const [next] = ranked(list);
   dealt.add(next);
   return next;
 }
@@ -323,7 +330,7 @@ async function finish() {
   $("score").textContent = `${n} of ${queue.length}`;
   $("farewell").textContent = n === queue.length ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
   const all = pool.flatMap((d) => d.recordings), known = all.filter((r) => heard.has(r.id)).length, mine = story ? `noises from ${story.title}` : "noises";
-  $("more").textContent = known < all.length ? `You have heard ${known} of my ${all.length} ${mine}. Cross again and they will be new ones.` : `You have heard all my ${mine}.`;
+  $("more").textContent = known < all.length ? `You have heard ${known} of my ${all.length} ${mine}. ${all.length - known >= ROUNDS ? "Cross again and they will be new ones." : "That is nearly all of them."}` : `You have heard all my ${mine}.`;
   go("ended"); $("ended").focus({ preventScroll: true });
   play(best(byName.troll), { rate: .9 });
 }
@@ -391,6 +398,7 @@ addEventListener("keydown", (e) => {
 const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };
 cast(); hang();
 if (story) $("greeting").querySelector(".big").textContent = `Ten noises from ${story.title}. Name them and I might let you past.`;
+readMine();
 readTally().then((t) => { tally = t?.recordings || {}; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
 $("pictures").onclick = (e) => { const b = e.target.closest("button"); if (b) view(byName[b.dataset.name], b); };
 

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from picker import UA, Picker, cut, excerpt, slug, wav_bytes  # noqa: E402
 
 TRIAL = 3
+TRIAL_STORY = 5      # for noises in a story that has its own game: there are fewer of them, so each needs more recordings
 GAME = 10     # noises in one game: a story with fewer has no game of its own
 ROAR = "650592"      # what the troll on the bridge shouts, so never one of the noises to name
 NOT_FOR_CHILDREN = re.compile(r"f+u+c+k|shit|\bsex|porn|orgasm|\bass\b|bitch|\bguns?\b|suicid|\brape|murder|torture|gore\b|vomit|puke|erotic|nsfw|moan|fart|\bdrunk|\bwhore|penis|\bcum\b|damn|\bhell\b", re.I)
@@ -78,7 +79,9 @@ def main():
                                            **({"toy": 1} if plays.get(name) == id else {}), **({"kept": 1} if library.get(id, {}).get("verdict") == "keep" else {})})
         used.add(id)
 
+    told = [t for s in sounds.values() for t in s.get("stories", [])]
     for name, s in sounds.items():
+        most = TRIAL_STORY if any(told.count(t) >= GAME for t in s.get("stories", [])) else TRIAL
         noises[name] = {"label": s["label"], "recordings": []}
         for id, r in library.items():
             if r["name"] == name and r["verdict"] == "keep" and id != ROAR:
@@ -92,7 +95,7 @@ def main():
             if c["id"] in library or c["id"] in used or t.get("out") or NOT_FOR_CHILDREN.search(c["title"]):
                 continue
             if not t.get("liked"):
-                if trial == TRIAL:
+                if trial == most:
                     continue
                 trial += 1
             try:

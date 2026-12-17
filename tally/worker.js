@@ -27,6 +27,11 @@ export class Tally extends DurableObject {
     }
     return this.kept;
   }
+  mine(player) {   // this browser is the owner's: so is everything it said. -> what the owner has heard, oldest first
+    this.sql.exec("UPDATE answers SET owner = 1 WHERE player = ? AND owner = 0", player);
+    this.stale = true;
+    return this.sql.exec("SELECT recording FROM answers WHERE owner = 1 ORDER BY at").toArray().map((r) => r.recording);
+  }
   players() {
     const rows = this.sql.exec("SELECT * FROM answers").toArray(), people = {};
     for (const r of rows) {
@@ -63,6 +68,11 @@ export default {
     const text = (await request.text()).slice(0, 400);
     const owner = (key) => Boolean(env.OWNER_KEY) && key === env.OWNER_KEY;
     if (pathname === "/players") return owner(text) ? json(await tally.players(), { "Cache-Control": "no-store" }) : reply("", 403);
+    if (pathname === "/mine") {
+      let a; try { a = JSON.parse(text); } catch { return reply("", 400); }
+      if (!owner(a?.key)) return reply("", 403);
+      return /^[0-9a-f]{32}$/.test(a.player) ? json(await tally.mine(a.player), { "Cache-Control": "no-store" }) : reply("", 400);
+    }
     if (pathname !== "/answer") return reply("", 404);
     const answer = read(text);
     if (!answer) return reply("", 400);

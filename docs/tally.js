@@ -15,7 +15,7 @@ if (TALLY) store("player", player);
 
 // Recordings this browser has already played: they are not played again while there are new ones.
 export const heard = new Set((() => { try { return JSON.parse(stored("heard") || "[]").map((s) => s.split("-").pop()); } catch { return []; } })());
-export function remember(id) { heard.add(id); store("heard", JSON.stringify([...heard])); }
+export function remember(id) { heard.delete(id); heard.add(id); store("heard", JSON.stringify([...heard])); }
 
 export function tell(recording, what) {   // what: { guess } or { opinion, seconds }. The game never waits for it
   if (!TALLY || (navigator.webdriver && TALLY === LIVE)) return;      // test robots would spoil the numbers
@@ -25,6 +25,17 @@ export function tell(recording, what) {   // what: { guess } or { opinion, secon
 export async function readTally() {   // -> { players, recordings: { id: { right, total, judged, guesses, likes, bads, liked, out, seconds } } }
   if (!TALLY) return null;
   try { return await (await fetch(TALLY, { signal: AbortSignal.timeout(4000) })).json(); } catch { return null; }
+}
+
+// The owner plays in several browsers: what any of them heard is not new in the others, and this one's answers become the owner's.
+export async function readMine() {
+  if (!TALLY || !owner || (navigator.webdriver && TALLY === LIVE)) return;
+  const r = await fetch(`${TALLY}/mine`, { method: "POST", body: JSON.stringify({ player, key: owner }) }).catch(() => null);
+  if (!r?.ok) return;
+  const here = [...heard];
+  heard.clear();
+  for (const id of [...await r.json(), ...here]) { heard.delete(id); heard.add(id); }
+  store("heard", JSON.stringify([...heard]));
 }
 
 export async function readPlayers() {
