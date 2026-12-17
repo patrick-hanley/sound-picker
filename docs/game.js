@@ -153,7 +153,7 @@ function frame(now) {
 
 // ---- the game ---------------------------------------------------------------------------------------------
 const behind = [$("wall"), $("morning"), document.querySelector("footer")];
-let state = "asleep", queue = [], round = null, results = [], cameFrom = null;
+let state = "asleep", queue = [], dealt = new Set(), round = null, results = [], cameFrom = null;
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
 function go(next) { state = next; stageEl.dataset.state = next; }
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -197,15 +197,24 @@ function cast() {
   if (live.length < FEWEST) live = [...live, ...pictures.filter((d) => d.out).sort((a, b) => b.known - a.known).slice(0, FEWEST - live.length)];
 }
 
+const most = (list, n) => shuffle(shuffle(list).sort((a, b) => a.need - b.need).slice(0, n));
 function deal() {
   results = [];
   cast();
-  const most = (list, n) => shuffle(shuffle(list).sort((a, b) => a.need - b.need).slice(0, n));
   const seen = most(live, PAINTED), named = most(unpainted.filter((d) => !d.out), ROUNDS - PAINTED);
   if (seen[0].name === "troll") seen.reverse();
   queue = seen.flatMap((d, i) => named[i] ? [d, named[i]] : [d]);
+  dealt = new Set(queue);
   $("bridge").innerHTML = "<li></li>".repeat(queue.length);
   prepare(queue[0]);
+}
+
+function another(d) {   // a noise to take the place of one that was too bad to guess
+  const fresh = (list) => list.filter((o) => !o.out && !dealt.has(o));
+  const pool = [fresh(d.artist ? live : unpainted), fresh(everything), everything.filter((o) => !queue.includes(o))].find((list) => list.length);
+  const [next] = most(pool, 1);
+  dealt.add(next);
+  return next;
 }
 
 function choices(d) {
@@ -238,19 +247,33 @@ function listen() {
   $("live").textContent = `Noise ${results.length + 1} of ${queue.length}. ${painted ? "Which picture made it?" : "What is the troll doing?"}`;
   $(painted ? "eye" : "ear").focus({ preventScroll: true });
   const d = round;
-  d.fresh = !heard.has(d.id); d.opinion = "";
-  setTimeout(() => state === "listening" && round === d && play(d), 550);
+  d.fresh = !heard.has(d.id); d.opinion = ""; d.begun = false;
+  setTimeout(() => { if (state === "listening" && round === d) { d.begun = true; play(d); } }, 550);
   prepare(queue[results.length + 1]);
 }
 
-async function answer(tile) {
+function answer(tile) {
   if (state !== "listening") return;
-  const d = round, right = tile.dataset.name === d.name, from = $("tiles").querySelector(`[data-name="${d.name}"]`).getBoundingClientRect(), box = stageEl.getBoundingClientRect();
-  go("revealed");
+  const d = round, right = tile.dataset.name === d.name;
   results.push(right);
   if (d.fresh) tell(d.id, { guess: tile.dataset.name });
   $("bridge").children[results.length - 1].className = right ? "safe" : "gone";
-  $("verdict").textContent = `${pick(right ? RIGHT : WRONG)} ${right ? capital(d.label) : `That was ${d.label}`}.`;
+  reveal(d, `${pick(right ? RIGHT : WRONG)} ${right ? capital(d.label) : `That was ${d.label}`}.`);
+}
+
+function dud() {   // too bad to guess: no board is lost, and another noise takes its place
+  if (state !== "listening" || !round.begun) return;      // a double tap on "Next noise" lands here before anything has played
+  const d = round;
+  judge("bad");
+  queue[results.length] = another(d);
+  prepare(queue[results.length]);
+  reveal(d, `Fine, that one doesn’t count. It was ${d.label}.`);
+}
+
+async function reveal(d, verdict) {
+  const from = $("tiles").querySelector(`[data-name="${d.name}"]`).getBoundingClientRect(), box = stageEl.getBoundingClientRect();
+  go("revealed");
+  $("verdict").textContent = verdict;
   credit(d); ask(d);
   $("next").textContent = results.length < queue.length ? "Next noise" : "Off the bridge";
   $("next").hidden = false;
@@ -318,7 +341,7 @@ async function view(d, tile) {
   d = best(d);
   wake();
   if (cameFrom) return;
-  cameFrom = { state, tile, unpainted: stageEl.classList.contains("unpainted"), paint: { ...paint.p }, image: paint.image, verdict: $("verdict").textContent, credit: $("credit").innerHTML, next: $("next").textContent };
+  cameFrom = { state, round, tile, unpainted: stageEl.classList.contains("unpainted"), paint: { ...paint.p }, image: paint.image, verdict: $("verdict").textContent, credit: $("credit").innerHTML, next: $("next").textContent };
   const from = tile.getBoundingClientRect();
   $("verdict").textContent = `${capital(d.label)}.`; credit(d); $("next").textContent = "Back to the wall";
   await showPicture(d);
@@ -336,7 +359,7 @@ function leave() {
   $("verdict").textContent = c.verdict; $("credit").innerHTML = c.credit; $("next").textContent = c.next;
   if (c.image) { $("still").src = c.image.src; paint.show(c.image, c.paint); }
   stageEl.classList.toggle("unpainted", c.unpainted);
-  round = queue[results.length - (c.state === "revealed" ? 1 : 0)] || null;
+  round = c.round;
   go(c.state); c.tile.focus({ preventScroll: true });
 }
 
@@ -345,6 +368,7 @@ for (const kind of ["pointerup", "keydown"]) addEventListener(kind, () => { if (
 $("cross").onclick = cross;
 $("begin").onclick = listen;
 $("eye").onclick = $("ear").onclick = () => play(round);
+$("dud").onclick = dud;
 $("like").onclick = () => judge("like");
 $("bad").onclick = () => judge("bad");
 $("length").oninput = (e) => { round.seconds = Number(e.target.value); vote(round); };
@@ -358,6 +382,7 @@ $("paint").onclick = () => { if (state === "revealed" || state === "viewing") pl
 addEventListener("keydown", (e) => {
   if (state === "viewing" && e.key === "Escape") leave();
   if (e.target.type !== "range" && state === "listening" && "1234".includes(e.key)) answer($("tiles").children[e.key - 1]);
+  if (state === "listening" && e.key === "b" && TALLY && !e.metaKey && !e.ctrlKey) dud();
 });
 
 const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };

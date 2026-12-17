@@ -20,7 +20,7 @@ Try it locally: `python3 -m http.server 8899` in this folder, then open http://1
 
 ### What players decide
 
-After each answer a player can say "I like it" or "It's bad", and drag the length (up to 10 s). [See the results](https://patrick-hanley.github.io/sound-picker/results.html).
+A player who can't make a noise out can call it a "Bad sound" before guessing: it does not count and another takes its place. After each answer they can say "I like it" or "It's bad", and drag the length (up to 10 s). [See the results](https://patrick-hanley.github.io/sound-picker/results.html).
 
 - **Liked:** two people like a recording and fewer call it bad, or the owner likes it.
 - **Out:** two people call it bad and no more than that like it, or the owner calls it bad, or fewer than 60% of its first 20 listeners can name it.
