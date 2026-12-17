@@ -183,8 +183,14 @@ async function cross() {
 
 // Which recording stands for each noise, and which noises are still in. The ones people could not name, or could not stand, are out.
 let tally = {}, live = pictures;
+const said = {};      // recording -> what this person called it since the page opened; the counter's answer is older
+const about = (r) => tally[r.id] || { right: 0, total: 0, likes: 0 };
+// How badly the toys need this noise: 0 they have a recording somebody likes, 1 they have none, 2 they have none and are waiting for it.
+function wanted(d) {
+  const good = (r) => !about(r).out && said[r.id] !== "bad" && (r.kept || r.toy || about(r).liked || said[r.id] === "like");
+  return d.recordings.some(good) ? 0 : d.first ? 2 : 1;
+}
 function cast() {
-  const about = (r) => tally[r.id] || { right: 0, total: 0, likes: 0 };
   const share = (r) => about(r).total ? about(r).right / about(r).total : 0;
   const need = (r) => (heard.has(r.id) ? 1e6 : 0)                // new to this person
     + (owner && r.kept ? 1e5 : 0)                                // the owner has already judged these
@@ -199,12 +205,13 @@ function cast() {
   if (live.length < FEWEST) live = [...live, ...pictures.filter((d) => d.out).sort((a, b) => b.known - a.known).slice(0, FEWEST - live.length)];
 }
 
-// Best first: noises with a recording this person has not heard, and among those the ones they last heard longest ago.
+// Best first: noises with a recording this person has not heard, then those the toys need most, then the ones last heard longest ago.
 function ranked(list) {
   const at = new Map([...heard].map((id, i) => [id, i]));
   const lately = new Map(list.map((d) => [d, Math.max(-1, ...d.recordings.map((r) => at.get(r.id) ?? -1))]));
   const old = (d) => d.need > 9e5 ? 2 : d.need > 9e4 ? 1 : 0;      // heard, already judged, new: see need() above
-  return shuffle(list).sort((a, b) => old(a) - old(b) || lately.get(a) - lately.get(b) || a.need - b.need);
+  const want = new Map(list.map((d) => [d, wanted(d)]));
+  return shuffle(list).sort((a, b) => old(a) - old(b) || want.get(b) - want.get(a) || lately.get(a) - lately.get(b) || a.need - b.need);
 }
 function place(slug) {
   told = slug; story = stories[slug] || null;
@@ -224,6 +231,7 @@ function deal() {
   const first = queue.findIndex((d) => d.artist && d.name !== "troll");      // open with a picture when there is one
   if (first > 0) queue.unshift(...queue.splice(first, 1));
   dealt = new Set(queue);
+  needs();
   $("bridge").innerHTML = "<li></li>".repeat(queue.length);
   prepare(queue[0]);
 }
@@ -318,19 +326,57 @@ function credit(d) { $("credit").innerHTML = ""; if (!d.artist) { $("credit").te
 // ---- should the toys have this one, and how long? -----------------------------------------------------------
 function ask(d) {
   $("length").max = d.longest; $("length").value = d.seconds;
+  $("should").textContent = state === "audition" ? "Would you believe this one?" : wanted(d) ? `The toys still need ${d.label}. Will this one do?` : "Should the toys have this one?";
   $("length").parentElement.hidden = d.longest < 1;
   vote(d);
 }
 function vote(d) {
+  const take = $("takes").querySelector(`[data-id="${d.id}"]`);
+  if (take) take.dataset.said = d.opinion;
   $("like").setAttribute("aria-pressed", d.opinion === "like"); $("bad").setAttribute("aria-pressed", d.opinion === "bad");
   $("seconds").textContent = `${d.seconds.toFixed(1)} s`; $("length").setAttribute("aria-valuetext", `${d.seconds.toFixed(1)} seconds`);
 }
 function judge(opinion) {
   const d = round;
   d.opinion = d.opinion === opinion ? "" : opinion;      // a second tap takes it back
+  said[d.id] = d.opinion;
   tell(d.id, { opinion: d.opinion, ...(d.opinion === "like" && { seconds: d.seconds }) });
   vote(d);
 }
+
+// ---- helping the toys: a noise they have no good recording of, and all we have of it, side by side ------------
+let waiting = [];
+const takes = (d) => d.recordings.filter((r) => !about(r).out && said[r.id] !== "bad");
+const lacking = () => ranked(pool.filter((d) => wanted(d) && takes(d).length));
+function needs() {
+  const n = lacking().length;
+  for (const b of document.querySelectorAll(".needs")) { b.textContent = n === 1 ? "Help the toys: 1 noise missing" : `Help the toys: ${n} noises missing`; b.hidden = !TALLY || !n; }
+}
+function help() {
+  waiting = lacking();
+  audition();
+}
+async function audition() {
+  const d = waiting.shift();
+  if (!d) return menu();
+  stop(); go("audition");
+  const list = takes(d).sort((a, b) => heard.has(a.id) - heard.has(b.id)).slice(0, 6);
+  $("takes").innerHTML = list.map((r, i) => `<button data-id="${r.id}" aria-pressed="false" aria-label="Recording ${i + 1}">${i + 1}</button>`).join("");
+  $("verdict").textContent = `The toys still need ${d.label}.`;
+  $("next").textContent = waiting.length ? "Next missing noise" : "Back to the bridge"; $("next").hidden = false;
+  const hear = (r) => {
+    round = { ...d, id: r.id, seconds: r.s, longest: r.max, by: r.author, opinion: said[r.id] || "" };
+    for (const b of $("takes").children) b.setAttribute("aria-pressed", b.dataset.id === r.id);
+    $("credit").textContent = `Number ${list.indexOf(r) + 1} of ${list.length}, recorded by ${r.author}. Like the best one.`;
+    ask(round); play(round);
+  };
+  $("takes").onclick = (e) => { const b = e.target.closest("button"); if (b) hear(list.find((r) => r.id === b.dataset.id)); };
+  for (const r of list.slice(1)) load(`${r.id}.mp3`).catch(() => {});
+  hear(list[0]);
+  $("live").textContent = $("verdict").textContent;
+  if (d.artist) await showPicture(d); else showFace(HIGH());
+}
+function menu() { stop(); deal(); showFace(); go("greeting"); $("places").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); }
 
 async function finish() {
   const n = results.filter(Boolean).length;
@@ -340,7 +386,7 @@ async function finish() {
   $("farewell").textContent = $("farewell").dataset.said = n === queue.length ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
   const all = pool.flatMap((d) => d.recordings), known = all.filter((r) => heard.has(r.id)).length, mine = `noises${whence()}`;
   $("more").textContent = known < all.length ? `You have heard ${known} of my ${all.length} ${mine}. ${all.length - known >= ROUNDS ? "Cross again and they will be new ones." : "That is nearly all of them."}` : `You have heard all my ${mine}.`;
-  go("ended"); $("ended").focus({ preventScroll: true });
+  needs(); go("ended"); $("ended").focus({ preventScroll: true });
   play(best(byName.troll), { rate: .9 });
 }
 
@@ -425,16 +471,18 @@ $("bad").onclick = () => judge("bad");
 $("length").oninput = (e) => { round.seconds = Number(e.target.value); vote(round); };
 $("length").onchange = () => { play(round); if (round.opinion === "like") tell(round.id, { opinion: "like", seconds: round.seconds }); };
 $("tiles").onclick = (e) => { const b = e.target.closest("button"); if (b) answer(b); };
-$("next").onclick = () => state === "viewing" ? leave() : results.length < queue.length ? listen() : finish();
+$("next").onclick = () => state === "viewing" ? leave() : state === "audition" ? audition() : results.length < queue.length ? listen() : finish();
 $("again").onclick = () => play(round);
 $("replay").onclick = () => { deal(); listen(); };
 $("share").onclick = share;
 $("film").onclick = film;
-$("elsewhere").onclick = () => { stop(); deal(); go("greeting"); $("places").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); };
-$("paint").onclick = () => { if (state === "revealed" || state === "viewing") play(round); else if (state === "ended" || state === "greeting") play("roar", { rate: .9 }); };
+$("elsewhere").onclick = $("back").onclick = menu;
+for (const b of document.querySelectorAll(".needs")) b.onclick = help;
+$("paint").onclick = () => { if (["revealed", "viewing", "audition"].includes(state)) play(round); else if (state === "ended" || state === "greeting") play("roar", { rate: .9 }); };
 addEventListener("keydown", (e) => {
   if (state === "viewing" && e.key === "Escape") leave();
   if (e.target.type !== "range" && state === "listening" && "1234".includes(e.key)) answer($("tiles").children[e.key - 1]);
+  if (state === "audition" && e.target.type !== "range" && /^[1-6]$/.test(e.key)) $("takes").children[e.key - 1]?.click();
   if (state === "listening" && e.key === "b" && TALLY && !e.metaKey && !e.ctrlKey) dud();
 });
 
@@ -472,7 +520,7 @@ document.querySelector("footer details").addEventListener("toggle", () => {
   more.append("Also heard: ", ...Object.values(extra).flatMap((r, i) => [i ? ", " : "", link(r.url, `${r.title} by ${r.author}`)]), ".");
   $("credits").append(more);
 }, { once: true });
-for (const e of document.querySelectorAll("[data-counted]")) e.hidden = !TALLY;
+for (const e of document.querySelectorAll("[data-counted]:not(.needs)")) e.hidden = !TALLY;
 
 if (paint.ok) stageEl.classList.add("gl");
 $("paint").addEventListener("webglcontextlost", () => stageEl.classList.remove("gl"));   // the plain picture is underneath

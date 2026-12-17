@@ -41,7 +41,7 @@
     <div class="words" id="greeting">
       <p class="big" id="dare">Ten noises. Name them and I might let you&nbsp;past.</p>
       <div id="places" role="group" aria-label="Where the noises come from"></div>
-      <button class="plank" id="begin">Go on, then</button>
+      <div class="row"><button class="plank" id="begin">Go on, then</button><button class="plain needs" data-counted hidden></button></div>
     </div>
 
     <div id="round">
@@ -53,19 +53,20 @@
     <div class="words" id="reveal" tabindex="-1">
       <p class="big" id="verdict"></p>
       <p class="aside" id="credit"></p>
+      <div id="takes" role="group" aria-label="Recordings to choose from"></div>
       <div id="judge" data-counted hidden role="group" aria-label="Should the toys have this one?">
-        <p>Should the toys have this one?</p>
+        <p id="should">Should the toys have this one?</p>
         <button id="like" aria-pressed="false">I like it</button><button id="bad" aria-pressed="false">It&rsquo;s bad</button>
         <label>Length <input type="range" id="length" min="0.5" max="10" step="0.1"><output id="seconds" for="length"></output></label>
       </div>
-      <div class="row"><button class="plank" id="next">Next noise</button><button class="plain" id="again">Hear it again</button></div>
+      <div class="row"><button class="plank" id="next">Next noise</button><button class="plain" id="again">Hear it again</button><button class="plain" id="back">Back</button></div>
     </div>
 
     <div class="words" id="ended" tabindex="-1">
       <p class="huge" id="score"></p>
       <p class="big" id="farewell"></p>
       <div class="row"><button class="plank" id="replay">Cross again</button><button class="plank" id="film">Hear the film</button></div>
-      <div class="row"><button class="plain" id="elsewhere">Go somewhere else</button><button class="plain" id="share">Dare a friend</button></div>
+      <div class="row"><button class="plain" id="elsewhere">Go somewhere else</button><button class="plain" id="share">Dare a friend</button><button class="plain needs" data-counted hidden></button></div>
       <p class="aside" id="more"></p>
       <p class="aside"><a href="snd/roar.wav" download="troll-roar.wav">Keep the roar</a> (a sound file, free to use)</p>
     </div>

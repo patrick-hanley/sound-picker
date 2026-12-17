@@ -20,6 +20,8 @@ from picker import UA, Picker, cut, excerpt, slug, wav_bytes  # noqa: E402
 
 TRIAL = 3
 TRIAL_STORY = 5      # for noises in a story that has its own game: there are fewer of them, so each needs more recordings
+TRIAL_FIRST = 8      # for noises the toys need first (site/first.json) and nobody has liked a recording of yet
+FEWEST = 2           # a noise nobody likes yet with fewer than this left to try: search for more
 GAME = 10     # noises in one game: a story with fewer has no game of its own
 ROAR = "650592"      # what the troll on the bridge shouts, so never one of the noises to name
 NOT_FOR_CHILDREN = re.compile(r"f+u+c+k|shit|\bsex|porn|orgasm|\bass\b|bitch|\bguns?\b|suicid|\brape|murder|torture|gore\b|vomit|puke|erotic|nsfw|moan|fart|\bdrunk|\bwhore|penis|\bcum\b|damn|\bhell\b", re.I)
@@ -79,16 +81,36 @@ def main():
                                            **({"toy": 1} if plays.get(name) == id else {}), **({"kept": 1} if library.get(id, {}).get("verdict") == "keep" else {})})
         used.add(id)
 
+    first = json.loads((ROOT / "site" / "first.json").read_text())      # what the toys are waiting for
     told = [t for s in sounds.values() for t in s.get("stories", [])]
     for name, s in sounds.items():
         most = TRIAL_STORY if any(told.count(t) >= GAME for t in s.get("stories", [])) else TRIAL
         noises[name] = {"label": s["label"], "recordings": []}
+        if name in first["names"] or set(first["stories"]) & set(s.get("stories", [])):
+            noises[name]["first"] = 1
         for id, r in library.items():
             if r["name"] == name and r["verdict"] == "keep" and id != ROAR:
                 add(name, id, r, r["seconds"])
         for id, wav in on_toys.items():
             if wav.stem.rsplit("-", 1)[0] == name and id not in library:
                 add(name, id, json.loads(wav.with_suffix(".json").read_text()), sf.info(str(wav)).duration)
+        lacking = not any(r.get("kept") or r.get("toy") for r in noises[name]["recordings"])
+        if lacking and noises[name].get("first"):
+            most = TRIAL_FIRST
+        usable = lambda: [c for c in candidates.get(name, {}).get("items", []) if c["id"] not in library and c["id"] not in used and not counts.get(c["id"], {}).get("out") and not NOT_FOR_CHILDREN.search(c["title"])]
+        while lacking and len(usable()) < FEWEST and candidates.get(name, {"more": True})["more"]:      # running out before anybody liked one: look for more
+            try:
+                found = picker.fetch_more(name)
+            except Exception as e:  # noqa: BLE001 - no search today: carry on with what there is
+                failed.append(f"{name}: search failed, {type(e).__name__} {e}")
+                break
+            candidates = json.loads(picker.cands_path.read_text())
+            items = candidates[name]["items"]
+            if found:      # searches also match tags: "nail gun" finds "Click?"
+                stems = [w[:4].lower() for w in re.findall(r"\w{4,}", s["query"])]
+                candidates[name]["items"] = items[:-found] + [c for c in items[-found:] if any(w in c["title"].lower() for w in stems)]
+                picker._save(picker.cands_path, candidates)
+            print(f"{name}: nobody likes one yet, {len(candidates[name]['items']) - len(items) + found} of {found} found fit")
         trial = 0
         for c in candidates.get(name, {}).get("items", []):
             t = counts.get(c["id"], {})
@@ -115,7 +137,8 @@ def main():
     for n in noises:
         for title in sounds[n].get("stories", []):
             stories.setdefault(slug(title).replace("_", "-"), {"title": title, "names": []})["names"].append(n)
-    stories = {k: v for k, v in stories.items() if len(v["names"]) >= GAME}
+    tales = {"Peter and the Wolf", "Cinderella", "Treasure Island", "The Three Little Pigs"}      # in the menu after the places
+    stories = dict(sorted(((k, v) for k, v in stories.items() if len(v["names"]) >= GAME), key=lambda kv: (kv[1]["title"] in tales, kv[1]["title"].removeprefix("The "))))
     with (ROOT / "docs" / "noises.js").open("a") as f:
         f.write("export const stories = {\n" + "".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))},\n" for k, v in stories.items()) + "};\n")
     ids = ROOT / "tally" / "recordings.json"      # the counter only takes answers about these; old ones stay so their counts still mean something

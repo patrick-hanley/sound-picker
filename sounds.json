@@ -7,7 +7,10 @@
  "glass": {
   "label": "glass breaking",
   "query": "glass smash",
-  "seconds": 1.5
+  "seconds": 1.5,
+  "stories": [
+   "The Kitchen"
+  ]
  },
  "dino_roar": {
   "label": "a dinosaur roar",
@@ -47,14 +50,18 @@
  "knock": {
   "label": "a knock at the door",
   "query": "door knock",
-  "seconds": 1.8
+  "seconds": 1.8,
+  "stories": [
+   "Home"
+  ]
  },
  "doorbell": {
   "label": "a doorbell",
   "query": "doorbell ding dong",
   "seconds": 2.0,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "Home"
   ]
  },
  "door_creak": {
@@ -63,7 +70,8 @@
   "seconds": 2.0,
   "stories": [
    "The Office",
-   "The Cinema"
+   "The Cinema",
+   "Home"
   ]
  },
  "footsteps": {
@@ -74,7 +82,8 @@
    "Peter and the Wolf",
    "The Big City",
    "The Office",
-   "The Cinema"
+   "The Cinema",
+   "The Park"
   ]
  },
  "birds": {
@@ -82,7 +91,8 @@
   "query": "birds chirping morning",
   "seconds": 2.5,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Park"
   ]
  },
  "wind": {
@@ -113,7 +123,8 @@
   "query": "dog bark",
   "seconds": 1.2,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "The Park"
   ]
  },
  "cat": {
@@ -144,7 +155,8 @@
   "query": "duck quack",
   "seconds": 1.2,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Park"
   ]
  },
  "rooster": {
@@ -168,14 +180,18 @@
  "bee": {
   "label": "a bee buzzing",
   "query": "bee buzzing",
-  "seconds": 1.5
+  "seconds": 1.5,
+  "stories": [
+   "The Park"
+  ]
  },
  "splash": {
   "label": "a small splash",
   "query": "water splash",
   "seconds": 1.2,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "Sports"
   ]
  },
  "bubbles": {
@@ -191,20 +207,25 @@
   "query": "clock ticking",
   "seconds": 2.0,
   "stories": [
-   "The Office"
+   "The Office",
+   "Home"
   ]
  },
  "school_bell": {
   "label": "a school bell",
   "query": "school bell ring",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "School"
+  ]
  },
  "applause": {
   "label": "children cheering",
   "query": "kids cheering applause",
   "seconds": 2.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Sports"
   ]
  },
  "yawn": {
@@ -220,7 +241,9 @@
   "query": "child giggle",
   "seconds": 1.8,
   "stories": [
-   "Art Class"
+   "Art Class",
+   "The Playground",
+   "School"
   ]
  },
  "sigh": {
@@ -244,7 +267,10 @@
  "munch": {
   "label": "munching (chomp)",
   "query": "munching crunching",
-  "seconds": 3.0
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
  },
  "big_splash": {
   "label": "something big landing in water",
@@ -283,7 +309,10 @@
  "slurp": {
   "label": "slurping porridge",
   "query": "slurp",
-  "seconds": 1.2
+  "seconds": 1.2,
+  "stories": [
+   "The Kitchen"
+  ]
  },
  "crack": {
   "label": "wood cracking",
@@ -320,13 +349,17 @@
   "query": "crowd murmur",
   "seconds": 2.5,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "Sports"
   ]
  },
  "snore_big": {
   "label": "a big creature snoring",
   "query": "snoring",
-  "seconds": 3.2
+  "seconds": 3.2,
+  "stories": [
+   "Home"
+  ]
  },
  "snore_cat": {
   "label": "a cat snoring",
@@ -559,7 +592,9 @@
   "label": "a woodpecker tapping",
   "query": "woodpecker",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Park"
+  ]
  },
  "cuckoo": {
   "label": "a cuckoo calling",
@@ -598,7 +633,8 @@
   "query": "cat purr",
   "seconds": 4.0,
   "stories": [
-   "Puss in Boots"
+   "Puss in Boots",
+   "Home"
   ]
  },
  "puppy": {
@@ -626,7 +662,8 @@
   "query": "squirrel",
   "seconds": 2.5,
   "stories": [
-   "The Tale of Squirrel Nutkin"
+   "The Tale of Squirrel Nutkin",
+   "The Park"
   ]
  },
  "bird_wings": {
@@ -800,7 +837,8 @@
   "stories": [
    "The Wind in the Willows",
    "The Owl and the Pussycat",
-   "The Ocean"
+   "The Ocean",
+   "Sports"
   ]
  },
  "fire_crackle": {
@@ -809,7 +847,8 @@
   "seconds": 4.0,
   "stories": [
    "Hansel and Gretel",
-   "The Three Little Pigs"
+   "The Three Little Pigs",
+   "Home"
   ]
  },
  "leaves_rustle": {
@@ -817,7 +856,8 @@
   "query": "leaves rustle",
   "seconds": 3.0,
   "stories": [
-   "Little Red Riding Hood"
+   "Little Red Riding Hood",
+   "The Park"
   ]
  },
  "grass_swish": {
@@ -894,7 +934,8 @@
   "seconds": 5.0,
   "stories": [
    "Little Red Riding Hood",
-   "Hansel and Gretel"
+   "Hansel and Gretel",
+   "The Park"
   ]
  },
  "jungle": {
@@ -954,7 +995,8 @@
    "The Ugly Duckling",
    "The Gingerbread Man",
    "Peter and the Wolf",
-   "The Ocean"
+   "The Ocean",
+   "Sports"
   ]
  },
  "door_slam": {
@@ -971,7 +1013,8 @@
    "The Secret Garden",
    "Bluebeard",
    "Peter and the Wolf",
-   "The Office"
+   "The Office",
+   "Home"
   ]
  },
  "gate_creak": {
@@ -990,7 +1033,8 @@
   "seconds": 3.0,
   "stories": [
    "Five Little Monkeys",
-   "Goldilocks and the Three Bears"
+   "Goldilocks and the Three Bears",
+   "Home"
   ]
  },
  "stairs": {
@@ -998,7 +1042,8 @@
   "query": "footsteps stairs",
   "seconds": 3.0,
   "stories": [
-   "Goldilocks and the Three Bears"
+   "Goldilocks and the Three Bears",
+   "Home"
   ]
  },
  "tiptoe": {
@@ -1016,7 +1061,10 @@
   "seconds": 3.0,
   "stories": [
    "The Gingerbread Man",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "Sports",
+   "The Playground",
+   "The Park"
   ]
  },
  "stomp": {
@@ -1044,7 +1092,8 @@
   "query": "rocking chair creak",
   "seconds": 3.0,
   "stories": [
-   "Goodnight Moon"
+   "Goodnight Moon",
+   "Home"
   ]
  },
  "clock_chime": {
@@ -1066,7 +1115,8 @@
   "query": "alarm clock ring",
   "seconds": 3.0,
   "stories": [
-   "Peter Pan"
+   "Peter Pan",
+   "Home"
   ]
  },
  "small_bell": {
@@ -1113,7 +1163,8 @@
   "query": "pouring tea",
   "seconds": 3.0,
   "stories": [
-   "Alice in Wonderland"
+   "Alice in Wonderland",
+   "The Kitchen"
   ]
  },
  "teacups": {
@@ -1128,7 +1179,9 @@
   "label": "a kettle whistling",
   "query": "kettle whistle",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Kitchen"
+  ]
  },
  "pot_boil": {
   "label": "a pot boiling",
@@ -1136,7 +1189,8 @@
   "seconds": 3.0,
   "stories": [
    "The Three Little Pigs",
-   "Stone Soup"
+   "Stone Soup",
+   "The Kitchen"
   ]
  },
  "stir": {
@@ -1146,27 +1200,33 @@
   "stories": [
    "Stone Soup",
    "The Magic Porridge Pot",
-   "Art Class"
+   "Art Class",
+   "The Kitchen"
   ]
  },
  "sizzle": {
   "label": "food sizzling in a pan",
   "query": "frying sizzle",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Kitchen"
+  ]
  },
  "plates": {
   "label": "plates clattering",
   "query": "dishes clatter",
   "seconds": 2.0,
-  "stories": []
+  "stories": [
+   "The Kitchen"
+  ]
  },
  "spoon_bowl": {
   "label": "a spoon scraping a bowl",
   "query": "spoon bowl",
   "seconds": 2.0,
   "stories": [
-   "Goldilocks and the Three Bears"
+   "Goldilocks and the Three Bears",
+   "The Kitchen"
   ]
  },
  "apple_bite": {
@@ -1174,7 +1234,8 @@
   "query": "apple bite",
   "seconds": 1.5,
   "stories": [
-   "Snow White"
+   "Snow White",
+   "The Kitchen"
   ]
  },
  "gulp": {
@@ -1182,7 +1243,8 @@
   "query": "gulp",
   "seconds": 1.5,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Kitchen"
   ]
  },
  "burp": {
@@ -1212,21 +1274,25 @@
   "query": "balloon pop",
   "seconds": 1.0,
   "stories": [
-   "Winnie-the-Pooh"
+   "Winnie-the-Pooh",
+   "The Playground"
   ]
  },
  "bubble_pop": {
   "label": "a bubble popping",
   "query": "bubble pop",
   "seconds": 1.0,
-  "stories": []
+  "stories": [
+   "The Playground"
+  ]
  },
  "sweep": {
   "label": "a broom sweeping",
   "query": "broom sweeping",
   "seconds": 3.0,
   "stories": [
-   "Cinderella"
+   "Cinderella",
+   "Home"
   ]
  },
  "scrub": {
@@ -1247,7 +1313,9 @@
   "label": "splashing in the bath",
   "query": "bath splash",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "Home"
+  ]
  },
  "scissors": {
   "label": "scissors snipping",
@@ -1255,7 +1323,8 @@
   "seconds": 2.0,
   "stories": [
    "Rapunzel",
-   "Art Class"
+   "Art Class",
+   "School"
   ]
  },
  "spinning_wheel": {
@@ -1345,7 +1414,8 @@
   "seconds": 1.5,
   "stories": [
    "Art Class",
-   "The Office"
+   "The Office",
+   "School"
   ]
  },
  "pencil": {
@@ -1353,7 +1423,8 @@
   "query": "pencil writing",
   "seconds": 3.0,
   "stories": [
-   "Art Class"
+   "Art Class",
+   "School"
   ]
  },
  "paper": {
@@ -1362,14 +1433,17 @@
   "seconds": 2.0,
   "stories": [
    "Art Class",
-   "The Office"
+   "The Office",
+   "School"
   ]
  },
  "zip": {
   "label": "a zip",
   "query": "zipper",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "School"
+  ]
  },
  "straw": {
   "label": "straw rustling",
@@ -1464,7 +1538,8 @@
   "seconds": 1.5,
   "stories": [
    "The Ugly Duckling",
-   "Humpty Dumpty"
+   "Humpty Dumpty",
+   "The Kitchen"
   ]
  },
  "sword": {
@@ -1482,7 +1557,8 @@
   "query": "arrow whoosh",
   "seconds": 1.5,
   "stories": [
-   "Robin Hood"
+   "Robin Hood",
+   "Sports"
   ]
  },
  "cannon": {
@@ -1773,7 +1849,9 @@
   "label": "a baby laughing",
   "query": "baby laugh",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Playground"
+  ]
  },
  "cry": {
   "label": "someone sobbing",
@@ -1797,21 +1875,28 @@
   "query": "yay",
   "seconds": 2.5,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "The Playground"
   ]
  },
  "clap": {
   "label": "hands clapping",
   "query": "clapping hands",
   "seconds": 2.5,
-  "stories": []
+  "stories": [
+   "Sports",
+   "The Playground"
+  ]
  },
  "whistle": {
   "label": "a loud whistle",
   "query": "whistle",
   "seconds": 1.5,
   "stories": [
-   "The Building Site"
+   "The Building Site",
+   "Sports",
+   "The Playground",
+   "School"
   ]
  },
  "ho_ho_ho": {
@@ -1827,7 +1912,8 @@
   "query": "heartbeat",
   "seconds": 3.0,
   "stories": [
-   "The Cinema"
+   "The Cinema",
+   "Sports"
   ]
  },
  "blow_candle": {
@@ -1841,7 +1927,8 @@
   "query": "teeth chattering",
   "seconds": 2.0,
   "stories": [
-   "Where the Wild Things Are"
+   "Where the Wild Things Are",
+   "Home"
   ]
  },
  "train": {
@@ -1985,7 +2072,9 @@
   "label": "a squeaky wheel",
   "query": "squeaky wheel",
   "seconds": 2.5,
-  "stories": []
+  "stories": [
+   "The Playground"
+  ]
  },
  "rusty_squeak": {
   "label": "a rusty hinge squeaking",
@@ -2006,7 +2095,8 @@
   "query": "old telephone ring",
   "seconds": 3.0,
   "stories": [
-   "The Office"
+   "The Office",
+   "Home"
   ]
  },
  "fireworks": {
@@ -2043,13 +2133,17 @@
   "label": "a swing creaking",
   "query": "swing creak",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "The Playground"
+  ]
  },
  "playground": {
   "label": "children playing",
   "query": "children playground",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "The Playground"
+  ]
  },
  "marching": {
   "label": "marching feet",
@@ -2204,7 +2298,8 @@
   "query": "marker pen",
   "seconds": 3.0,
   "stories": [
-   "Art Class"
+   "Art Class",
+   "School"
   ]
  },
  "chalk": {
@@ -2212,7 +2307,8 @@
   "query": "chalk",
   "seconds": 3.0,
   "stories": [
-   "Art Class"
+   "Art Class",
+   "School"
   ]
  },
  "spray_paint": {
@@ -2244,7 +2340,8 @@
   "query": "pencil sharpener",
   "seconds": 3.0,
   "stories": [
-   "Art Class"
+   "Art Class",
+   "School"
   ]
  },
  "sandpaper": {
@@ -2412,7 +2509,8 @@
   "query": "recorder flute",
   "seconds": 4.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "School"
   ]
  },
  "pan_pipes": {
@@ -2548,7 +2646,8 @@
   "query": "skateboard",
   "seconds": 4.0,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "Sports"
   ]
  },
  "motorbike": {
@@ -2588,7 +2687,8 @@
   "query": "pigeon cooing",
   "seconds": 3.0,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "The Park"
   ]
  },
  "cash_register": {
@@ -2620,7 +2720,8 @@
   "query": "basketball bounce",
   "seconds": 3.0,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "Sports"
   ]
  },
  "street_crowd": {
@@ -2636,7 +2737,8 @@
   "query": "fountain",
   "seconds": 4.0,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "The Park"
   ]
  },
  "shop_bell": {
@@ -2972,7 +3074,8 @@
   "query": "microwave beep",
   "seconds": 4.0,
   "stories": [
-   "The Office"
+   "The Office",
+   "The Kitchen"
   ]
  },
  "hole_punch": {
@@ -3109,6 +3212,686 @@
   "seconds": 5.0,
   "stories": [
    "The Cinema"
+  ]
+ },
+ "baseball_bat": {
+  "label": "a bat hitting a baseball",
+  "query": "baseball bat hit",
+  "seconds": 1.5,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "tennis": {
+  "label": "a tennis rally",
+  "query": "tennis",
+  "seconds": 4.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "ping_pong": {
+  "label": "a game of table tennis",
+  "query": "ping pong",
+  "seconds": 4.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "bowling": {
+  "label": "a bowling strike",
+  "query": "bowling strike",
+  "seconds": 4.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "ball_kick": {
+  "label": "a football being kicked",
+  "query": "soccer ball kick",
+  "seconds": 1.5,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "stadium": {
+  "label": "a stadium crowd roaring",
+  "query": "stadium crowd cheer",
+  "seconds": 5.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "ice_skating": {
+  "label": "ice skates on ice",
+  "query": "ice skating",
+  "seconds": 4.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "hockey": {
+  "label": "a hockey stick hitting a puck",
+  "query": "hockey puck",
+  "seconds": 2.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "golf": {
+  "label": "a golf ball being hit",
+  "query": "golf swing",
+  "seconds": 1.5,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "punch_bag": {
+  "label": "somebody boxing a punchbag",
+  "query": "punching bag",
+  "seconds": 3.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "boxing_bell": {
+  "label": "a boxing bell",
+  "query": "boxing bell",
+  "seconds": 2.5,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "skiing": {
+  "label": "skis swishing down the snow",
+  "query": "skiing",
+  "seconds": 4.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "pool_balls": {
+  "label": "snooker balls clacking",
+  "query": "billiard balls",
+  "seconds": 2.5,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "sneaker_squeak": {
+  "label": "trainers squeaking on a gym floor",
+  "query": "sneaker squeak",
+  "seconds": 2.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "weights": {
+  "label": "weights clanking in a gym",
+  "query": "gym weights",
+  "seconds": 2.5,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "air_horn": {
+  "label": "an air horn at a match",
+  "query": "air horn",
+  "seconds": 2.0,
+  "stories": [
+   "Sports"
+  ]
+ },
+ "slide_whoosh": {
+  "label": "somebody going down a slide",
+  "query": "playground slide",
+  "seconds": 2.5,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "seesaw": {
+  "label": "a squeaky seesaw",
+  "query": "seesaw",
+  "seconds": 3.0,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "skipping_rope": {
+  "label": "a skipping rope",
+  "query": "skipping rope",
+  "seconds": 4.0,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "trampoline": {
+  "label": "somebody on a trampoline",
+  "query": "trampoline",
+  "seconds": 3.0,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "sand_scoop": {
+  "label": "a spade scooping sand",
+  "query": "sand shovel",
+  "seconds": 2.5,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "ice_cream_van": {
+  "label": "an ice cream van",
+  "query": "ice cream truck",
+  "seconds": 5.0,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "marbles": {
+  "label": "marbles rolling",
+  "query": "marbles",
+  "seconds": 2.5,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "rubber_ball": {
+  "label": "a rubber ball bouncing",
+  "query": "rubber ball bounce",
+  "seconds": 3.0,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "tricycle": {
+  "label": "a child's tricycle",
+  "query": "tricycle",
+  "seconds": 3.0,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "hide_seek": {
+  "label": "children counting for hide and seek",
+  "query": "children counting",
+  "seconds": 5.0,
+  "stories": [
+   "The Playground"
+  ]
+ },
+ "lawn_mower": {
+  "label": "a lawn mower",
+  "query": "lawn mower",
+  "seconds": 4.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "leaf_blower": {
+  "label": "a leaf blower",
+  "query": "leaf blower",
+  "seconds": 4.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "sprinkler": {
+  "label": "a garden sprinkler",
+  "query": "sprinkler",
+  "seconds": 4.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "can_open": {
+  "label": "a fizzy drink opening",
+  "query": "soda can open",
+  "seconds": 2.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "dog_collar": {
+  "label": "a dog's collar jingling",
+  "query": "dog collar",
+  "seconds": 2.5,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "dog_shake": {
+  "label": "a wet dog shaking itself",
+  "query": "dog shaking",
+  "seconds": 2.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "rake": {
+  "label": "raking up leaves",
+  "query": "raking leaves",
+  "seconds": 3.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "bicycle": {
+  "label": "a bicycle ticking past",
+  "query": "bicycle freewheel",
+  "seconds": 4.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "dry_leaves": {
+  "label": "feet kicking through dry leaves",
+  "query": "walking dry leaves",
+  "seconds": 4.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "picnic_bag": {
+  "label": "a picnic basket creaking",
+  "query": "wicker basket",
+  "seconds": 2.5,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "geese_flying": {
+  "label": "geese flying over",
+  "query": "geese flying",
+  "seconds": 5.0,
+  "stories": [
+   "The Park"
+  ]
+ },
+ "classroom": {
+  "label": "a noisy classroom",
+  "query": "classroom",
+  "seconds": 5.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "locker": {
+  "label": "a locker slamming",
+  "query": "locker door",
+  "seconds": 2.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "book_drop": {
+  "label": "a heavy book dropping on a desk",
+  "query": "book drop",
+  "seconds": 1.5,
+  "stories": [
+   "School"
+  ]
+ },
+ "ruler_twang": {
+  "label": "a ruler twanging on a desk",
+  "query": "ruler twang",
+  "seconds": 2.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "canteen": {
+  "label": "a school canteen",
+  "query": "cafeteria",
+  "seconds": 5.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "school_bus": {
+  "label": "a school bus pulling up",
+  "query": "school bus",
+  "seconds": 5.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "corridor": {
+  "label": "children in a school corridor",
+  "query": "school hallway",
+  "seconds": 5.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "desk_scrape": {
+  "label": "a chair scraping on the floor",
+  "query": "chair scrape",
+  "seconds": 2.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "velcro": {
+  "label": "a velcro strap ripping open",
+  "query": "velcro",
+  "seconds": 1.5,
+  "stories": [
+   "School"
+  ]
+ },
+ "alphabet": {
+  "label": "children singing in class",
+  "query": "children singing",
+  "seconds": 5.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "calculator": {
+  "label": "buttons on a calculator",
+  "query": "calculator",
+  "seconds": 2.0,
+  "stories": [
+   "School"
+  ]
+ },
+ "blender": {
+  "label": "a blender",
+  "query": "blender",
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "toaster": {
+  "label": "toast popping up",
+  "query": "toaster pop",
+  "seconds": 2.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "fridge": {
+  "label": "a fridge door opening",
+  "query": "fridge door open",
+  "seconds": 2.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "chopping": {
+  "label": "vegetables being chopped",
+  "query": "chopping vegetables",
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "whisk": {
+  "label": "eggs being whisked",
+  "query": "whisk",
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "can_opener": {
+  "label": "a tin opener",
+  "query": "can opener",
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "timer": {
+  "label": "a kitchen timer ringing",
+  "query": "kitchen timer",
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "pepper_mill": {
+  "label": "a pepper mill grinding",
+  "query": "pepper grinder",
+  "seconds": 2.5,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "cereal": {
+  "label": "cereal pouring into a bowl",
+  "query": "cereal bowl",
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "tap_running": {
+  "label": "a kitchen tap running",
+  "query": "kitchen faucet",
+  "seconds": 3.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "ice_glass": {
+  "label": "ice dropping into a glass",
+  "query": "ice cubes glass",
+  "seconds": 2.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "cork": {
+  "label": "a cork popping",
+  "query": "cork pop",
+  "seconds": 1.5,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "foil": {
+  "label": "kitchen foil crinkling",
+  "query": "aluminum foil",
+  "seconds": 2.5,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "washing_up": {
+  "label": "the washing up",
+  "query": "washing dishes",
+  "seconds": 4.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "crisps": {
+  "label": "crunching on crisps",
+  "query": "eating chips",
+  "seconds": 2.5,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "jar_lid": {
+  "label": "a jar popping open",
+  "query": "jar open",
+  "seconds": 1.5,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "dishwasher": {
+  "label": "a dishwasher",
+  "query": "dishwasher",
+  "seconds": 4.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "frying_egg": {
+  "label": "an egg frying",
+  "query": "frying egg",
+  "seconds": 4.0,
+  "stories": [
+   "The Kitchen"
+  ]
+ },
+ "vacuum": {
+  "label": "a vacuum cleaner",
+  "query": "vacuum cleaner",
+  "seconds": 4.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "washing_machine": {
+  "label": "a washing machine spinning",
+  "query": "washing machine",
+  "seconds": 5.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "shower": {
+  "label": "somebody in the shower",
+  "query": "shower",
+  "seconds": 4.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "toilet_flush": {
+  "label": "a toilet flushing",
+  "query": "toilet flush",
+  "seconds": 5.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "hair_dryer": {
+  "label": "a hair dryer",
+  "query": "hair dryer",
+  "seconds": 3.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "light_switch": {
+  "label": "a light switch",
+  "query": "light switch",
+  "seconds": 1.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "tv_static": {
+  "label": "an old television with no picture",
+  "query": "tv static",
+  "seconds": 3.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "blinds": {
+  "label": "window blinds rattling",
+  "query": "window blinds",
+  "seconds": 2.5,
+  "stories": [
+   "Home"
+  ]
+ },
+ "sewing_machine": {
+  "label": "a sewing machine",
+  "query": "sewing machine",
+  "seconds": 3.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "keys": {
+  "label": "keys jingling",
+  "query": "keys jingling",
+  "seconds": 2.5,
+  "stories": [
+   "Home"
+  ]
+ },
+ "curtains": {
+  "label": "curtains being drawn",
+  "query": "curtain",
+  "seconds": 2.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "smoke_alarm": {
+  "label": "a smoke alarm",
+  "query": "smoke alarm",
+  "seconds": 3.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "dice": {
+  "label": "dice rolling on a table",
+  "query": "dice roll",
+  "seconds": 2.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "card_shuffle": {
+  "label": "cards being shuffled",
+  "query": "card shuffle",
+  "seconds": 2.5,
+  "stories": [
+   "Home"
+  ]
+ },
+ "garage_door": {
+  "label": "a garage door opening",
+  "query": "garage door",
+  "seconds": 5.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "window_open": {
+  "label": "a window sliding open",
+  "query": "window open",
+  "seconds": 2.5,
+  "stories": [
+   "Home"
+  ]
+ },
+ "nose_blow": {
+  "label": "somebody blowing their nose",
+  "query": "nose blow",
+  "seconds": 2.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "slippers": {
+  "label": "slippers shuffling down the hall",
+  "query": "slippers",
+  "seconds": 3.0,
+  "stories": [
+   "Home"
+  ]
+ },
+ "toy_car": {
+  "label": "a wind-up toy",
+  "query": "wind up toy",
+  "seconds": 3.0,
+  "stories": [
+   "Home"
   ]
  }
 }

@@ -33,7 +33,7 @@ button { font:inherit; color:inherit; background:none; border:0; padding:0; curs
 #still { object-fit:cover; object-position:52% 62%; }
 #stage.gl #still { visibility:hidden; }
 .words,#title,#round,#bridge { position:absolute; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .5s var(--ease),visibility 0s .5s; }
-#stage[data-state=asleep] #asleep,#stage[data-state=greeting] #greeting,#stage[data-state=revealed] #reveal,#stage[data-state=viewing] #reveal,#stage[data-state=ended] #ended,
+#stage[data-state=asleep] #asleep,#stage[data-state=greeting] #greeting,#stage[data-state=revealed] #reveal,#stage[data-state=viewing] #reveal,#stage[data-state=audition] #reveal,#stage[data-state=ended] #ended,
 #stage[data-state=listening] #round,#stage[data-state=listening] #bridge,#stage[data-state=revealed] #bridge,#stage[data-state=ended] #bridge { opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s; }
 .words { left:0; right:0; bottom:0; padding:7rem max(1.25rem,env(safe-area-inset-left)) calc(1.5rem + env(safe-area-inset-bottom)); outline:0; text-align:center;
   background:linear-gradient(transparent,rgba(29,23,54,.78) 6.5rem,rgba(29,23,54,.94)); }
@@ -84,8 +84,16 @@ button { font:inherit; color:inherit; background:none; border:0; padding:0; curs
 
 #farewell { min-height:2.1em; }      /* the film puts its captions here */
 
+/* several recordings of a noise the toys still need: which is best? */
+#takes,#back { display:none; }
+#stage[data-state=audition] #takes { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; } #stage[data-state=audition] #back { display:inline-block; }
+#takes button { font:700 1.5rem/1 var(--voice); min-width:3rem; min-height:3rem; border:1px solid rgba(195,185,222,.6); border-radius:3px 5px 4px 6px; transition:background .3s,color .3s,opacity .3s; }
+#takes button:hover { border-color:var(--lamp); color:var(--lamp); }
+#takes button[aria-pressed=true] { background:var(--lamp); border-color:var(--lamp); color:var(--ink); }
+#takes button[data-said=like] { box-shadow:inset 0 -5px 0 #7fce8e; } #takes button[data-said=bad] { opacity:.5; text-decoration:line-through; }
+
 /* where the noises come from */
-#places { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem; max-width:44rem; margin-inline:auto; }
+#places { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem; max-width:44rem; margin-inline:auto; max-height:44svh; overflow-y:auto; overscroll-behavior:contain; padding:.3rem 0; scrollbar-width:thin; scrollbar-color:var(--lilac) transparent; }
 #places button,#judge button { font-weight:600; border:1px solid rgba(195,185,222,.6); border-radius:3px 5px 4px 6px; transition:background .3s,color .3s; }
 #places button { font-size:1.1rem; line-height:1.1; padding:.5em .7em .6em; min-height:2.6rem; }
 #places button:hover,#judge button:hover { border-color:var(--lamp); color:var(--lamp); }
@@ -156,8 +164,8 @@ details p { margin-top:1rem; max-width:44rem; }
   #title span:last-child { left:auto; right:4vw; bottom:9vh; width:min-content; font-size:min(9.4vw,20vh); line-height:.82; text-align:right; }
   #reveal { background:linear-gradient(transparent 20%,rgba(29,23,54,.75)),radial-gradient(130% 150% at 0 100%,rgba(29,23,54,.97) 34%,transparent 62%); padding-top:11rem; }
   .words { text-align:left; padding-inline:5vw; padding-bottom:3rem; }
-  .words .big,.words .aside,#judge,#places { margin-inline:0; } .row,#places { justify-content:flex-start; }
-  #places { max-width:36rem; }
+  .words .big,.words .aside,#judge,#places { margin-inline:0; } .row,#places,#stage[data-state=audition] #takes { justify-content:flex-start; }
+  #places { max-width:46rem; }
 }
 @media (max-width:800px) {
   #morning { grid-template-columns:1fr; padding-top:17rem; }

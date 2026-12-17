@@ -14,7 +14,7 @@ There are two things in this repository:
 - `docs/alive.js` is the WebGL shader that moves the paint; `docs/game.js` is the game and its sound. No libraries, no tracking.
 - `site/pictures.json` pairs each noise with a picture: artist, year, source page, and the spot the sound comes from.
 - `site/build.py` (needs `pillow` and `numpy`) makes `docs/art`, `docs/thumb` and `docs/deck.js` from that list and the original pictures in `site/art-src/`. The originals are not committed; each one's source page is in `pictures.json`.
-- `site/sounds.py` makes `docs/snd/*.mp3` and `docs/noises.js`: for each of the 402 noises, every kept recording, the one the toys started with, and three nobody has settled yet (five for a story with its own game). Three rounds of a game have pictures; in the rest the troll makes the noise himself and the answers are words. In a story's game it depends on the story. `site/kin.json` lists noises too alike to be offered against each other.
+- `site/sounds.py` makes `docs/snd/*.mp3` and `docs/noises.js`: for each of the 487 noises, every kept recording, the one the toys started with, and three nobody has settled yet (five for a story with its own game). Three rounds of a game have pictures; in the rest the troll makes the noise himself and the answers are words. In a story's game it depends on the story. `site/kin.json` lists noises too alike to be offered against each other.
 
 Before a game you choose where its noises come from: everywhere, a story or a place (the ocean, the office, the orchestra). Each has its own address, such as [`?story=peter-and-the-wolf`](https://patrick-hanley.github.io/sound-picker/?story=peter-and-the-wolf). Anything named under `stories` in `sounds.json` gets one when it has ten noises or more. After a game, "Hear the film" mixes its noises into one short scene.
 
@@ -28,7 +28,7 @@ A player who can't make a noise out can call it a "Bad sound" before guessing: i
 - **Out:** two people call it bad and no more than that like it, or the owner calls it bad, or fewer than 60% of its first 20 listeners can name it.
 - The numbers are at the top of `tally/judge.js`.
 
-A person is a browser: a random number kept in it. Names and addresses are not stored. The same browser gets recordings it has not heard before, until it has heard them all, and noises it heard longest ago come back first. All of the owner's browsers count as one. The owner opens the game once with `?me=<key>` to be recognised; that browser also sees a list of players on the results page.
+A person is a browser: a random number kept in it. Names and addresses are not stored. The same browser gets recordings it has not heard before, until it has heard them all. Noises the toys have no liked recording of come first (`site/first.json` names the most urgent), then those it heard longest ago. "Help the toys" plays the recordings of one missing noise side by side. All of the owner's browsers count as one. The owner opens the game once with `?me=<key>` to be recognised; that browser also sees a list of players on the results page.
 
 To move on: run `.venv/bin/python site/sounds.py` (liked recordings join `library.json`, settled ones make room for new ones), deploy the counter again, push, then run `tools/import_sounds.py` in the [toys' repository](https://github.com/patrick-hanley/sentient).
 
