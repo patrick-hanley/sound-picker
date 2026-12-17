@@ -335,6 +335,14 @@ function vote(d) {
   if (take) take.dataset.said = d.opinion;
   $("like").setAttribute("aria-pressed", d.opinion === "like"); $("bad").setAttribute("aria-pressed", d.opinion === "bad");
   $("seconds").textContent = `${d.seconds.toFixed(1)} s`; $("length").setAttribute("aria-valuetext", `${d.seconds.toFixed(1)} seconds`);
+  lock();
+}
+// Nobody goes on before saying whether they like the noise. Side by side, a word about one of the recordings is enough.
+const undecided = () => Boolean(TALLY) && (state === "audition" ? !$("takes").querySelector('[data-said="like"], [data-said="bad"]') : state === "revealed" && !round.opinion);
+function lock() { $("next").setAttribute("aria-disabled", undecided()); }
+function nudge() {
+  $("should").textContent = $("live").textContent = "First, do you like it or is it bad?";
+  if (!calm.matches) for (const b of [$("like"), $("bad")]) b.animate([0, -6, 6, -4, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 350 });
 }
 function judge(opinion) {
   const d = round;
@@ -445,7 +453,7 @@ async function view(d, tile) {
   stageEl.classList.remove("unpainted"); stageEl.classList.add("open"); document.documentElement.style.overflow = "hidden";
   document.querySelector("main").style.paddingTop = "100svh";
   behind.forEach((e) => { e.inert = true; });
-  round = d; go("viewing"); open(from, { top: 0, left: 0, right: innerWidth, bottom: innerHeight });
+  round = d; go("viewing"); lock(); open(from, { top: 0, left: 0, right: innerWidth, bottom: innerHeight });
   play(round); $("next").focus({ preventScroll: true });
 }
 
@@ -457,7 +465,7 @@ function leave() {
   if (c.image) { $("still").src = c.image.src; paint.show(c.image, c.paint); }
   stageEl.classList.toggle("unpainted", c.unpainted);
   round = c.round;
-  go(c.state); c.tile.focus({ preventScroll: true });
+  go(c.state); lock(); c.tile.focus({ preventScroll: true });
 }
 
 // ---- wiring -----------------------------------------------------------------------------------------------
@@ -471,7 +479,7 @@ $("bad").onclick = () => judge("bad");
 $("length").oninput = (e) => { round.seconds = Number(e.target.value); vote(round); };
 $("length").onchange = () => { play(round); if (round.opinion === "like") tell(round.id, { opinion: "like", seconds: round.seconds }); };
 $("tiles").onclick = (e) => { const b = e.target.closest("button"); if (b) answer(b); };
-$("next").onclick = () => state === "viewing" ? leave() : state === "audition" ? audition() : results.length < queue.length ? listen() : finish();
+$("next").onclick = () => undecided() ? nudge() : state === "viewing" ? leave() : state === "audition" ? audition() : results.length < queue.length ? listen() : finish();
 $("again").onclick = () => play(round);
 $("replay").onclick = () => { deal(); listen(); };
 $("share").onclick = share;
