@@ -16,9 +16,10 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from picker import Picker, cut, excerpt, wav_bytes  # noqa: E402
+from picker import UA, Picker, cut, excerpt, slug, wav_bytes  # noqa: E402
 
 TRIAL = 3
+GAME = 10     # noises in one game: a story with fewer has no game of its own
 ROAR = "650592"      # what the troll on the bridge shouts, so never one of the noises to name
 NOT_FOR_CHILDREN = re.compile(r"f+u+c+k|shit|\bsex|porn|orgasm|\bass\b|bitch|\bguns?\b|suicid|\brape|murder|torture|gore\b|vomit|puke|erotic|nsfw|moan|fart|\bdrunk|\bwhore|penis|\bcum\b|damn|\bhell\b", re.I)
 SND, TOYS = ROOT / "docs" / "snd", ROOT / "site" / "toy-sounds"
@@ -26,15 +27,19 @@ SND, TOYS = ROOT / "docs" / "snd", ROOT / "site" / "toy-sounds"
 
 def tally() -> dict:
     live = re.search(r'LIVE = "(.*?)"', (ROOT / "docs" / "tally.js").read_text()).group(1)
-    return json.load(urllib.request.urlopen(live, timeout=30))["recordings"] if live else {}
+    return json.load(urllib.request.urlopen(urllib.request.Request(live, headers=UA), timeout=30))["recordings"] if live else {}
 
 
 def settle(picker: Picker, counts: dict) -> list[str]:
-    """What the game decided becomes part of the library: a liked recording is kept, at the length people chose. One that is out is simply never offered again."""
+    """What the game decided becomes part of the library: a liked recording is kept, at the length people chose. One that is out is marked bad, so the toys drop it too."""
     sounds, library, said = picker.sounds(), picker.library_records(), []
     for id, t in counts.items():
         found = picker.find_candidate(id)
-        if not found or id in library:      # judged in the private picker already: that stands
+        if id in library:      # judged already: that stands
+            continue
+        if not found:
+            if t["liked"] or t["out"]:
+                said.append(f"decided, but not in data/candidates.json: {id}")
             continue
         name, c = found
         if t["liked"]:
@@ -43,6 +48,7 @@ def settle(picker: Picker, counts: dict) -> list[str]:
             picker.wav_path(name, id).write_bytes(wav_bytes(cut(x, t["seconds"])))
             said.append(f"kept {name} {id}, {t['seconds']} s")
         elif t["out"]:
+            picker.rate(id, "bad", None, sounds[name]["seconds"])
             said.append(f"out {name} {id}")
     return said
 
@@ -102,6 +108,13 @@ def main():
     assert not unknown, f"kin.json names no such noise: {unknown}"
     (ROOT / "docs" / "noises.js").write_text("// Written by site/sounds.py\nexport const noises = {\n" + "".join(f" {n}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))},\n" for n, v in noises.items())
                                              + "};\n// noises too alike to be offered against each other\nexport const kin = " + json.dumps(kin, separators=(",", ":")) + ";\n")
+    stories = {}      # the game plays one story's noises alone at ?story=<slug>
+    for n in noises:
+        for title in sounds[n].get("stories", []):
+            stories.setdefault(slug(title).replace("_", "-"), {"title": title, "names": []})["names"].append(n)
+    stories = {k: v for k, v in stories.items() if len(v["names"]) >= GAME}
+    with (ROOT / "docs" / "noises.js").open("a") as f:
+        f.write("export const stories = {\n" + "".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))},\n" for k, v in stories.items()) + "};\n")
     ids = ROOT / "tally" / "recordings.json"      # the counter only takes answers about these; old ones stay so their counts still mean something
     known = json.loads(ids.read_text()) | {r["id"]: n for n, v in noises.items() for r in v["recordings"]}
     ids.write_text(json.dumps(known, indent=1) + "\n")

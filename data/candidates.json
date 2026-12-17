@@ -20373,5 +20373,544 @@
     "mp3": "https://cdn.freesound.org/previews/653/653654_14378203-hq.mp3"
    }
   ]
+ },
+ "little_bird": {
+  "query": "bird tweet",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "85402",
+    "title": "CanaryArtie-2.wav",
+    "author": "ReadeOnly",
+    "duration": 6.40161,
+    "downloads": 2209,
+    "mp3": "https://cdn.freesound.org/previews/85/85402_545448-hq.mp3"
+   },
+   {
+    "id": "851731",
+    "title": "Little Bird Tweeting",
+    "author": "IENBA",
+    "duration": 6.98837,
+    "downloads": 258,
+    "mp3": "https://cdn.freesound.org/previews/851/851731_9616576-hq.mp3"
+   },
+   {
+    "id": "519105",
+    "title": "Bird 02.wav",
+    "author": "LilMati",
+    "duration": 4.0,
+    "downloads": 1230,
+    "mp3": "https://cdn.freesound.org/previews/519/519105_6142149-hq.mp3"
+   },
+   {
+    "id": "672730",
+    "title": "Canary Singing",
+    "author": "DaniloSFX",
+    "duration": 10.441,
+    "downloads": 341,
+    "mp3": "https://cdn.freesound.org/previews/672/672730_1357949-hq.mp3"
+   }
+  ]
+ },
+ "cat_yowl": {
+  "query": "cat yowl",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "500349",
+    "title": "Angry cat",
+    "author": "xiwire",
+    "duration": 7.21604,
+    "downloads": 1689,
+    "mp3": "https://cdn.freesound.org/previews/500/500349_10346523-hq.mp3"
+   },
+   {
+    "id": "395917",
+    "title": "Very angry cat",
+    "author": "locontrario23",
+    "duration": 4.43501,
+    "downloads": 1620,
+    "mp3": "https://cdn.freesound.org/previews/395/395917_3571966-hq.mp3"
+   },
+   {
+    "id": "826683",
+    "title": "Siamese Cat Yowls",
+    "author": "tcurless",
+    "duration": 14.2944,
+    "downloads": 157,
+    "mp3": "https://cdn.freesound.org/previews/826/826683_5595807-hq.mp3"
+   },
+   {
+    "id": "682082",
+    "title": "Cat Yowl 5.wav",
+    "author": "HenKonen",
+    "duration": 0.969773,
+    "downloads": 90,
+    "mp3": "https://cdn.freesound.org/previews/682/682082_10938187-hq.mp3"
+   },
+   {
+    "id": "191938",
+    "title": "Cat Screams",
+    "author": "StormMiguel",
+    "duration": 2.97215,
+    "downloads": 3676,
+    "mp3": "https://cdn.freesound.org/previews/191/191938_3564180-hq.mp3"
+   }
+  ]
+ },
+ "rope": {
+  "query": "rope creak",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "664929",
+    "title": "rope leathery creaking.wav",
+    "author": "vestibule-door",
+    "duration": 5.44229,
+    "downloads": 508,
+    "mp3": "https://cdn.freesound.org/previews/664/664929_14100561-hq.mp3"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "duration": 69.295,
+    "downloads": 2547,
+    "mp3": "https://cdn.freesound.org/previews/145/145721_981371-hq.mp3"
+   },
+   {
+    "id": "547862",
+    "title": "Rope under tension.WAV",
+    "author": "gear_clinkz",
+    "duration": 58.7408,
+    "downloads": 3085,
+    "mp3": "https://cdn.freesound.org/previews/547/547862_932556-hq.mp3"
+   },
+   {
+    "id": "145786",
+    "title": "Rope Cracking",
+    "author": "bahaish",
+    "duration": 29.7676,
+    "downloads": 15826,
+    "mp3": "https://cdn.freesound.org/previews/145/145786_789864-hq.mp3"
+   },
+   {
+    "id": "708114",
+    "title": "rope twist,old rope being twisted in hands, tightaning rope.recorded on  H6Zoom XY capsule",
+    "author": "Rinaldobowles56",
+    "duration": 11.5,
+    "downloads": 608,
+    "mp3": "https://cdn.freesound.org/previews/708/708114_14713648-hq.mp3"
+   }
+  ]
+ },
+ "grumble": {
+  "query": "grumbling",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "680092",
+    "title": "Grumbling.wav",
+    "author": "Belizarius",
+    "duration": 12.075,
+    "downloads": 1154,
+    "mp3": "https://cdn.freesound.org/previews/680/680092_11924731-hq.mp3"
+   },
+   {
+    "id": "655877",
+    "title": "Man Grumbling.wav",
+    "author": "KALeigh0218",
+    "duration": 6.35469,
+    "downloads": 588,
+    "mp3": "https://cdn.freesound.org/previews/655/655877_13723562-hq.mp3"
+   },
+   {
+    "id": "788464",
+    "title": "Grumbling - sounds",
+    "author": "kbay_r",
+    "duration": 12.8213,
+    "downloads": 81,
+    "mp3": "https://cdn.freesound.org/previews/788/788464_9425151-hq.mp3"
+   },
+   {
+    "id": "540875",
+    "title": "grumbles.mp3",
+    "author": "EviTMM",
+    "duration": 4.93485,
+    "downloads": 716,
+    "mp3": "https://cdn.freesound.org/previews/540/540875_10074176-hq.mp3"
+   },
+   {
+    "id": "131652",
+    "title": "Grumpy Old Man 3.wav",
+    "author": "ecfike",
+    "duration": 8.31633,
+    "downloads": 2190,
+    "mp3": "https://cdn.freesound.org/previews/131/131652_2337290-hq.mp3"
+   }
+  ]
+ },
+ "gate_slam": {
+  "query": "gate slam",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "404069",
+    "title": "Backyard gate close",
+    "author": "swordofkings128",
+    "duration": 2.40354,
+    "downloads": 802,
+    "mp3": "https://cdn.freesound.org/previews/404/404069_7586736-hq.mp3"
+   },
+   {
+    "id": "682775",
+    "title": "Metal gate closing.WAV",
+    "author": "thomasanthony321",
+    "duration": 3.73344,
+    "downloads": 1165,
+    "mp3": "https://cdn.freesound.org/previews/682/682775_14662423-hq.mp3"
+   },
+   {
+    "id": "788015",
+    "title": "Wooden Gate",
+    "author": "RealSquink",
+    "duration": 3.07145,
+    "downloads": 434,
+    "mp3": "https://cdn.freesound.org/previews/788/788015_12262933-hq.mp3"
+   },
+   {
+    "id": "833566",
+    "title": "Metallic Slam Bang from Closing Gate",
+    "author": "bassimat",
+    "duration": 9.92696,
+    "downloads": 537,
+    "mp3": "https://cdn.freesound.org/previews/833/833566_15636277-hq.mp3"
+   },
+   {
+    "id": "494823",
+    "title": "Gate Close and rattle",
+    "author": "Alex_hears_things",
+    "duration": 4.28,
+    "downloads": 1089,
+    "mp3": "https://cdn.freesound.org/previews/494/494823_2309965-hq.mp3"
+   }
+  ]
+ },
+ "wolf_whimper": {
+  "query": "dog whine",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "118970",
+    "title": "Dog Whine 5.wav",
+    "author": "esperri",
+    "duration": 2.60944,
+    "downloads": 3095,
+    "mp3": "https://cdn.freesound.org/previews/118/118970_1990695-hq.mp3"
+   },
+   {
+    "id": "752093",
+    "title": "Malinois Dog Whining",
+    "author": "qubodup",
+    "duration": 3.86133,
+    "downloads": 411,
+    "mp3": "https://cdn.freesound.org/previews/752/752093_71257-hq.mp3"
+   },
+   {
+    "id": "505827",
+    "title": "dog whine.wav",
+    "author": "jedg",
+    "duration": 14.9867,
+    "downloads": 1834,
+    "mp3": "https://cdn.freesound.org/previews/505/505827_4024739-hq.mp3"
+   },
+   {
+    "id": "462660",
+    "title": "Whining Dog",
+    "author": "Breviceps",
+    "duration": 11.574,
+    "downloads": 7269,
+    "mp3": "https://cdn.freesound.org/previews/462/462660_9159316-hq.mp3"
+   },
+   {
+    "id": "461527",
+    "title": "dog_whining 1.wav",
+    "author": "15GPanskaBokstefflova_Nicola",
+    "duration": 10.8205,
+    "downloads": 1175,
+    "mp3": "https://cdn.freesound.org/previews/461/461527_9678908-hq.mp3"
+   }
+  ]
+ },
+ "timpani": {
+  "query": "timpani",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "234",
+    "title": "timpaniroll02.wav",
+    "author": "Erratic",
+    "duration": 2.90794,
+    "downloads": 3156,
+    "mp3": "https://cdn.freesound.org/previews/0/234_15-hq.mp3"
+   },
+   {
+    "id": "879277",
+    "title": "Dun Dun Dun Timpani",
+    "author": "Qvantor",
+    "duration": 5.61221,
+    "downloads": 34,
+    "mp3": "https://cdn.freesound.org/previews/879/879277_19512113-hq.mp3"
+   },
+   {
+    "id": "578574",
+    "title": "Timpani Crescendo",
+    "author": "nomiqbomi",
+    "duration": 3.61902,
+    "downloads": 462,
+    "mp3": "https://cdn.freesound.org/previews/578/578574_10522382-hq.mp3"
+   },
+   {
+    "id": "369394",
+    "title": "Timpani C2",
+    "author": "Terry93D",
+    "duration": 4.00465,
+    "downloads": 6417,
+    "mp3": "https://cdn.freesound.org/previews/369/369394_5622625-hq.mp3"
+   },
+   {
+    "id": "573282",
+    "title": "Timpani 4.wav",
+    "author": "Sorinious_Genious",
+    "duration": 3.85156,
+    "downloads": 278,
+    "mp3": "https://cdn.freesound.org/previews/573/573282_12517458-hq.mp3"
+   }
+  ]
+ },
+ "oboe": {
+  "query": "oboe",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "488137",
+    "title": "oboe melody",
+    "author": "PhonosUPF",
+    "duration": 11.1868,
+    "downloads": 194,
+    "mp3": "https://cdn.freesound.org/previews/488/488137_10350281-hq.mp3"
+   },
+   {
+    "id": "502320",
+    "title": "oboe sequence",
+    "author": "PhonosUPF",
+    "duration": 10.9945,
+    "downloads": 100,
+    "mp3": "https://cdn.freesound.org/previews/502/502320_10350281-hq.mp3"
+   },
+   {
+    "id": "487638",
+    "title": "oboe signal",
+    "author": "PhonosUPF",
+    "duration": 16.6556,
+    "downloads": 237,
+    "mp3": "https://cdn.freesound.org/previews/487/487638_10350281-hq.mp3"
+   }
+  ]
+ },
+ "clarinet": {
+  "query": "clarinet",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "832393",
+    "title": "Clarinet Solo – Raw (Unprocessed)",
+    "author": "inspire153",
+    "duration": 14.4969,
+    "downloads": 73,
+    "mp3": "https://cdn.freesound.org/previews/832/832393_16094772-hq.mp3"
+   },
+   {
+    "id": "832394",
+    "title": "Klarnet_1",
+    "author": "inspire153",
+    "duration": 16.6827,
+    "downloads": 33,
+    "mp3": "https://cdn.freesound.org/previews/832/832394_16094772-hq.mp3"
+   },
+   {
+    "id": "44363",
+    "title": "Moving Clarinet- X-Y Crossed Stereo Pair (NT-5's).wav",
+    "author": "debudding",
+    "duration": 16.4031,
+    "downloads": 484,
+    "mp3": "https://cdn.freesound.org/previews/44/44363_62250-hq.mp3"
+   },
+   {
+    "id": "372953",
+    "title": "Clarinet - long sustain - E#5 (DCClar_susLong_F4_v3_rr1_sum.wav)",
+    "author": "sgossner",
+    "duration": 13.4551,
+    "downloads": 120,
+    "mp3": "https://cdn.freesound.org/previews/372/372953_2475994-hq.mp3"
+   }
+  ]
+ },
+ "bassoon": {
+  "query": "bassoon",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "255174",
+    "title": "bassoon_2.wav",
+    "author": "elettroedo",
+    "duration": 5.47451,
+    "downloads": 496,
+    "mp3": "https://cdn.freesound.org/previews/255/255174_4733166-hq.mp3"
+   },
+   {
+    "id": "255173",
+    "title": "bassoon_1.wav",
+    "author": "elettroedo",
+    "duration": 4.06562,
+    "downloads": 515,
+    "mp3": "https://cdn.freesound.org/previews/255/255173_4733166-hq.mp3"
+   },
+   {
+    "id": "760067",
+    "title": "High pitched Bassoon Music Sample #2 trilled",
+    "author": "Mastersoundboy2005",
+    "duration": 11.8901,
+    "downloads": 35,
+    "mp3": "https://cdn.freesound.org/previews/760/760067_13999124-hq.mp3"
+   },
+   {
+    "id": "372709",
+    "title": "Bassoon - vibrato sustain - F#4 (PSBassoon_G3_v2_1.wav)",
+    "author": "sgossner",
+    "duration": 8.28753,
+    "downloads": 219,
+    "mp3": "https://cdn.freesound.org/previews/372/372709_2475994-hq.mp3"
+   }
+  ]
+ },
+ "french_horn": {
+  "query": "french horn",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "343062",
+    "title": "french horn built up.WAV",
+    "author": "Maico201",
+    "duration": 12.702,
+    "downloads": 1030,
+    "mp3": "https://cdn.freesound.org/previews/343/343062_5866471-hq.mp3"
+   },
+   {
+    "id": "803823",
+    "title": "French horn and Timpani Fanfare short",
+    "author": "marlocarlo",
+    "duration": 5.25,
+    "downloads": 357,
+    "mp3": "https://cdn.freesound.org/previews/803/803823_5941961-hq.mp3"
+   },
+   {
+    "id": "745255",
+    "title": "Reroom 2 FHorn 10.wav by HenKonen",
+    "author": "pe_mace",
+    "duration": 10.7981,
+    "downloads": 109,
+    "mp3": "https://cdn.freesound.org/previews/745/745255_7061184-hq.mp3"
+   }
+  ]
+ },
+ "strings": {
+  "query": "violins",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "575617",
+    "title": "Summer - Violins Clean.wav",
+    "author": "szegvari",
+    "duration": 28.0,
+    "downloads": 385,
+    "mp3": "https://cdn.freesound.org/previews/575/575617_2282212-hq.mp3"
+   },
+   {
+    "id": "839571",
+    "title": "Contemplative String Loop (Violin and Cello)",
+    "author": "CVLTIV8R",
+    "duration": 45.0134,
+    "downloads": 917,
+    "mp3": "https://cdn.freesound.org/previews/839/839571_2520418-hq.mp3"
+   },
+   {
+    "id": "777663",
+    "title": "String Orchestra Loop / Cinematic Movie Soundtrack",
+    "author": "DanJFilms",
+    "duration": 35.7422,
+    "downloads": 654,
+    "mp3": "https://cdn.freesound.org/previews/777/777663_11030713-hq.mp3"
+   },
+   {
+    "id": "656965",
+    "title": "Hi-strings-4notes",
+    "author": "gmortizwavs",
+    "duration": 18.0045,
+    "downloads": 323,
+    "mp3": "https://cdn.freesound.org/previews/656/656965_6603437-hq.mp3"
+   }
+  ]
+ },
+ "marching_band": {
+  "query": "marching band",
+  "page": 0,
+  "more": true,
+  "items": [
+   {
+    "id": "211511",
+    "title": "Marching Band Passes By",
+    "author": "FlatHill",
+    "duration": 67.7099,
+    "downloads": 2879,
+    "mp3": "https://cdn.freesound.org/previews/211/211511_3839718-hq.mp3"
+   },
+   {
+    "id": "195370",
+    "title": "marchingband2.wav",
+    "author": "nfrae",
+    "duration": 55.3894,
+    "downloads": 770,
+    "mp3": "https://cdn.freesound.org/previews/195/195370_1540717-hq.mp3"
+   },
+   {
+    "id": "812937",
+    "title": "School marching band in Central America",
+    "author": "zachrau",
+    "duration": 51.16,
+    "downloads": 54,
+    "mp3": "https://cdn.freesound.org/previews/812/812937_676927-hq.mp3"
+   },
+   {
+    "id": "880297",
+    "title": "Marching Band Intro / Outro",
+    "author": "Robo9418",
+    "duration": 18.0,
+    "downloads": 34,
+    "mp3": "https://cdn.freesound.org/previews/880/880297_15176424-hq.mp3"
+   }
+  ]
  }
 }

@@ -14,7 +14,9 @@ There are two things in this repository:
 - `docs/alive.js` is the WebGL shader that moves the paint; `docs/game.js` is the game and its sound. No libraries, no tracking.
 - `site/pictures.json` pairs each noise with a picture: artist, year, source page, and the spot the sound comes from.
 - `site/build.py` (needs `pillow` and `numpy`) makes `docs/art`, `docs/thumb` and `docs/deck.js` from that list and the original pictures in `site/art-src/`. The originals are not committed; each one's source page is in `pictures.json`.
-- `site/sounds.py` makes `docs/snd/*.mp3` and `docs/noises.js`: for each of the 273 noises, every kept recording, the one the toys started with, and three nobody has settled yet. Half of a game has pictures; in the other half the troll makes the noise himself and the answers are words. `site/kin.json` lists noises too alike to be offered against each other.
+- `site/sounds.py` makes `docs/snd/*.mp3` and `docs/noises.js`: for each of the 286 noises, every kept recording, the one the toys started with, and three nobody has settled yet. Half of a game has pictures; in the other half the troll makes the noise himself and the answers are words. `site/kin.json` lists noises too alike to be offered against each other.
+
+To play one story's noises, open the game with `?story=` and its name, such as [`?story=peter-and-the-wolf`](https://patrick-hanley.github.io/sound-picker/?story=peter-and-the-wolf). It works for any story in `sounds.json` with ten noises or more.
 
 Try it locally: `python3 -m http.server 8899` in this folder, then open http://127.0.0.1:8899/docs/
 

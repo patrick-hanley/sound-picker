@@ -64,5 +64,15 @@
  ["sneeze","cough","hiccup","gasp","burp","ghost_boo"],
  ["ghost_boo","pirate","ho_ho_ho","shh","troll"],
  ["workshop","hammer","saw","water_mill","spinning_wheel"],
- ["forest","jungle","night","birds","stream","underwater"]
+ ["forest","jungle","night","birds","stream","underwater"],
+ ["little_bird","birds","forest","cuckoo","parrot","whistling","chicks","ducklings","flute","jungle","squirrel","mouse"],
+ ["cat_yowl","cat","kitten","cat_hiss","baby_cry","cry"],
+ ["rope","bridge_creak","bridge_creak2","ship_creak","floor_creak","door_creak","gate_creak","rocking_chair","rusty_squeak","bed_springs"],
+ ["grumble","snore_big","laugh","yawn","troll","sigh","pirate","humming","giant_laugh","gorilla","tummy"],
+ ["gate_slam","door_slam","castle_gate","gate_creak","crash","bang","key_lock","collapse","chain"],
+ ["wolf_whimper","puppy","dog","dog_pant","wolf","dog_growl","seal","cry","squeaky_toy"],
+ ["timpani","drum","drum_roll","thunder","cannon","rumble","giant_steps","heartbeat","marching","bang"],
+ ["oboe","clarinet","bassoon","flute","french_horn","trumpet","hunting_horn","strings","fiddle","party_horn","whistle"],
+ ["strings","fiddle","harp","waltz","spooky_organ","piano"],
+ ["marching_band","marching","drum","drum_roll","trumpet","circus","carousel","waltz","timpani","french_horn"]
 ]

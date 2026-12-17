@@ -6,7 +6,7 @@ const stored = (key) => { try { return localStorage[key]; } catch { return undef
 const store = (key, value) => { try { localStorage[key] = value; } catch { /* private window */ } };
 
 const asked = new URLSearchParams(location.search).get("me");      // the owner's own link, once per browser
-if (asked) { store("owner", asked); history.replaceState(null, "", location.pathname); }
+if (asked) { store("owner", asked); const url = new URL(location); url.searchParams.delete("me"); history.replaceState(null, "", url); }
 export const owner = asked || stored("owner");
 
 // a random number for this browser, so one person counts once

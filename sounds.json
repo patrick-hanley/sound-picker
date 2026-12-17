@@ -62,12 +62,18 @@
  "footsteps": {
   "label": "footsteps",
   "query": "footsteps wood",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "birds": {
   "label": "birds chirping",
   "query": "birds chirping morning",
-  "seconds": 2.5
+  "seconds": 2.5,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "wind": {
   "label": "wind blowing",
@@ -97,7 +103,10 @@
  "cat": {
   "label": "a cat meowing",
   "query": "cat meow",
-  "seconds": 1.2
+  "seconds": 1.2,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "cow": {
   "label": "a cow mooing",
@@ -117,7 +126,10 @@
  "duck": {
   "label": "a duck quacking",
   "query": "duck quack",
-  "seconds": 1.2
+  "seconds": 1.2,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "rooster": {
   "label": "a rooster crowing",
@@ -132,7 +144,10 @@
  "wolf": {
   "label": "a wolf howling",
   "query": "wolf howl",
-  "seconds": 2.5
+  "seconds": 2.5,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "bee": {
   "label": "a bee buzzing",
@@ -142,7 +157,10 @@
  "splash": {
   "label": "a small splash",
   "query": "water splash",
-  "seconds": 1.2
+  "seconds": 1.2,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "bubbles": {
   "label": "bubbles",
@@ -197,7 +215,10 @@
  "big_splash": {
   "label": "something big landing in water",
   "query": "big splash water",
-  "seconds": 3.0
+  "seconds": 3.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "troll": {
   "label": "a troll's deep roar",
@@ -252,7 +273,10 @@
  "trumpet": {
   "label": "a trumpet fanfare",
   "query": "trumpet fanfare",
-  "seconds": 2.5
+  "seconds": 2.5,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "crowd": {
   "label": "a crowd murmuring",
@@ -317,7 +341,10 @@
  "cat_hiss": {
   "label": "a cat hissing",
   "query": "cat hiss",
-  "seconds": 1.2
+  "seconds": 1.2,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "spooky_organ": {
   "label": "a spooky organ",
@@ -563,7 +590,8 @@
   "query": "bird wings flapping",
   "seconds": 2.5,
   "stories": [
-   "The Ugly Duckling"
+   "The Ugly Duckling",
+   "Peter and the Wolf"
   ]
  },
  "eagle": {
@@ -619,7 +647,8 @@
   "seconds": 3.0,
   "stories": [
    "Little Red Riding Hood",
-   "The Three Little Pigs"
+   "The Three Little Pigs",
+   "Peter and the Wolf"
   ]
  },
  "seal": {
@@ -745,7 +774,8 @@
   "query": "walking grass",
   "seconds": 3.0,
   "stories": [
-   "We're Going on a Bear Hunt"
+   "We're Going on a Bear Hunt",
+   "Peter and the Wolf"
   ]
  },
  "mud_squelch": {
@@ -870,7 +900,8 @@
   "seconds": 3.0,
   "stories": [
    "The Ugly Duckling",
-   "The Gingerbread Man"
+   "The Gingerbread Man",
+   "Peter and the Wolf"
   ]
  },
  "door_slam": {
@@ -885,7 +916,8 @@
   "seconds": 2.0,
   "stories": [
    "The Secret Garden",
-   "Bluebeard"
+   "Bluebeard",
+   "Peter and the Wolf"
   ]
  },
  "gate_creak": {
@@ -894,7 +926,8 @@
   "seconds": 2.5,
   "stories": [
    "The Tale of Peter Rabbit",
-   "The Secret Garden"
+   "The Secret Garden",
+   "Peter and the Wolf"
   ]
  },
  "bed_springs": {
@@ -919,7 +952,8 @@
   "query": "tiptoe footsteps",
   "seconds": 3.0,
   "stories": [
-   "We're Going on a Bear Hunt"
+   "We're Going on a Bear Hunt",
+   "Peter and the Wolf"
   ]
  },
  "running": {
@@ -927,7 +961,8 @@
   "query": "running footsteps",
   "seconds": 3.0,
   "stories": [
-   "The Gingerbread Man"
+   "The Gingerbread Man",
+   "Peter and the Wolf"
   ]
  },
  "stomp": {
@@ -1088,7 +1123,9 @@
   "label": "a big gulp",
   "query": "gulp",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "burp": {
   "label": "a burp",
@@ -1426,7 +1463,8 @@
   "query": "hunting horn",
   "seconds": 3.0,
   "stories": [
-   "Robin Hood"
+   "Robin Hood",
+   "Peter and the Wolf"
   ]
  },
  "ship_horn": {
@@ -1448,14 +1486,17 @@
   "query": "drum beat",
   "seconds": 3.0,
   "stories": [
-   "Where the Wild Things Are"
+   "Where the Wild Things Are",
+   "Peter and the Wolf"
   ]
  },
  "drum_roll": {
   "label": "a drum roll",
   "query": "drum roll",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "harp": {
   "label": "a harp",
@@ -1470,7 +1511,8 @@
   "query": "flute melody",
   "seconds": 4.0,
   "stories": [
-   "The Pied Piper of Hamelin"
+   "The Pied Piper of Hamelin",
+   "Peter and the Wolf"
   ]
  },
  "fiddle": {
@@ -1478,7 +1520,8 @@
   "query": "fiddle",
   "seconds": 4.0,
   "stories": [
-   "Hey Diddle Diddle"
+   "Hey Diddle Diddle",
+   "Peter and the Wolf"
   ]
  },
  "piano": {
@@ -1655,7 +1698,9 @@
   "label": "children shouting hooray",
   "query": "yay",
   "seconds": 2.5,
-  "stories": []
+  "stories": [
+   "Peter and the Wolf"
+  ]
  },
  "clap": {
   "label": "hands clapping",
@@ -1888,7 +1933,8 @@
   "query": "marching",
   "seconds": 4.0,
   "stories": [
-   "The Grand Old Duke of York"
+   "The Grand Old Duke of York",
+   "Peter and the Wolf"
   ]
  },
  "rattle": {
@@ -1902,5 +1948,109 @@
   "query": "squeaky toy",
   "seconds": 1.5,
   "stories": []
+ },
+ "little_bird": {
+  "label": "a little bird singing",
+  "query": "bird tweet",
+  "seconds": 3.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "cat_yowl": {
+  "label": "an angry cat yowling",
+  "query": "cat yowl",
+  "seconds": 2.5,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "rope": {
+  "label": "a rope creaking",
+  "query": "rope creak",
+  "seconds": 3.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "grumble": {
+  "label": "a grumpy old man grumbling",
+  "query": "grumbling",
+  "seconds": 3.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "gate_slam": {
+  "label": "a gate banging shut",
+  "query": "gate slam",
+  "seconds": 2.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "wolf_whimper": {
+  "label": "a wolf whimpering",
+  "query": "dog whine",
+  "seconds": 3.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "timpani": {
+  "label": "kettledrums booming",
+  "query": "timpani",
+  "seconds": 3.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "oboe": {
+  "label": "an oboe playing",
+  "query": "oboe",
+  "seconds": 4.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "clarinet": {
+  "label": "a clarinet playing",
+  "query": "clarinet",
+  "seconds": 4.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "bassoon": {
+  "label": "a bassoon playing",
+  "query": "bassoon",
+  "seconds": 4.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "french_horn": {
+  "label": "French horns playing",
+  "query": "french horn",
+  "seconds": 4.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "strings": {
+  "label": "violins playing together",
+  "query": "violins",
+  "seconds": 5.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
+ },
+ "marching_band": {
+  "label": "a marching band going by",
+  "query": "marching band",
+  "seconds": 5.0,
+  "stories": [
+   "Peter and the Wolf"
+  ]
  }
 }

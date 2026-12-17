@@ -1,6 +1,6 @@
 import { Stage } from "./alive.js";
 import { deck, extra } from "./deck.js";
-import { noises, kin } from "./noises.js";
+import { noises, kin, stories } from "./noises.js";
 import { TALLY, heard, owner, readTally, remember, tell } from "./tally.js";
 
 const $ = (id) => document.getElementById(id);
@@ -16,6 +16,8 @@ const WRONG = ["Ha!", "Wrong!", "No, no, no.", "One board fewer.", "Hee hee. No.
 
 const FEWEST = 14;   // pictures needed for a fair game, however many noises have failed
 const everything = Object.entries(noises).map(([name, n]) => ({ name, ...n, ...deck.find((d) => d.name === name) }));
+const told = new URLSearchParams(location.search).get("story"), story = Object.hasOwn(stories, told || "") ? stories[told] : null;   // ?story=peter-and-the-wolf: only its noises
+const pool = story ? everything.filter((d) => story.names.includes(d.name)) : everything;
 const pictures = everything.filter((d) => d.artist), unpainted = everything.filter((d) => !d.artist);
 const byName = Object.fromEntries(everything.map((d) => [d.name, d]));
 const KIN = [...kin, ...TWINS];
@@ -201,9 +203,10 @@ const most = (list, n) => shuffle(shuffle(list).sort((a, b) => a.need - b.need).
 function deal() {
   results = [];
   cast();
-  const seen = most(live, PAINTED), named = most(unpainted.filter((d) => !d.out), ROUNDS - PAINTED);
-  if (seen[0].name === "troll") seen.reverse();
-  queue = seen.flatMap((d, i) => named[i] ? [d, named[i]] : [d]);
+  const left = pool.filter((d) => !d.out);
+  const seen = most(left.filter((d) => live.includes(d)), PAINTED), named = most(left.filter((d) => !d.artist), ROUNDS - seen.length);
+  if (seen[0]?.name === "troll") seen.reverse();
+  queue = named.flatMap((d, i) => seen[i] ? [seen[i], d] : [d]).concat(seen.slice(named.length));
   dealt = new Set(queue);
   $("bridge").innerHTML = "<li></li>".repeat(queue.length);
   prepare(queue[0]);
@@ -211,8 +214,8 @@ function deal() {
 
 function another(d) {   // a noise to take the place of one that was too bad to guess
   const fresh = (list) => list.filter((o) => !o.out && !dealt.has(o));
-  const pool = [fresh(d.artist ? live : unpainted), fresh(everything), everything.filter((o) => !queue.includes(o))].find((list) => list.length);
-  const [next] = most(pool, 1);
+  const list = [fresh(pool.filter((o) => Boolean(o.artist) === Boolean(d.artist))), fresh(pool), fresh(everything), everything.filter((o) => !queue.includes(o))].find((l) => l.length);
+  const [next] = most(list, 1);
   dealt.add(next);
   return next;
 }
@@ -319,8 +322,8 @@ async function finish() {
   $("share").textContent = "Dare a friend";
   $("score").textContent = `${n} of ${queue.length}`;
   $("farewell").textContent = n === queue.length ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
-  const total = everything.reduce((sum, d) => sum + d.recordings.length, 0);
-  $("more").textContent = heard.size < total ? `You have heard ${heard.size} of my ${total} noises. Cross again and they will be new ones.` : "You have heard every noise I know.";
+  const all = pool.flatMap((d) => d.recordings), known = all.filter((r) => heard.has(r.id)).length, mine = story ? `noises from ${story.title}` : "noises";
+  $("more").textContent = known < all.length ? `You have heard ${known} of my ${all.length} ${mine}. Cross again and they will be new ones.` : `You have heard all my ${mine}.`;
   go("ended"); $("ended").focus({ preventScroll: true });
   play(best(byName.troll), { rate: .9 });
 }
@@ -328,7 +331,7 @@ async function finish() {
 async function share() {
   const n = results.filter(Boolean).length;
   const text = `I got ${n} of ${queue.length} past the troll.\n${results.map((r) => r ? "🟫" : "🕳️").join("")}\nTurn your sound on.`;
-  const url = "https://patrick-hanley.github.io/sound-picker/";
+  const url = `https://patrick-hanley.github.io/sound-picker/${story ? `?story=${told}` : ""}`;
   try {
     if (navigator.share) return await navigator.share({ title: document.title, text, url });
     await navigator.clipboard.writeText(`${text}\n${url}`);
@@ -387,6 +390,7 @@ addEventListener("keydown", (e) => {
 
 const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };
 cast(); hang();
+if (story) $("greeting").querySelector(".big").textContent = `Ten noises from ${story.title}. Name them and I might let you past.`;
 readTally().then((t) => { tally = t?.recordings || {}; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
 $("pictures").onclick = (e) => { const b = e.target.closest("button"); if (b) view(byName[b.dataset.name], b); };
 
