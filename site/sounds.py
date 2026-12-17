@@ -24,7 +24,7 @@ TRIAL_FIRST = 8      # for noises the toys need first (site/first.json) and nobo
 FEWEST = 2           # a noise nobody likes yet with fewer than this left to try: search for more
 GAME = 10     # noises in one game: a story with fewer has no game of its own
 ROAR = "650592"      # what the troll on the bridge shouts, so never one of the noises to name
-NOT_FOR_CHILDREN = re.compile(r"f+u+c+k|shit|\bsex|porn|orgasm|\bass\b|bitch|\bguns?\b|suicid|\brape|murder|torture|gore\b|vomit|puke|erotic|nsfw|moan|fart|\bdrunk|\bwhore|penis|\bcum\b|damn|\bhell\b", re.I)
+NOT_FOR_CHILDREN = re.compile(r"f+u+c+k|shit|\bsex|porn|orgasm|\bass\b|bitch|(?<!nail )\bguns?\b|suicid|\brape|murder|torture|gore\b|vomit|puke|erotic|nsfw|moan|fart|\bdrunk|\bwhore|penis|\bcum\b|damn|\bhell\b", re.I)
 SND, TOYS = ROOT / "docs" / "snd", ROOT / "site" / "toy-sounds"
 
 
