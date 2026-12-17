@@ -34,7 +34,7 @@ def test_liked_recordings_join_the_library_at_the_chosen_length(tmp_path):
     library = picker.library_records()
     assert library["1"]["verdict"] == "keep" and library["1"]["seconds"] == 4.5
     assert sf.info(str(picker.wav_path("an_owl", "1"))).duration == 4.5
-    assert "2" not in library and library["3"]["verdict"] == "bad"
+    assert library["2"]["verdict"] == library["3"]["verdict"] == "bad"      # out of the game, so off the toys; and the private picker's word stands
     before = picker.lib_path.read_bytes()
     sounds.settle(picker, counts)
     assert picker.lib_path.read_bytes() == before
