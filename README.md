@@ -14,9 +14,21 @@ There are two things in this repository:
 - `docs/alive.js` is the WebGL shader that moves the paint; `docs/game.js` is the game and its sound. No libraries, no tracking.
 - `site/pictures.json` pairs each noise with a picture: artist, year, source page, and the spot the sound comes from.
 - `site/build.py` (needs `pillow` and `numpy`) makes `docs/art`, `docs/thumb` and `docs/deck.js` from that list and the original pictures in `site/art-src/`. The originals are not committed; each one's source page is in `pictures.json`.
-- `site/sounds.py` makes `docs/snd/*.mp3` and `docs/noises.js`: for each of the 487 noises, every kept recording, the one the toys started with, and three nobody has settled yet (five for a story with its own game). Three rounds of a game have pictures; in the rest the troll makes the noise himself and the answers are words. In a story's game it depends on the story. `site/kin.json` lists noises too alike to be offered against each other.
+- `site/sounds.py` makes `docs/snd/*.mp3` and `docs/noises.js`: for each of the 525 noises, every kept recording, the one the toys started with, and three nobody has settled yet (five for a story with its own game). Three rounds of a game have pictures; in the rest the troll makes the noise himself and the answers are words. In a story's game it depends on the story. `site/kin.json` lists noises too alike to be offered against each other.
 
 Before a game you choose where its noises come from: everywhere, a story or a place (the ocean, the office, the orchestra). Each has its own address, such as [`?story=peter-and-the-wolf`](https://patrick-hanley.github.io/sound-picker/?story=peter-and-the-wolf). Anything named under `stories` in `sounds.json` gets one when it has ten noises or more. After a game, "Hear the film" mixes its noises into one short scene.
+
+### Languages
+
+The game speaks 16 languages: English, Spanish, Chinese (Simplified), Hindi, Arabic, French, Portuguese, Bengali, Russian, Japanese, German, Korean, Indonesian, Swahili, Turkish and Vietnamese. It picks one from `?lang=xx`, else the choice saved in the browser, else the browser's languages, else English; the globe at the top of the game, and in the footer, changes it, and the page's language and direction (`dir="rtl"` for Arabic) follow.
+
+- `site/i18n/<xx>.json` is the one table for a language: `ui` (every word on the page, from `en.json`), `places` (the menu of places), `pictures` (titles of the paintings; painters keep their names) and `noises` (the answers, by name from `sounds.json`). A missing entry falls back to English. Never edit `docs/lang/` or the words in `docs/*.html` without the table: `python3 site/i18n.py` checks every table (same `{placeholders}`, plural forms the language needs, no unknown keys), writes `docs/lang/<xx>.js` and prints what each language has. The tests check that the English in the pages is the English in the table.
+- A new noise needs its name in each table, or it shows in English. The tables are machine-made and have not been read by native speakers.
+- The painted fonts hold western European letters only, so Russian, Turkish, Vietnamese and every other script use the reader's own fonts (`docs/style.css`, last section).
+
+### Around the World
+
+A place of 57 noises a child in another part of the world hears: instruments (djembe, mbira, tabla, bansuri, erhu, guzheng, koto, taiko, shamisen, gamelan, oud, darbuka, ney, charango, berimbau, alphorn, balalaika, and the sitar, didgeridoo, steel drum, kalimba and others already here), animals (kookaburra, howler monkeys, hyena, camel, yak, llama, peacock, cicadas, gecko, hippo, water buffalo) and everyday sounds (monsoon rain, a tuk-tuk, a street market, a fishing boat, wooden clogs, a hand pump, a mortar and pestle, a wok, a kite). It is the story "Around the World" in `sounds.json`, so it has its own game at `?story=around-the-world`. Nothing religious and nothing that mocks a people: `site/sounds.py` drops recordings whose titles mention prayer, worship, temples and the like (`RELIGIOUS`), and an `"avoid"` pattern on a noise in `sounds.json` drops titles that are plainly something else. No one has listened to these recordings: the game's own blind test and likes decide which stay, as for every other noise. Still wanted, with nothing yet found on Freesound under CC0: kora, angklung, a rickshaw bell.
 
 Try it locally: `python3 -m http.server 8899` in this folder, then open http://127.0.0.1:8899/docs/
 

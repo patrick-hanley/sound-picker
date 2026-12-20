@@ -2,25 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var q=new URLSearchParams(location.search).get("lang")||localStorage.lang||navigator.language||"en";if(!/^en/i.test(q))document.documentElement.className="pending";setTimeout(function(){document.documentElement.classList.remove("pending")},3000)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Which noises fool people? · Who's That on My Bridge?</title>
-<meta name="description" content="How often people name each noise on their first hearing, and which ones they like.">
+<meta name="description" data-t-content="results_desc" content="How often people name each noise on their first hearing, and which ones they like.">
 <meta name="theme-color" content="#c9dfea">
 <link rel="icon" href="art/eye.webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="results">
 <main>
-  <h1>Which noises fool people?</h1>
-  <p id="summary" role="status">Counting.</p>
-  <p>When two people like a recording, or the toys&rsquo; owner does, it goes to the toys. It leaves the game when two people call it bad, or when fewer than 60% of its first 20 listeners can name it.</p>
+  <h1 data-t="results_title">Which noises fool people?</h1>
+  <p id="summary" role="status" data-t="counting">Counting.</p>
+  <p data-t="results_p">When two people like a recording, or the toys&rsquo; owner does, it goes to the toys. It leaves the game when two people call it bad, or when fewer than 60% of its first 20 listeners can name it.</p>
   <section id="players" hidden>
-    <h2>Who is playing</h2>
-    <p>Only you can see this. Each row is one browser.</p>
-    <div class="scroll"><table><thead><tr><th>Player</th><th>First played</th><th>Last played</th><th>Named right</th><th>Liked</th><th>Bad</th></tr></thead><tbody></tbody></table></div>
+    <h2 data-t="players_h">Who is playing</h2>
+    <p data-t="players_p">Only you can see this. Each row is one browser.</p>
+    <div class="scroll"><table><thead><tr><th data-t="th_player">Player</th><th data-t="th_first">First played</th><th data-t="th_last">Last played</th><th data-t="th_right">Named right</th><th data-t="th_liked">Liked</th><th data-t="th_bad">Bad</th></tr></thead><tbody></tbody></table></div>
   </section>
   <ul id="list"></ul>
-  <p><a href="./">Back to the troll</a></p>
+  <p><a href="./" data-t="back_troll">Back to the troll</a></p>
 </main>
 <script type="module" src="results.js"></script>
 </body>

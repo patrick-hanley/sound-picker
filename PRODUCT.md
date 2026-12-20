@@ -58,3 +58,5 @@ Every sound in the game was kept by ear after a blind guess. They are picked for
 ## Accessibility & Inclusion
 
 Playable by keyboard and screen reader. Movement stops for people who ask for reduced motion. Loud sounds only ever play after a tap.
+
+The game is for children everywhere (Patrick, Dec 19 2026): it speaks 16 languages, including Arabic right to left, and chooses one from the link, the browser, or a globe anyone can find. Every word comes from one table per language (`site/i18n/`); the translations are machine-made and have not been read by native speakers. A group of noises from around the world has no religious sounds and no caricatures: an instrument or an animal of a place, never a stereotype.

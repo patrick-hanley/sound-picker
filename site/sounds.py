@@ -25,7 +25,15 @@ FEWEST = 2           # a noise nobody likes yet with fewer than this left to try
 GAME = 10     # noises in one game: a story with fewer has no game of its own
 ROAR = "650592"      # what the troll on the bridge shouts, so never one of the noises to name
 NOT_FOR_CHILDREN = re.compile(r"f+u+c+k|shit|\bsex|porn|orgasm|\bass\b|bitch|(?<!nail )\bguns?\b|suicid|\brape|murder|torture|gore\b|vomit|puke|erotic|nsfw|moan|fart|\bdrunk|\bwhore|penis|\bcum\b|damn|\bhell\b", re.I)
+WORLD = "Around the World"
+RELIGIOUS = re.compile(r"pray|prayer|adhan|azan|athan|muezzin|mosque|muslim|quran|koran|hymn|chant|mantra|worship|sermon|church|cathedral|temple|\bmonks?\b|priest|ritual|ceremon|gospel|mass\b|liturg|bhajan|kirtan|puja|aarti|\bom\b", re.I)
 SND, TOYS = ROOT / "docs" / "snd", ROOT / "site" / "toy-sounds"
+
+
+def unfit(sound: dict, title: str) -> bool:
+    """A recording whose title is not for children, or is plainly something else (sounds.json "avoid"); and, around the world, nothing religious: instruments and animals, not ceremonies."""
+    return bool(NOT_FOR_CHILDREN.search(title) or (WORLD in sound.get("stories", []) and RELIGIOUS.search(title))
+                or (sound.get("avoid") and re.search(sound["avoid"], title, re.I)))      # "avoid": titles a search found that are plainly not this noise
 
 
 def tally() -> dict:
@@ -97,7 +105,7 @@ def main():
         lacking = not any(r.get("kept") or r.get("toy") for r in noises[name]["recordings"])
         if lacking and noises[name].get("first"):
             most = TRIAL_FIRST
-        usable = lambda: [c for c in candidates.get(name, {}).get("items", []) if c["id"] not in library and c["id"] not in used and not counts.get(c["id"], {}).get("out") and not NOT_FOR_CHILDREN.search(c["title"])]
+        usable = lambda: [c for c in candidates.get(name, {}).get("items", []) if c["id"] not in library and c["id"] not in used and not counts.get(c["id"], {}).get("out") and not unfit(s, c["title"])]
         while lacking and len(usable()) < FEWEST and candidates.get(name, {"more": True})["more"]:      # running out before anybody liked one: look for more
             try:
                 found = picker.fetch_more(name)
@@ -114,7 +122,7 @@ def main():
         trial = 0
         for c in candidates.get(name, {}).get("items", []):
             t = counts.get(c["id"], {})
-            if c["id"] in library or c["id"] in used or t.get("out") or NOT_FOR_CHILDREN.search(c["title"]):
+            if c["id"] in library or c["id"] in used or t.get("out") or unfit(s, c["title"]):
                 continue
             if not t.get("liked"):
                 if trial == most:

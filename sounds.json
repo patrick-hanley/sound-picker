@@ -472,7 +472,8 @@
   "seconds": 3.0,
   "stories": [
    "The Lion and the Mouse",
-   "The Wizard of Oz"
+   "The Wizard of Oz",
+   "Around the World"
   ]
  },
  "tiger": {
@@ -498,7 +499,8 @@
   "seconds": 3.0,
   "stories": [
    "The Jungle Book",
-   "Just So Stories"
+   "Just So Stories",
+   "Around the World"
   ]
  },
  "monkey": {
@@ -533,7 +535,8 @@
   "query": "parrot squawk",
   "seconds": 2.0,
   "stories": [
-   "Treasure Island"
+   "Treasure Island",
+   "Around the World"
   ]
  },
  "seagull": {
@@ -600,7 +603,9 @@
   "label": "a cuckoo calling",
   "query": "cuckoo bird",
   "seconds": 2.5,
-  "stories": []
+  "stories": [
+   "Around the World"
+  ]
  },
  "ducklings": {
   "label": "ducklings peeping",
@@ -1147,7 +1152,9 @@
   "label": "wind chimes",
   "query": "wind chimes",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "Around the World"
+  ]
  },
  "gong": {
   "label": "a gong",
@@ -1155,7 +1162,8 @@
   "seconds": 4.0,
   "stories": [
    "Aladdin",
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "tea_pour": {
@@ -1164,7 +1172,8 @@
   "seconds": 3.0,
   "stories": [
    "Alice in Wonderland",
-   "The Kitchen"
+   "The Kitchen",
+   "Around the World"
   ]
  },
  "teacups": {
@@ -2103,7 +2112,9 @@
   "label": "fireworks",
   "query": "fireworks",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "Around the World"
+  ]
  },
  "party_horn": {
   "label": "a party horn",
@@ -2413,7 +2424,8 @@
   "query": "accordion",
   "seconds": 5.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "banjo": {
@@ -2485,7 +2497,8 @@
   "query": "maracas",
   "seconds": 3.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "cymbal": {
@@ -2501,7 +2514,8 @@
   "query": "bagpipes",
   "seconds": 5.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "recorder": {
@@ -2518,7 +2532,8 @@
   "query": "pan flute",
   "seconds": 4.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "bongos": {
@@ -2526,7 +2541,8 @@
   "query": "bongo",
   "seconds": 3.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "sitar": {
@@ -2534,7 +2550,8 @@
   "query": "sitar",
   "seconds": 5.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "didgeridoo": {
@@ -2542,7 +2559,8 @@
   "query": "didgeridoo",
   "seconds": 4.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "kazoo": {
@@ -2558,7 +2576,8 @@
   "query": "steel drum",
   "seconds": 4.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "castanets": {
@@ -2566,7 +2585,8 @@
   "query": "castanets",
   "seconds": 2.5,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "harpsichord": {
@@ -2582,7 +2602,8 @@
   "query": "kalimba",
   "seconds": 4.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Around the World"
   ]
  },
  "drum_kit": {
@@ -3203,7 +3224,8 @@
   "query": "steam train",
   "seconds": 5.0,
   "stories": [
-   "The Cinema"
+   "The Cinema",
+   "Around the World"
   ]
  },
  "rain_window": {
@@ -3893,5 +3915,322 @@
   "stories": [
    "Home"
   ]
+ },
+ "djembe": {
+  "label": "a djembe drum being played",
+  "query": "djembe drum",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "mbira": {
+  "label": "an mbira playing",
+  "query": "mbira",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "worst sound"
+ },
+ "talking_drum": {
+  "label": "a talking drum",
+  "query": "dundun",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "tabla": {
+  "label": "tabla drums playing",
+  "query": "tabla",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "bansuri": {
+  "label": "a bansuri bamboo flute",
+  "query": "bansuri flute",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "erhu": {
+  "label": "an erhu playing",
+  "query": "erhu",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "guzheng": {
+  "label": "a guzheng playing",
+  "query": "guzheng",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "kayageum|blossom valley"
+ },
+ "koto": {
+  "label": "a koto playing",
+  "query": "koto",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "celtic harp"
+ },
+ "taiko": {
+  "label": "a taiko drum booming",
+  "query": "taiko drum",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "shamisen": {
+  "label": "a shamisen playing",
+  "query": "shamisen",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "gamelan": {
+  "label": "a gamelan playing",
+  "query": "gamelan",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "oud": {
+  "label": "an oud playing",
+  "query": "oud",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "darbuka": {
+  "label": "a darbuka drum playing",
+  "query": "darbuka",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "ney": {
+  "label": "a ney reed flute",
+  "query": "ney flute",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "train hissing"
+ },
+ "charango": {
+  "label": "a charango playing",
+  "query": "charango",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "straight on it|andean loop"
+ },
+ "berimbau": {
+  "label": "a berimbau twanging",
+  "query": "berimbau",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "alphorn": {
+  "label": "an alphorn",
+  "query": "alphorn",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "balalaika": {
+  "label": "a balalaika playing",
+  "query": "balalaika",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "kookaburra": {
+  "label": "a kookaburra laughing",
+  "query": "kookaburra",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "howler_monkey": {
+  "label": "howler monkeys roaring",
+  "query": "howler monkey",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "hyena": {
+  "label": "a hyena cackling",
+  "query": "hyena laugh",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "camel": {
+  "label": "a camel groaning",
+  "query": "camel",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "yak": {
+  "label": "a yak grunting",
+  "query": "yak grunt",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "llama": {
+  "label": "a llama humming",
+  "query": "llama",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "big bear lake|goat|holy|smack"
+ },
+ "peacock": {
+  "label": "a peacock calling",
+  "query": "peacock call",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "plaka forest"
+ },
+ "cicadas": {
+  "label": "cicadas buzzing",
+  "query": "cicadas",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "gecko": {
+  "label": "a gecko calling",
+  "query": "gecko",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "electronic bubbling"
+ },
+ "hippo": {
+  "label": "a hippo grunting",
+  "query": "hippo",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "plastic"
+ },
+ "water_buffalo": {
+  "label": "a water buffalo lowing",
+  "query": "water buffalo",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "monsoon_rain": {
+  "label": "monsoon rain pouring down",
+  "query": "monsoon rain",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "tuk_tuk": {
+  "label": "a tuk-tuk puttering by",
+  "query": "auto rickshaw",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "street_market": {
+  "label": "a busy street market",
+  "query": "street market",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "fishing_boat_engine": {
+  "label": "a fishing boat's engine chugging",
+  "query": "fishing boat engine",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "pier walk"
+ },
+ "wooden_clogs": {
+  "label": "wooden clogs clomping",
+  "query": "clogs",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "toilet|clogged|canos|entupidos|staircase|pas sur"
+ },
+ "well_pump": {
+  "label": "a hand pump drawing water from a well",
+  "query": "old hand pump",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "mortar_pestle": {
+  "label": "a mortar and pestle pounding",
+  "query": "pestle",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "egg shell"
+ },
+ "sizzling_wok": {
+  "label": "a wok sizzling",
+  "query": "wok",
+  "seconds": 3.0,
+  "stories": [
+   "Around the World"
+  ]
+ },
+ "kite": {
+  "label": "a kite flapping in the wind",
+  "query": "kite",
+  "seconds": 4.0,
+  "stories": [
+   "Around the World"
+  ],
+  "avoid": "kite harp"
  }
 }

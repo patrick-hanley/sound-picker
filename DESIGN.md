@@ -180,6 +180,8 @@ A violet night with one lamp in it, ending in a pale blue morning.
 ### Named Rules
 **The Two Voices Rule.** Grenze Gotisch is for anything spoken, carved or told: the title, the troll, headings, planks, tile names, story lines. Grenze is for people explaining things: instructions, credits, paragraphs and text actions.
 
+**The Own Script Rule.** Grenze covers western European letters only. Spanish, French, Portuguese, German, Indonesian and Swahili keep both voices; Russian, Turkish and Vietnamese use the reader's system serif, and Chinese, Japanese, Korean, Hindi, Bengali and Arabic the system face for their script, in one weight, never boxes and never one word in two fonts. The display title is shrunk until each line fits its corner. Arabic is set right to left (`dir="rtl"`): tile labels, the bridge of boards, rows of buttons and the text edge all mirror, the toys' photograph and the painted corners do not. The language picker is a globe and each language's own name, so it can be found without reading.
+
 **The Sentence Case Rule.** Every label is written as a person would say it. No all-caps, no tracked-out lettering; the large sizes are tightened slightly instead.
 
 ## Layout

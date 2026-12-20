@@ -2,6 +2,7 @@ import { Stage } from "./alive.js";
 import { deck, extra } from "./deck.js";
 import { noises, kin, stories } from "./noises.js";
 import { TALLY, heard, owner, readMine, readTally, remember, tell } from "./tally.js";
+import { apply, artwork, bind, capital, count, lang, nodes, noise, onChange, picker, place as placeName, t } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
 const stageEl = $("stage"), paint = new Stage($("paint"));
@@ -11,13 +12,24 @@ const ROUNDS = 10, PAINTED = 3;   // rounds with pictures to choose from; the re
 // Pictures that would be unfair side by side: one holds the other's animal, or the two noises are near twins.
 const TWINS = [["rooster", "donkey", "dog", "hen", "cat"], ["sheep", "hen", "rooster", "goat"], ["troll", "goat", "monster_laugh", "dino_roar"], ["stream", "big_splash", "cauldron", "frog"],
   ["witch_cackle", "cat", "cauldron", "monster_laugh"], ["yawn", "snore_big", "ghost_moan"], ["applause", "trumpet"], ["clock", "trumpet"], ["wolf", "dog", "ghost_moan"], ["troll", "snore_big"]];
-const RIGHT = ["Hmph.", "Lucky.", "Grr. Yes.", "You have ears, then.", "Fine.", "Who told you?", "Hmm. Correct."];
-const WRONG = ["Ha!", "Wrong!", "No, no, no.", "One board fewer.", "Hee hee. No."];
+const label = (d) => noise(d.name, d.label);
+const titleOf = (d) => artwork(d.name, d.title);      // a picture's title in the language chosen; the painter stays as named      // a noise's name in the language chosen
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const yearText = (y) => {      // "about 1862", "1827 to 1838", "1870s"
+  const m = /^(about|before|by) (.+)$/.exec(y), r = /^(\d{4}) to (\d{4})$/.exec(y), s = /^(\d{4})s$/.exec(y);
+  return m ? t(`year_${m[1]}`, { y: m[2] }) : r ? t("year_to", { a: r[1], b: r[2] }) : s ? t("year_s", { y: s[1] }) : y;
+};
+// Words that change while playing are bound to their place, so choosing another language redraws them.
+let verdictFn = () => "", creditFn = () => [], nextKey = "next", shareKey = "share", farewellKey = "farewell_low";
+const setVerdict = (fn) => { verdictFn = fn; bind($("verdict"), fn); };
+const setCredit = (fn) => { creditFn = fn; bind($("credit"), fn, (e, v) => e.replaceChildren(...v)); };
+const setNext = (key) => { nextKey = key; bind($("next"), () => t(key)); };
+const setShare = (key) => { shareKey = key; bind($("share"), () => t(key)); };
 
 const FEWEST = 14;   // pictures needed for a fair game, however many noises have failed
 const everything = Object.entries(noises).map(([name, n]) => ({ name, ...n, ...deck.find((d) => d.name === name) }));
 let told = "", story = null, pool = everything;   // a story or a place: only its noises, also at ?story=peter-and-the-wolf
-const whence = () => story ? ` from ${story.title.replace(/^The /, "the ")}` : "";
+const inPlace = () => lang === "en" ? story.title.replace(/^The /, "the ") : placeName(told, story.title);      // "from the Orchestra"
 const pictures = everything.filter((d) => d.artist), unpainted = everything.filter((d) => !d.artist);
 const byName = Object.fromEntries(everything.map((d) => [d.name, d]));
 const KIN = [...kin, ...TWINS];
@@ -160,7 +172,6 @@ const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
 function go(next) { state = next; stageEl.dataset.state = next; }
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const capital = (s) => s[0].toUpperCase() + s.slice(1);
 
 async function cross() {
   if (state !== "asleep") return;
@@ -216,7 +227,7 @@ function ranked(list) {
 function place(slug) {
   told = slug; story = stories[slug] || null;
   pool = story ? everything.filter((d) => story.names.includes(d.name)) : everything;
-  $("dare").textContent = `Ten noises${whence()}. Name them and I might let you\u00a0past.`;
+  bind($("dare"), () => story ? t("dare_from", { place: inPlace() }) : t("dare"));
   for (const b of $("places").children) b.setAttribute("aria-pressed", b.dataset.place === slug);
   const url = new URL(location); if (slug) url.searchParams.set("story", slug); else url.searchParams.delete("story");
   if (url.href !== location.href) history.replaceState(null, "", url);
@@ -266,12 +277,12 @@ function listen() {
   tiles.className = "";
   const painted = Boolean(round.artist);
   stageEl.classList.toggle("unpainted", !painted);
-  tiles.innerHTML = round.choices.map((c) => painted ? `<button data-name="${c.name}"><img src="thumb/${c.name}.webp" alt=""><span>${capital(c.label)}</span></button>`
-    : `<button class="plank" data-name="${c.name}">${capital(c.label)}</button>`).join("");
+  tiles.innerHTML = round.choices.map((c) => painted ? `<button data-name="${c.name}"><img src="thumb/${c.name}.webp" alt=""><span>${esc(capital(label(c)))}</span></button>`
+    : `<button class="plank" data-name="${c.name}">${esc(capital(label(c)))}</button>`).join("");
   if (!painted) showFace(HIGH());
   void tiles.offsetWidth; tiles.className = "in";
   go("listening");
-  $("live").textContent = `Noise ${results.length + 1} of ${queue.length}. ${painted ? "Which picture made it?" : "What is the troll doing?"}`;
+  $("live").textContent = t(painted ? "round_picture" : "round_words", { n: results.length + 1, m: queue.length });
   $(painted ? "eye" : "ear").focus({ preventScroll: true });
   const d = round;
   d.fresh = !heard.has(d.id); d.opinion = ""; d.begun = false;
@@ -285,7 +296,8 @@ function answer(tile) {
   results.push(right);
   if (d.fresh) tell(d.id, { guess: tile.dataset.name });
   $("bridge").children[results.length - 1].className = right ? "safe" : "gone";
-  reveal(d, `${pick(right ? RIGHT : WRONG)} ${right ? capital(d.label) : `That was ${d.label}`}.`);
+  const key = right ? "right" : "wrong", i = Math.floor(Math.random() * count(key));
+  reveal(d, () => t(right ? "verdict_right" : "verdict_wrong", { line: t(key, { i }), label: label(d) }));
 }
 
 function dud() {   // too bad to guess: no board is lost, and another noise takes its place
@@ -294,15 +306,15 @@ function dud() {   // too bad to guess: no board is lost, and another noise take
   judge("bad");
   queue[results.length] = another(d);
   prepare(queue[results.length]);
-  reveal(d, `Fine, that one doesn’t count. It was ${d.label}.`);
+  reveal(d, () => t("verdict_dud", { label: label(d) }));
 }
 
-async function reveal(d, verdict) {
+async function reveal(d, verdict) {      // verdict: a function that gives the words
   const from = $("tiles").querySelector(`[data-name="${d.name}"]`).getBoundingClientRect(), box = stageEl.getBoundingClientRect();
   go("revealed");
-  $("verdict").textContent = verdict;
+  setVerdict(verdict);
   credit(d); ask(d);
-  $("next").textContent = results.length < queue.length ? "Next noise" : "Off the bridge";
+  setNext(results.length < queue.length ? "next" : "next_last");
   $("next").hidden = false;
   if (d.artist) {
     await showPicture(d);
@@ -321,12 +333,19 @@ function open(from, box) {
   for (const el of [$("paint"), $("still")]) el.animate([{ clipPath: inset }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 750, easing: "cubic-bezier(.16,1,.3,1)" });
 }
 
-function credit(d) { $("credit").innerHTML = ""; if (!d.artist) { $("credit").textContent = `Recorded by ${d.by}.`; return; } const c = document.createElement("cite"); c.textContent = d.title; $("credit").append(c, `, ${d.artist}, ${d.year}`); }
+function credit(d) {
+  setCredit(() => {
+    if (!d.artist) return [t("recorded_by", { by: d.by })];
+    const c = document.createElement("cite"); c.textContent = titleOf(d);
+    return nodes(t("credit_painting", { artist: d.artist, year: yearText(d.year), cite: "{cite}" }), { cite: c });
+  });
+}
 
 // ---- should the toys have this one, and how long? -----------------------------------------------------------
 function ask(d) {
   $("length").max = d.longest; $("length").value = d.seconds;
-  $("should").textContent = state === "audition" ? "Would you believe this one?" : wanted(d) ? `The toys still need ${d.label}. Will this one do?` : "Should the toys have this one?";
+  const key = state === "audition" ? "should_take" : wanted(d) ? "should_need" : "should";
+  bind($("should"), () => t(key, { label: label(d) }));
   $("length").parentElement.hidden = d.longest < 1;
   vote(d);
 }
@@ -334,14 +353,14 @@ function vote(d) {
   const take = $("takes").querySelector(`[data-id="${d.id}"]`);
   if (take) take.dataset.said = d.opinion;
   $("like").setAttribute("aria-pressed", d.opinion === "like"); $("bad").setAttribute("aria-pressed", d.opinion === "bad");
-  $("seconds").textContent = `${d.seconds.toFixed(1)} s`; $("length").setAttribute("aria-valuetext", `${d.seconds.toFixed(1)} seconds`);
+  $("seconds").textContent = t("secs", { n: d.seconds.toFixed(1) }); $("length").setAttribute("aria-valuetext", t("secs_aria", { n: d.seconds.toFixed(1) }));
   lock();
 }
 // Nobody goes on before saying whether they like the noise. Side by side, a word about one of the recordings is enough.
 const undecided = () => Boolean(TALLY) && (state === "audition" ? !$("takes").querySelector('[data-said="like"], [data-said="bad"]') : state === "revealed" && !round.opinion);
 function lock() { $("next").setAttribute("aria-disabled", undecided()); }
 function nudge() {
-  $("should").textContent = $("live").textContent = "First, do you like it or is it bad?";
+  bind($("should"), () => t("first_judge")); $("live").textContent = t("first_judge");
   if (!calm.matches) for (const b of [$("like"), $("bad")]) b.animate([0, -6, 6, -4, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 350 });
 }
 function judge(opinion) {
@@ -358,7 +377,7 @@ const takes = (d) => d.recordings.filter((r) => !about(r).out && said[r.id] !== 
 const lacking = () => ranked(pool.filter((d) => wanted(d) && takes(d).length));
 function needs() {
   const n = lacking().length;
-  for (const b of document.querySelectorAll(".needs")) { b.textContent = n === 1 ? "Help the toys: 1 noise missing" : `Help the toys: ${n} noises missing`; b.hidden = !TALLY || !n; }
+  for (const b of document.querySelectorAll(".needs")) { bind(b, () => t("needs", { n })); b.hidden = !TALLY || !n; }
 }
 function help() {
   waiting = lacking();
@@ -369,13 +388,13 @@ async function audition() {
   if (!d) return menu();
   stop(); go("audition");
   const list = takes(d).sort((a, b) => heard.has(a.id) - heard.has(b.id)).slice(0, 6);
-  $("takes").innerHTML = list.map((r, i) => `<button data-id="${r.id}" aria-pressed="false" aria-label="Recording ${i + 1}">${i + 1}</button>`).join("");
-  $("verdict").textContent = `The toys still need ${d.label}.`;
-  $("next").textContent = waiting.length ? "Next missing noise" : "Back to the bridge"; $("next").hidden = false;
+  $("takes").innerHTML = list.map((r, i) => `<button data-id="${r.id}" aria-pressed="false" aria-label="${esc(t("take_aria", { n: i + 1 }))}">${i + 1}</button>`).join("");
+  setVerdict(() => t("verdict_need", { label: label(d)}));
+  setNext(waiting.length ? "next_missing" : "next_bridge"); $("next").hidden = false;
   const hear = (r) => {
     round = { ...d, id: r.id, seconds: r.s, longest: r.max, by: r.author, opinion: said[r.id] || "" };
     for (const b of $("takes").children) b.setAttribute("aria-pressed", b.dataset.id === r.id);
-    $("credit").textContent = `Number ${list.indexOf(r) + 1} of ${list.length}, recorded by ${r.author}. Like the best one.`;
+    setCredit(() => [t("take_credit", { n: list.indexOf(r) + 1, m: list.length, by: r.author })]);
     ask(round); play(round);
   };
   $("takes").onclick = (e) => { const b = e.target.closest("button"); if (b) hear(list.find((r) => r.id === b.dataset.id)); };
@@ -389,11 +408,12 @@ function menu() { stop(); deal(); showFace(); go("greeting"); $("places").queryS
 async function finish() {
   const n = results.filter(Boolean).length;
   stop(); await showFace();
-  $("share").textContent = "Dare a friend";
-  $("score").textContent = `${n} of ${queue.length}`;
-  $("farewell").textContent = $("farewell").dataset.said = n === queue.length ? "Nobody gets all ten. Run along, before I change my mind." : n >= 7 ? "Oh, all right. Over you go." : n >= 4 ? "Mind the holes." : "I'll wait for your bigger brother.";
-  const all = pool.flatMap((d) => d.recordings), known = all.filter((r) => heard.has(r.id)).length, mine = `noises${whence()}`;
-  $("more").textContent = known < all.length ? `You have heard ${known} of my ${all.length} ${mine}. ${all.length - known >= ROUNDS ? "Cross again and they will be new ones." : "That is nearly all of them."}` : `You have heard all my ${mine}.`;
+  setShare("share");
+  bind($("score"), () => t("of", { n, m: queue.length }));
+  farewellKey = n === queue.length ? "farewell_all" : n >= 7 ? "farewell_high" : n >= 4 ? "farewell_mid" : "farewell_low";
+  bind($("farewell"), () => t(farewellKey));
+  const all = pool.flatMap((d) => d.recordings), known = all.filter((r) => heard.has(r.id)).length, from = () => story ? { place: inPlace() } : {};
+  bind($("more"), () => known < all.length ? `${t(story ? "heard_some_from" : "heard_some", { known, all: all.length, ...from() })}${t("join")}${t(all.length - known >= ROUNDS ? "heard_new" : "heard_nearly")}` : t(story ? "heard_all_from" : "heard_all", from()));
   needs(); go("ended"); $("ended").focus({ preventScroll: true });
   play(best(byName.troll), { rate: .9 });
 }
@@ -403,7 +423,7 @@ async function film() {
   stop();
   const players = queue.filter((d) => d.opinion !== "bad"), rate = 44100;
   if (!players.length) return;
-  const button = $("film"), words = $("farewell"), before = words.dataset.said;
+  const button = $("film"), words = $("farewell");
   button.disabled = true;
   const loaded = (await Promise.all(players.map((d) => load(`${d.id}.mp3`).then((b) => [d, b], () => null)))).filter(Boolean);
   button.disabled = false;
@@ -425,20 +445,21 @@ async function film() {
   if (state !== "ended") return;
   play("film");      // a moment later it is the ticket in `playing`
   const mine = playing, say = (text, when) => setTimeout(() => { if (playing === mine && state === "ended") words.textContent = text; }, when * 1000);
-  say(`${capital(under[0].label)}.`, 0);
-  for (const s of scenes) say(`${capital(s.d.label)}.`, s.at);
-  say(before, length);
+  say(t("verdict_wall", { label: label(under[0]) }), 0);
+  for (const s of scenes) say(t("verdict_wall", { label: label(s.d) }), s.at);
+  say(t(farewellKey), length);
 }
 
 async function share() {
   const n = results.filter(Boolean).length;
-  const text = `I got ${n} of ${queue.length} past the troll.\n${results.map((r) => r ? "🟫" : "🕳️").join("")}\nTurn your sound on.`;
-  const url = `https://patrick-hanley.github.io/sound-picker/${story ? `?story=${told}` : ""}`;
+  const text = t("share_text", { n, m: queue.length, boards: results.map((r) => r ? "🟫" : "🕳️").join("") });
+  const query = new URLSearchParams([...(story ? [["story", told]] : []), ...(lang !== "en" ? [["lang", lang]] : [])]).toString();
+  const url = `https://patrick-hanley.github.io/sound-picker/${query && `?${query}`}`;
   try {
     if (navigator.share) return await navigator.share({ title: document.title, text, url });
     await navigator.clipboard.writeText(`${text}\n${url}`);
-    $("share").textContent = "Copied. Go and paste it";
-  } catch (e) { if (e.name !== "AbortError") $("share").textContent = "Could not copy. Share this page's address"; }
+    setShare("share_copied");
+  } catch (e) { if (e.name !== "AbortError") setShare("share_failed"); }
 }
 
 // ---- looking at one picture from the wall -------------------------------------------------------------------
@@ -446,9 +467,9 @@ async function view(d, tile) {
   d = best(d);
   wake();
   if (cameFrom) return;
-  cameFrom = { state, round, tile, unpainted: stageEl.classList.contains("unpainted"), paint: { ...paint.p }, image: paint.image, verdict: $("verdict").textContent, credit: $("credit").innerHTML, next: $("next").textContent };
+  cameFrom = { state, round, tile, unpainted: stageEl.classList.contains("unpainted"), paint: { ...paint.p }, image: paint.image, verdict: verdictFn, credit: creditFn, next: nextKey };
   const from = tile.getBoundingClientRect();
-  $("verdict").textContent = `${capital(d.label)}.`; credit(d); $("next").textContent = "Back to the wall";
+  setVerdict(() => t("verdict_wall", { label: label(d) })); credit(d); setNext("next_wall");
   await showPicture(d);
   stageEl.classList.remove("unpainted"); stageEl.classList.add("open"); document.documentElement.style.overflow = "hidden";
   document.querySelector("main").style.paddingTop = "100svh";
@@ -461,7 +482,7 @@ function leave() {
   const c = cameFrom; cameFrom = null; stop();
   behind.forEach((e) => { e.inert = false; });
   stageEl.classList.remove("open"); document.documentElement.style.overflow = ""; document.querySelector("main").style.paddingTop = "";
-  $("verdict").textContent = c.verdict; $("credit").innerHTML = c.credit; $("next").textContent = c.next;
+  setVerdict(c.verdict); setCredit(c.credit); setNext(c.next);
   if (c.image) { $("still").src = c.image.src; paint.show(c.image, c.paint); }
   stageEl.classList.toggle("unpainted", c.unpainted);
   round = c.round;
@@ -494,41 +515,60 @@ addEventListener("keydown", (e) => {
   if (state === "listening" && e.key === "b" && TALLY && !e.metaKey && !e.ctrlKey) dud();
 });
 
-const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${capital(d.label)}. ${d.title.replace(/"/g, "")}, ${d.artist}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };
+const hang = () => { $("pictures").innerHTML = live.map((d) => `<button data-name="${d.name}" style="--r:${Math.min(1.7, Math.max(.7, d.ratio))}" aria-label="${esc(t("pic_aria", { label: label(d), title: titleOf(d).replace(/"/g, ""), artist: d.artist }))}"><img src="thumb/${d.name}.webp" alt="" loading="lazy"></button>`).join(""); };
 cast(); hang();
 $("places").append(...[["", { title: "Everywhere" }], ...Object.entries(stories)].map(([slug, s]) => {
-  const b = document.createElement("button"); b.textContent = s.title; b.dataset.place = slug; return b;
+  const b = document.createElement("button"); b.dataset.place = slug; bind(b, () => slug ? placeName(slug, s.title) : t("everywhere")); return b;
 }));
 const asked = new URLSearchParams(location.search).get("story") || "";
 place(Object.hasOwn(stories, asked) ? asked : "");
 $("places").onclick = (e) => { const b = e.target.closest("button"); if (b) { place(b.dataset.place); deal(); } };
 readMine();
-readTally().then((t) => { tally = t?.recordings || {}; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
+readTally().then((got) => { tally = got?.recordings || {}; if (state !== "asleep" || cameFrom) return; const n = live.length; cast(); if (live.length !== n) hang(); });
 $("pictures").onclick = (e) => { const b = e.target.closest("button"); if (b) view(byName[b.dataset.name], b); };
 
 for (const b of document.querySelectorAll("[data-play]")) b.onclick = async () => {
   wake();
   document.querySelectorAll("[data-play].on").forEach((o) => o.classList.remove("on"));
   b.classList.add("on");
-  const t = await play(byName[b.dataset.play] ? best(byName[b.dataset.play]) : b.dataset.play);
-  setTimeout(() => b.classList.remove("on"), t * 1000);
+  const seconds = await play(byName[b.dataset.play] ? best(byName[b.dataset.play]) : b.dataset.play);
+  setTimeout(() => b.classList.remove("on"), seconds * 1000);
 };
 
 const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
-document.querySelector("footer details").addEventListener("toggle", () => {
-  const people = (list) => list.flatMap((r, i) => [i ? ", " : "", link(r.url || `https://freesound.org/people/${r.author}/sounds/${r.id}/`, r.author)]);
-  for (const d of everything) {
-    const li = document.createElement("li");
-    if (d.artist) { const c = document.createElement("cite"); c.append(link(d.page, d.title)); li.append(`${capital(d.label)}: `, c, `, ${d.artist}, ${d.year}. Recorded by `); }
-    else li.append(`${capital(d.label)}: recorded by `);
-    li.append(...people(d.recordings), ".");
-    $("credits").append(li);
-  }
+const credits = () => {
+  const crew = (list) => { const f = new DocumentFragment(); f.append(...list.flatMap((r, i) => [i ? t("comma") : "", link(r.url || `https://freesound.org/people/${r.author}/sounds/${r.id}/`, r.author)])); return f; };
+  $("credits").replaceChildren(...everything.map((d) => {
+    const li = document.createElement("li"), args = { label: label(d), people: "{people}" };
+    if (d.artist) { const c = document.createElement("cite"); c.append(link(d.page, titleOf(d))); li.append(...nodes(t("credit_painted", { ...args, artist: d.artist, year: yearText(d.year), cite: "{cite}" }), { cite: c, people: crew(d.recordings) })); }
+    else li.append(...nodes(t("credit_plain", args), { people: crew(d.recordings) }));
+    return li;
+  }));
+  const list = new DocumentFragment();
+  list.append(...Object.values(extra).flatMap((r, i) => [i ? t("comma") : "", link(r.url, t("credit_by", { title: r.title, author: r.author }))]));
   const more = document.createElement("li");
-  more.append("Also heard: ", ...Object.values(extra).flatMap((r, i) => [i ? ", " : "", link(r.url, `${r.title} by ${r.author}`)]), ".");
+  more.append(...nodes(t("credit_also", { list: "{list}" }), { list }));
   $("credits").append(more);
-}, { once: true });
+};
+document.querySelector("footer details").addEventListener("toggle", () => { credits(); onChange(credits); }, { once: true });
 for (const e of document.querySelectorAll("[data-counted]:not(.needs)")) e.hidden = !TALLY;
+
+// ---- languages: the page's own words, the picker, and what to redraw when another is chosen ----------------------------------------------------------
+// The title is set in huge type: in another language each line is shrunk until it fits.
+function fitTitle() {
+  const spans = [...$("title").children];
+  for (const s of spans) s.style.fontSize = "";
+  if (lang === "en") return;
+  const wide = innerWidth > innerHeight, room = wide ? [.3, .5] : [.9, .92];      // how much of the width each line may take: the same places the stylesheet puts them
+  const ink = (s) => { const r = document.createRange(); r.selectNodeContents(s); return r.getBoundingClientRect().width; };      // the text's own width, whatever box it sits in
+  spans.forEach((s, i) => { for (let n = 0; n < 40 && ink(s) > room[i] * innerWidth; n++) s.style.fontSize = `${parseFloat(getComputedStyle(s).fontSize) * .94}px`; });
+}
+const retile = () => { for (const b of $("tiles").children) (b.querySelector("span") || b).textContent = capital(label(byName[b.dataset.name])); };
+apply();
+stageEl.append(Object.assign(picker(), { className: "lang stage-lang" }));
+document.querySelector("footer").append(picker());
+fitTitle(); document.fonts?.ready.then(fitTitle); addEventListener("resize", fitTitle);
+onChange(() => { fitTitle(); hang(); needs(); retile(); if (round && ["revealed", "audition"].includes(state)) vote(round); });
 
 if (paint.ok) stageEl.classList.add("gl");
 $("paint").addEventListener("webglcontextlost", () => stageEl.classList.remove("gl"));   // the plain picture is underneath

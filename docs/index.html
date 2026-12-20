@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var q=new URLSearchParams(location.search).get("lang")||localStorage.lang||navigator.language||"en";if(!/^en/i.test(q))document.documentElement.className="pending";setTimeout(function(){document.documentElement.classList.remove("pending")},3000)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Who's That on My Bridge?</title>
-<meta name="description" content="A hundred-year-old troll is asleep by the bridge. Name ten noises and he might let you past.">
+<title data-t="page_title">Who's That on My Bridge?</title>
+<meta name="description" data-t-content="page_desc" content="A hundred-year-old troll is asleep by the bridge. Name ten noises and he might let you past.">
 <meta name="theme-color" content="#2a2347">
 <link rel="canonical" href="https://patrick-hanley.github.io/sound-picker/">
 <meta property="og:type" content="website">
@@ -18,6 +19,8 @@
 <link rel="preload" href="fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/asleep.webp" as="image">
 <link rel="modulepreload" href="game.js">
+<link rel="modulepreload" href="i18n.js">
+<link rel="modulepreload" href="lang/en.js">
 <link rel="modulepreload" href="alive.js">
 <link rel="modulepreload" href="deck.js">
 <link rel="modulepreload" href="noises.js">
@@ -26,76 +29,76 @@
 </head>
 <body>
 <main>
-  <section id="stage" data-state="asleep" aria-label="The game">
+  <section id="stage" data-state="asleep" data-t-aria="game_aria" aria-label="The game">
     <img id="still" src="art/asleep.webp" alt="" width="900" height="1296">
     <canvas id="paint" aria-hidden="true"></canvas>
 
-    <h1 id="title"><span>Who&rsquo;s that</span> <span>on&nbsp;my bridge?</span></h1>
+    <h1 id="title"><span data-t="title_1">Who&rsquo;s that</span> <span data-t="title_2">on&nbsp;my bridge?</span></h1>
 
     <div class="words" id="asleep">
-      <p class="big">A quiet hill. An&nbsp;old bridge. Nobody home.</p>
-      <button class="plank" id="cross" onclick="this.dataset.early=1">Cross the bridge</button>
-      <p class="aside">Turn your sound on.</p>
+      <p class="big" data-t="asleep">A quiet hill. An&nbsp;old bridge. Nobody home.</p>
+      <button class="plank" id="cross" data-t="cross" onclick="this.dataset.early=1">Cross the bridge</button>
+      <p class="aside" data-t="sound_on">Turn your sound on.</p>
     </div>
 
     <div class="words" id="greeting">
       <p class="big" id="dare">Ten noises. Name them and I might let you&nbsp;past.</p>
-      <div id="places" role="group" aria-label="Where the noises come from"></div>
-      <div class="row"><button class="plank" id="begin">Go on, then</button><button class="plain needs" data-counted hidden></button></div>
+      <div id="places" role="group" data-t-aria="places_aria" aria-label="Where the noises come from"></div>
+      <div class="row"><button class="plank" id="begin" data-t="begin">Go on, then</button><button class="plain needs" data-counted hidden></button></div>
     </div>
 
     <div id="round">
-      <div id="tiles" role="group" aria-label="What made that noise?"></div>
-      <button id="eye" aria-label="Hear the noise again"><img src="art/eye.webp" alt="" width="256" height="256"></button>
-      <div id="foot"><button class="plain" id="ear">Hear it again</button><button class="plain" id="dud" data-counted hidden>Bad sound</button></div>
+      <div id="tiles" role="group" data-t-aria="tiles_aria" aria-label="What made that noise?"></div>
+      <button id="eye" data-t-aria="eye_aria" aria-label="Hear the noise again"><img src="art/eye.webp" alt="" width="256" height="256"></button>
+      <div id="foot"><button class="plain" id="ear" data-t="ear">Hear it again</button><button class="plain" id="dud" data-t="dud" data-counted hidden>Bad sound</button></div>
     </div>
 
     <div class="words" id="reveal" tabindex="-1">
       <p class="big" id="verdict"></p>
       <p class="aside" id="credit"></p>
-      <div id="takes" role="group" aria-label="Recordings to choose from"></div>
-      <div id="judge" data-counted hidden role="group" aria-label="Should the toys have this one?">
+      <div id="takes" role="group" data-t-aria="takes_aria" aria-label="Recordings to choose from"></div>
+      <div id="judge" data-counted hidden role="group" data-t-aria="judge_aria" aria-label="Should the toys have this one?">
         <p id="should">Should the toys have this one?</p>
-        <button id="like" aria-pressed="false">I like it</button><button id="bad" aria-pressed="false">It&rsquo;s bad</button>
-        <label>Length <input type="range" id="length" min="0.5" max="10" step="0.1"><output id="seconds" for="length"></output></label>
+        <button id="like" data-t="like" aria-pressed="false">I like it</button><button id="bad" data-t="bad" aria-pressed="false">It&rsquo;s bad</button>
+        <label><span data-t="length">Length</span> <input type="range" id="length" min="0.5" max="10" step="0.1"><output id="seconds" for="length"></output></label>
       </div>
-      <div class="row"><button class="plank" id="next">Next noise</button><button class="plain" id="again">Hear it again</button><button class="plain" id="back">Back</button></div>
+      <div class="row"><button class="plank" id="next" data-t="next">Next noise</button><button class="plain" id="again" data-t="again">Hear it again</button><button class="plain" id="back" data-t="back">Back</button></div>
     </div>
 
     <div class="words" id="ended" tabindex="-1">
       <p class="huge" id="score"></p>
       <p class="big" id="farewell"></p>
-      <div class="row"><button class="plank" id="replay">Cross again</button><button class="plank" id="film">Hear the film</button></div>
-      <div class="row"><button class="plain" id="elsewhere">Go somewhere else</button><button class="plain" id="share">Dare a friend</button><button class="plain needs" data-counted hidden></button></div>
+      <div class="row"><button class="plank" id="replay" data-t="replay">Cross again</button><button class="plank" id="film" data-t="film">Hear the film</button></div>
+      <div class="row"><button class="plain" id="elsewhere" data-t="elsewhere">Go somewhere else</button><button class="plain" id="share" data-t="share">Dare a friend</button><button class="plain needs" data-counted hidden></button></div>
       <p class="aside" id="more"></p>
-      <p class="aside"><a href="snd/roar.wav" download="troll-roar.wav">Keep the roar</a> (a sound file, free to use)</p>
+      <p class="aside" data-t="roar" data-href="snd/roar.wav" data-download="troll-roar.wav"><a href="snd/roar.wav" download="troll-roar.wav">Keep the roar</a> (a sound file, free to use)</p>
     </div>
 
-    <ol id="bridge" aria-label="The bridge"></ol>
+    <ol id="bridge" data-t-aria="bridge_aria" aria-label="The bridge"></ol>
     <p id="live" class="sr" aria-live="polite"></p>
   </section>
 
   <section id="wall" aria-labelledby="wall-title">
-    <h2 id="wall-title">Poke the pictures</h2>
-    <p>Every one of them makes its own noise. None of them has been quiet since&nbsp;1567.</p>
+    <h2 id="wall-title" data-t="wall_h">Poke the pictures</h2>
+    <p data-t="wall_p">Every one of them makes its own noise. None of them has been quiet since&nbsp;1567.</p>
     <div id="pictures"></div>
   </section>
 
   <section id="morning" aria-labelledby="morning-title">
     <div class="tale">
-      <h2 id="morning-title">By day, the noises live in three&nbsp;toys</h2>
-      <p>Somebody reads a story aloud. Dyno, Sage and Penny listen, and after each sentence they play the noise that belongs there. Try it: read a line, then tap it.</p>
+      <h2 id="morning-title" data-t="morning_h">By day, the noises live in three&nbsp;toys</h2>
+      <p data-t="morning_p1">Somebody reads a story aloud. Dyno, Sage and Penny listen, and after each sentence they play the noise that belongs there. Try it: read a line, then tap it.</p>
       <div id="story">
-        <button data-play="goat">Once upon a time there were three billy goats, and their name was Gruff.</button>
-        <button data-play="troll">Under the bridge lived a great ugly troll, with eyes as big as saucers.</button>
-        <button data-play="creak">Trip, trap, trip, trap! The bridge groaned under the biggest goat.</button>
-        <button data-play="big_splash">He flew at the troll, and tossed him out into the river.</button>
+        <button data-play="goat" data-t="story_1">Once upon a time there were three billy goats, and their name was Gruff.</button>
+        <button data-play="troll" data-t="story_2">Under the bridge lived a great ugly troll, with eyes as big as saucers.</button>
+        <button data-play="creak" data-t="story_3">Trip, trap, trip, trap! The bridge groaned under the biggest goat.</button>
+        <button data-play="big_splash" data-t="story_4">He flew at the troll, and tossed him out into the river.</button>
       </div>
-      <p>It all runs on one small computer in the house. No cloud, and the audio is never&nbsp;stored.</p>
-      <a class="plank" href="https://github.com/patrick-hanley/sentient">Meet the Sentient Toys</a>
+      <p data-t="morning_p2">It all runs on one small computer in the house. No cloud, and the audio is never&nbsp;stored.</p>
+      <a class="plank" data-t="meet" href="https://github.com/patrick-hanley/sentient">Meet the Sentient Toys</a>
     </div>
     <div class="toys">
-      <img src="art/toys.webp" width="1206" height="1135" loading="lazy" alt="Three toys side by side: Penny the penguin in a fluffy sheep suit, Sage in orange giraffe pyjamas, and Dyno the green dinosaur with his mouth wide open. Each wears a small camera.">
+      <img src="art/toys.webp" width="1206" height="1135" loading="lazy" data-t-alt="toys_alt" alt="Three toys side by side: Penny the penguin in a fluffy sheep suit, Sage in orange giraffe pyjamas, and Dyno the green dinosaur with his mouth wide open. Each wears a small camera.">
       <button data-play="penny" style="left:8%;top:36%;width:33%;height:56%"><span>Penny</span></button>
       <button data-play="sage" style="left:38%;top:40%;width:26%;height:58%"><span>Sage</span></button>
       <button data-play="dino_roar" style="left:62%;top:2%;width:36%;height:88%"><span>Dyno</span></button>
@@ -105,12 +108,12 @@
 
 <footer>
   <details>
-    <summary>Who painted these, and who recorded them</summary>
-    <p>The troll on the bridge is Theodor Kittelsen&rsquo;s <a href="https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art,_Architecture_and_Design.jpg"><cite>Forest Troll</cite></a>, 1906, from the National Museum in Oslo. Every picture is out of copyright, and every recording was given away free (CC0) on Freesound.</p>
+    <summary data-t="credits_summary">Who painted these, and who recorded them</summary>
+    <p data-t="credits_p" data-href="https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art,_Architecture_and_Design.jpg">The troll on the bridge is Theodor Kittelsen&rsquo;s <a href="https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art,_Architecture_and_Design.jpg"><cite>Forest Troll</cite></a>, 1906, from the National Museum in Oslo. Every picture is out of copyright, and every recording was given away free (CC0) on Freesound.</p>
     <ul id="credits"></ul>
   </details>
-  <p data-counted hidden>The troll keeps count of which noises people name, like and can&rsquo;t stand, so the toys get the good ones: two people who like a noise send it to them. Your browser gets a random number, so you count once. Nothing else about you is kept.</p>
-  <p class="row"><a href="results.html" data-counted hidden>See which noises fool people</a> <a href="https://github.com/patrick-hanley/sound-picker">How this was made</a></p>
+  <p data-counted hidden data-t="counted">The troll keeps count of which noises people name, like and can&rsquo;t stand, so the toys get the good ones: two people who like a noise send it to them. Your browser gets a random number, so you count once. Nothing else about you is kept.</p>
+  <p class="row"><a href="results.html" data-counted hidden data-t="see_results">See which noises fool people</a> <a href="https://github.com/patrick-hanley/sound-picker" data-t="how_made">How this was made</a></p>
 </footer>
 <script type="module" src="game.js"></script>
 </body>
