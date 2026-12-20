@@ -52,7 +52,8 @@
   "query": "door knock",
   "seconds": 1.8,
   "stories": [
-   "Home"
+   "Home",
+   "Frog and Toad"
   ]
  },
  "doorbell": {
@@ -71,7 +72,8 @@
   "stories": [
    "The Office",
    "The Cinema",
-   "Home"
+   "Home",
+   "Frog and Toad"
   ]
  },
  "footsteps": {
@@ -92,18 +94,25 @@
   "seconds": 2.5,
   "stories": [
    "Peter and the Wolf",
-   "The Park"
+   "The Park",
+   "Frog and Toad"
   ]
  },
  "wind": {
   "label": "wind blowing",
   "query": "wind blowing",
-  "seconds": 2.5
+  "seconds": 2.5,
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "rain": {
   "label": "rain",
   "query": "rain",
-  "seconds": 2.5
+  "seconds": 2.5,
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "thunder": {
   "label": "thunder",
@@ -167,7 +176,10 @@
  "frog": {
   "label": "a frog croaking",
   "query": "frog croak",
-  "seconds": 1.5
+  "seconds": 1.5,
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "wolf": {
   "label": "a wolf howling",
@@ -191,7 +203,8 @@
   "seconds": 1.2,
   "stories": [
    "Peter and the Wolf",
-   "Sports"
+   "Sports",
+   "Frog and Toad"
   ]
  },
  "bubbles": {
@@ -208,7 +221,8 @@
   "seconds": 2.0,
   "stories": [
    "The Office",
-   "Home"
+   "Home",
+   "Frog and Toad"
   ]
  },
  "school_bell": {
@@ -225,7 +239,8 @@
   "seconds": 2.0,
   "stories": [
    "The Orchestra",
-   "Sports"
+   "Sports",
+   "Frog and Toad"
   ]
  },
  "yawn": {
@@ -233,7 +248,8 @@
   "query": "yawn",
   "seconds": 2.2,
   "stories": [
-   "The Office"
+   "The Office",
+   "Frog and Toad"
   ]
  },
  "giggle": {
@@ -243,7 +259,8 @@
   "stories": [
    "Art Class",
    "The Playground",
-   "School"
+   "School",
+   "Frog and Toad"
   ]
  },
  "sigh": {
@@ -251,7 +268,8 @@
   "query": "sighing",
   "seconds": 1.8,
   "stories": [
-   "The Office"
+   "The Office",
+   "Frog and Toad"
   ]
  },
  "goat": {
@@ -262,14 +280,18 @@
  "stream": {
   "label": "a rushing stream",
   "query": "stream water flowing",
-  "seconds": 4.0
+  "seconds": 4.0,
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "munch": {
   "label": "munching (chomp)",
   "query": "munching crunching",
   "seconds": 3.0,
   "stories": [
-   "The Kitchen"
+   "The Kitchen",
+   "Frog and Toad"
   ]
  },
  "big_splash": {
@@ -278,7 +300,8 @@
   "seconds": 3.0,
   "stories": [
    "Peter and the Wolf",
-   "The Ocean"
+   "The Ocean",
+   "Frog and Toad"
   ]
  },
  "troll": {
@@ -358,7 +381,8 @@
   "query": "snoring",
   "seconds": 3.2,
   "stories": [
-   "Home"
+   "Home",
+   "Frog and Toad"
   ]
  },
  "snore_cat": {
@@ -404,7 +428,10 @@
  "crow": {
   "label": "a crow cawing",
   "query": "crow caw",
-  "seconds": 1.5
+  "seconds": 1.5,
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "bones": {
   "label": "rattling bones",
@@ -463,7 +490,8 @@
   "stories": [
    "Cinderella",
    "The Lion and the Mouse",
-   "The Tale of Two Bad Mice"
+   "The Tale of Two Bad Mice",
+   "Frog and Toad"
   ]
  },
  "lion": {
@@ -518,7 +546,8 @@
   "query": "snake hiss",
   "seconds": 2.5,
   "stories": [
-   "The Jungle Book"
+   "The Jungle Book",
+   "Frog and Toad"
   ]
  },
  "fox": {
@@ -579,7 +608,8 @@
   "query": "crickets night",
   "seconds": 4.0,
   "stories": [
-   "Goodnight Moon"
+   "Goodnight Moon",
+   "Frog and Toad"
   ]
  },
  "frogs_pond": {
@@ -588,7 +618,8 @@
   "seconds": 4.0,
   "stories": [
    "The Wind in the Willows",
-   "The Frog Prince"
+   "The Frog Prince",
+   "Frog and Toad"
   ]
  },
  "woodpecker": {
@@ -677,7 +708,8 @@
   "seconds": 2.5,
   "stories": [
    "The Ugly Duckling",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "Frog and Toad"
   ]
  },
  "eagle": {
@@ -853,7 +885,8 @@
   "stories": [
    "Hansel and Gretel",
    "The Three Little Pigs",
-   "Home"
+   "Home",
+   "Frog and Toad"
   ]
  },
  "leaves_rustle": {
@@ -862,7 +895,8 @@
   "seconds": 3.0,
   "stories": [
    "Little Red Riding Hood",
-   "The Park"
+   "The Park",
+   "Frog and Toad"
   ]
  },
  "grass_swish": {
@@ -871,7 +905,8 @@
   "seconds": 3.0,
   "stories": [
    "We're Going on a Bear Hunt",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "Frog and Toad"
   ]
  },
  "mud_squelch": {
@@ -879,7 +914,8 @@
   "query": "mud squelch",
   "seconds": 3.0,
   "stories": [
-   "We're Going on a Bear Hunt"
+   "We're Going on a Bear Hunt",
+   "Frog and Toad"
   ]
  },
  "snow_steps": {
@@ -888,7 +924,8 @@
   "seconds": 3.0,
   "stories": [
    "The Snowy Day",
-   "The Snow Queen"
+   "The Snow Queen",
+   "Frog and Toad"
   ]
  },
  "blizzard": {
@@ -974,7 +1011,8 @@
   "seconds": 1.5,
   "stories": [
    "Chicken Little",
-   "Humpty Dumpty"
+   "Humpty Dumpty",
+   "Frog and Toad"
   ]
  },
  "underwater": {
@@ -990,7 +1028,9 @@
   "label": "jumping in a puddle",
   "query": "puddle splash",
   "seconds": 2.0,
-  "stories": []
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "swim": {
   "label": "someone swimming",
@@ -1001,14 +1041,17 @@
    "The Gingerbread Man",
    "Peter and the Wolf",
    "The Ocean",
-   "Sports"
+   "Sports",
+   "Frog and Toad"
   ]
  },
  "door_slam": {
   "label": "a door slamming",
   "query": "door slam",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "key_lock": {
   "label": "a key turning in a lock",
@@ -1069,7 +1112,8 @@
    "Peter and the Wolf",
    "Sports",
    "The Playground",
-   "The Park"
+   "The Park",
+   "Frog and Toad"
   ]
  },
  "stomp": {
@@ -1173,7 +1217,8 @@
   "stories": [
    "Alice in Wonderland",
    "The Kitchen",
-   "Around the World"
+   "Around the World",
+   "Frog and Toad"
   ]
  },
  "teacups": {
@@ -1181,7 +1226,8 @@
   "query": "teacup clink",
   "seconds": 2.0,
   "stories": [
-   "Alice in Wonderland"
+   "Alice in Wonderland",
+   "Frog and Toad"
   ]
  },
  "kettle": {
@@ -1189,7 +1235,8 @@
   "query": "kettle whistle",
   "seconds": 3.0,
   "stories": [
-   "The Kitchen"
+   "The Kitchen",
+   "Frog and Toad"
   ]
  },
  "pot_boil": {
@@ -1301,7 +1348,8 @@
   "seconds": 3.0,
   "stories": [
    "Cinderella",
-   "Home"
+   "Home",
+   "Frog and Toad"
   ]
  },
  "scrub": {
@@ -1316,7 +1364,9 @@
   "label": "water pouring",
   "query": "water pouring",
   "seconds": 3.0,
-  "stories": []
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "bath": {
   "label": "splashing in the bath",
@@ -1387,7 +1437,8 @@
   "stories": [
    "The Tale of Peter Rabbit",
    "Treasure Island",
-   "The Building Site"
+   "The Building Site",
+   "Frog and Toad"
   ]
  },
  "pickaxe": {
@@ -1433,7 +1484,8 @@
   "seconds": 3.0,
   "stories": [
    "Art Class",
-   "School"
+   "School",
+   "Frog and Toad"
   ]
  },
  "paper": {
@@ -1526,7 +1578,8 @@
   "query": "splat",
   "seconds": 1.5,
   "stories": [
-   "Humpty Dumpty"
+   "Humpty Dumpty",
+   "Frog and Toad"
   ]
  },
  "zap": {
@@ -1696,7 +1749,8 @@
   "stories": [
    "Hey Diddle Diddle",
    "Peter and the Wolf",
-   "The Orchestra"
+   "The Orchestra",
+   "Frog and Toad"
   ]
  },
  "piano": {
@@ -1704,7 +1758,8 @@
   "query": "piano melody",
   "seconds": 4.0,
   "stories": [
-   "The Orchestra"
+   "The Orchestra",
+   "Frog and Toad"
   ]
  },
  "music_box": {
@@ -1835,7 +1890,9 @@
   "label": "a grown-up laughing",
   "query": "laugh",
   "seconds": 2.5,
-  "stories": []
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "evil_laugh": {
   "label": "a villain's laugh",
@@ -1929,7 +1986,9 @@
   "label": "blowing out a candle",
   "query": "blow candle",
   "seconds": 1.5,
-  "stories": []
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "teeth": {
   "label": "teeth chattering",
@@ -1937,7 +1996,8 @@
   "seconds": 2.0,
   "stories": [
    "Where the Wild Things Are",
-   "Home"
+   "Home",
+   "Frog and Toad"
   ]
  },
  "train": {
@@ -2097,7 +2157,9 @@
   "label": "a letter dropping through the letterbox",
   "query": "letterbox",
   "seconds": 2.0,
-  "stories": []
+  "stories": [
+   "Frog and Toad"
+  ]
  },
  "telephone": {
   "label": "an old telephone ringing",
@@ -2182,7 +2244,8 @@
   "query": "bird tweet",
   "seconds": 3.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "Frog and Toad"
   ]
  },
  "cat_yowl": {
@@ -2198,7 +2261,8 @@
   "query": "rope creak",
   "seconds": 3.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "Frog and Toad"
   ]
  },
  "grumble": {
@@ -2343,7 +2407,8 @@
   "query": "paper tear",
   "seconds": 2.0,
   "stories": [
-   "Art Class"
+   "Art Class",
+   "Frog and Toad"
   ]
  },
  "sharpener": {
@@ -3208,7 +3273,8 @@
   "query": "avalanche",
   "seconds": 5.0,
   "stories": [
-   "The Cinema"
+   "The Cinema",
+   "Frog and Toad"
   ]
  },
  "volcano": {
@@ -3385,7 +3451,8 @@
   "query": "skipping rope",
   "seconds": 4.0,
   "stories": [
-   "The Playground"
+   "The Playground",
+   "Frog and Toad"
   ]
  },
  "trampoline": {
@@ -3497,7 +3564,8 @@
   "query": "raking leaves",
   "seconds": 3.0,
   "stories": [
-   "The Park"
+   "The Park",
+   "Frog and Toad"
   ]
  },
  "bicycle": {
@@ -3513,7 +3581,8 @@
   "query": "walking dry leaves",
   "seconds": 4.0,
   "stories": [
-   "The Park"
+   "The Park",
+   "Frog and Toad"
   ]
  },
  "picnic_bag": {
@@ -3521,7 +3590,8 @@
   "query": "wicker basket",
   "seconds": 2.5,
   "stories": [
-   "The Park"
+   "The Park",
+   "Frog and Toad"
   ]
  },
  "geese_flying": {
@@ -3705,7 +3775,8 @@
   "query": "ice cubes glass",
   "seconds": 2.0,
   "stories": [
-   "The Kitchen"
+   "The Kitchen",
+   "Frog and Toad"
   ]
  },
  "cork": {
@@ -3729,7 +3800,8 @@
   "query": "washing dishes",
   "seconds": 4.0,
   "stories": [
-   "The Kitchen"
+   "The Kitchen",
+   "Frog and Toad"
   ]
  },
  "crisps": {
@@ -4229,8 +4301,151 @@
   "query": "kite",
   "seconds": 4.0,
   "stories": [
-   "Around the World"
+   "Around the World",
+   "Frog and Toad"
   ],
   "avoid": "kite harp"
+ },
+ "toad": {
+  "label": "a toad calling",
+  "query": "toad call",
+  "seconds": 3.0,
+  "stories": [
+   "Frog and Toad"
+  ]
+ },
+ "plop": {
+  "label": "something small plopping into a pond",
+  "query": "water plop",
+  "seconds": 1.5,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "poop"
+ },
+ "envelope": {
+  "label": "opening a letter",
+  "query": "envelope open",
+  "seconds": 3.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "bubble"
+ },
+ "seed_packet": {
+  "label": "seeds shaking in a packet",
+  "query": "seeds shake",
+  "seconds": 2.5,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "gourd|pop"
+ },
+ "watering_can": {
+  "label": "a watering can",
+  "query": "watering can",
+  "seconds": 4.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "flick|hit|pump|bucket|grab|dropping|sparkling"
+ },
+ "sled": {
+  "label": "a sled sliding on snow",
+  "query": "sled snow",
+  "seconds": 4.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "rocket|missile|snowmobile|dog"
+ },
+ "hawk": {
+  "label": "a hawk crying",
+  "query": "hawk",
+  "seconds": 2.5,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "toy|joust|shredder"
+ },
+ "dragonfly": {
+  "label": "a dragonfly's wings",
+  "query": "dragonfly",
+  "seconds": 2.5,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "crash|glitch|paiste"
+ },
+ "raccoon": {
+  "label": "a raccoon chattering",
+  "query": "raccoon",
+  "seconds": 3.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "beat|kinkajou|ambien|night tone|attack|scream"
+ },
+ "cookie_jar": {
+  "label": "the lid of a cookie jar",
+  "query": "cookie jar",
+  "seconds": 2.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "styrofoam|flick|hit"
+ },
+ "shiver": {
+  "label": "someone shivering with cold",
+  "query": "shivering",
+  "seconds": 2.5,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "ghost|shimmer|horror|scifi|ambien|alien|yell"
+ },
+ "bed_covers": {
+  "label": "pulling up the bed covers",
+  "query": "blanket",
+  "seconds": 3.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "thump|whoosh"
+ },
+ "ladder": {
+  "label": "climbing a ladder",
+  "query": "ladder climb",
+  "seconds": 4.0,
+  "stories": [
+   "Frog and Toad"
+  ]
+ },
+ "robin": {
+  "label": "a robin singing",
+  "query": "robin song",
+  "seconds": 4.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "fuente"
+ },
+ "porch_steps": {
+  "label": "footsteps on a wooden porch",
+  "query": "footsteps wooden porch",
+  "seconds": 4.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "door|dirt|running|standing"
+ },
+ "clock_wind": {
+  "label": "winding up a clock",
+  "query": "clock winding",
+  "seconds": 3.0,
+  "stories": [
+   "Frog and Toad"
+  ],
+  "avoid": "alarm bell|stopwatch|ticking|spray|reel"
  }
 }

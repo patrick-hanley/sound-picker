@@ -164,7 +164,8 @@
   "around-the-world": "세계 여행",
   "treasure-island": "보물섬",
   "the-three-little-pigs": "아기 돼지 삼형제",
-  "the-building-site": "공사장"
+  "the-building-site": "공사장",
+  "frog-and-toad": "개구리와 두꺼비"
  },
  "pictures": {
   "wolf": "빨간 모자",
@@ -722,6 +723,22 @@
   "well_pump": "우물 펌프로 물 긷는 소리",
   "mortar_pestle": "절구로 콩콩 찧는 소리",
   "sizzling_wok": "웍에서 지글지글 볶는 소리",
-  "kite": "바람에 연이 펄럭이는 소리"
+  "kite": "바람에 연이 펄럭이는 소리",
+  "toad": "두꺼비 울음소리",
+  "plop": "연못에 작은 것이 퐁당 빠지는 소리",
+  "envelope": "편지 봉투 여는 소리",
+  "seed_packet": "봉지 속 씨앗 흔드는 소리",
+  "watering_can": "물뿌리개 소리",
+  "sled": "눈 위를 미끄러지는 썰매 소리",
+  "hawk": "매 울음소리",
+  "dragonfly": "잠자리 날갯짓 소리",
+  "raccoon": "너구리 울음소리",
+  "cookie_jar": "과자 단지 뚜껑 소리",
+  "shiver": "추워서 덜덜 떠는 소리",
+  "bed_covers": "이불 끌어당기는 소리",
+  "ladder": "사다리 오르는 소리",
+  "robin": "울새 노랫소리",
+  "porch_steps": "나무 현관을 걷는 발소리",
+  "clock_wind": "시계 태엽 감는 소리"
  }
 }

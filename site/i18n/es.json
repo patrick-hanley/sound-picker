@@ -170,7 +170,8 @@
   "around-the-world": "La vuelta al mundo",
   "treasure-island": "La isla del tesoro",
   "the-three-little-pigs": "Los tres cerditos",
-  "the-building-site": "La obra"
+  "the-building-site": "La obra",
+  "frog-and-toad": "Sapo y Sepo"
  },
  "pictures": {
   "wolf": "Caperucita Roja",
@@ -728,6 +729,22 @@
   "mortar_pestle": "un mortero machacando",
   "sizzling_wok": "un wok chisporroteando",
   "kite": "una cometa ondeando al viento",
-  "munch": "alguien masticando con ganas"
+  "munch": "alguien masticando con ganas",
+  "toad": "un sapo cantando",
+  "plop": "algo pequeño cayendo al estanque",
+  "envelope": "una carta abriéndose",
+  "seed_packet": "semillas sonando en su sobre",
+  "watering_can": "una regadera",
+  "sled": "un trineo deslizándose por la nieve",
+  "hawk": "un halcón chillando",
+  "dragonfly": "las alas de una libélula",
+  "raccoon": "un mapache parloteando",
+  "cookie_jar": "la tapa de un tarro de galletas",
+  "shiver": "alguien tiritando de frío",
+  "bed_covers": "las mantas de la cama subiéndose",
+  "ladder": "alguien subiendo una escalera de mano",
+  "robin": "un petirrojo cantando",
+  "porch_steps": "pasos en un porche de madera",
+  "clock_wind": "dar cuerda a un reloj"
  }
 }

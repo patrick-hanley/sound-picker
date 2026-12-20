@@ -163,7 +163,8 @@
   "around-the-world": "Vòng quanh thế giới",
   "treasure-island": "Đảo kho báu",
   "the-three-little-pigs": "Ba chú heo con",
-  "the-building-site": "Công trường"
+  "the-building-site": "Công trường",
+  "frog-and-toad": "Ếch và Cóc"
  },
  "pictures": {
   "wolf": "Cô bé quàng khăn đỏ",
@@ -721,6 +722,22 @@
   "cello": "đàn cello",
   "double_bass": "đàn contrabass gảy",
   "saxophone": "kèn saxophone",
-  "big_splash": "vật gì đó to rơi tõm xuống nước"
+  "big_splash": "vật gì đó to rơi tõm xuống nước",
+  "toad": "con cóc kêu",
+  "plop": "vật nhỏ rơi tõm xuống ao",
+  "envelope": "mở một lá thư",
+  "seed_packet": "hạt giống lắc trong gói",
+  "watering_can": "bình tưới cây",
+  "sled": "xe trượt lướt trên tuyết",
+  "hawk": "con diều hâu kêu",
+  "dragonfly": "cánh chuồn chuồn",
+  "raccoon": "con gấu mèo kêu ríu rít",
+  "cookie_jar": "nắp hũ bánh quy",
+  "shiver": "ai đó run vì lạnh",
+  "bed_covers": "kéo chăn lên",
+  "ladder": "leo thang",
+  "robin": "chim cổ đỏ hót",
+  "porch_steps": "bước chân trên hiên gỗ",
+  "clock_wind": "lên dây cót đồng hồ"
  }
 }

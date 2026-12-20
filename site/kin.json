@@ -234,5 +234,21 @@
  ["wooden_clogs","footsteps","stairs","stomp","hooves","marching","running","horse_gallop"],
  ["well_pump","water_pour","tap_running","fountain","pebble_beach"],
  ["mortar_pestle","sizzling_wok","sizzle","frying_egg","chopping","pot_boil","stir","grinder","pepper_mill"],
- ["kite","flag_flap","sail","wind","bird_wings","bats","leaves_rustle"]
+ ["kite","flag_flap","sail","wind","bird_wings","bats","leaves_rustle"],
+ ["toad","frog","frogs_pond","cricket","crickets_night","cicadas","gecko","duck"],
+ ["plop","drip","cave_drip","splash","puddle","bubble_pop","pop","cork","gulp"],
+ ["envelope","paper","paper_tear","page_turn","foil","letterbox","tape_pull"],
+ ["seed_packet","maracas","rattle","cereal","glitter","dice","pepper_mill","rain"],
+ ["watering_can","water_pour","tea_pour","sprinkler","shower","tap_running","rain","fountain","well_pump","stream"],
+ ["sled","skiing","ice_skating","slide_whoosh","snow_steps","sandpaper","sweep","whoosh"],
+ ["hawk","eagle","seagull","crow","peacock","parrot","kitten"],
+ ["dragonfly","bee","fly","bird_wings","bats","phone_buzz"],
+ ["raccoon","squirrel","monkey","mouse","dolphin","cat_purr","dog_growl"],
+ ["cookie_jar","jar_lid","plates","teacups","glass","spoon_bowl","chest_open"],
+ ["shiver","teeth","sigh","gasp","dog_pant","rattle"],
+ ["bed_covers","curtains","sail","flag_flap","leaves_rustle","paper","bed_springs","dog_shake"],
+ ["ladder","stairs","footsteps","porch_steps","floor_creak","squeaky_chair","rocking_chair","bridge_creak"],
+ ["robin","little_bird","birds","forest","cuckoo","chicks","whistling","flute"],
+ ["porch_steps","footsteps","stairs","stomp","wooden_clogs","marching","running","knock","floor_creak","tiptoe"],
+ ["clock_wind","ratchet","fishing_reel","toy_car","music_box","clock","cricket","timer","pepper_mill"]
 ]

@@ -170,7 +170,8 @@
   "around-the-world": "Dünya Turu",
   "treasure-island": "Define Adası",
   "the-three-little-pigs": "Üç Küçük Domuz",
-  "the-building-site": "İnşaat Alanı"
+  "the-building-site": "İnşaat Alanı",
+  "frog-and-toad": "Kurbağa ile Murbağa"
  },
  "pictures": {
   "wolf": "Kırmızı Başlıklı Kız",
@@ -728,6 +729,22 @@
   "well_pump": "kuyudan su çeken bir el pompası",
   "mortar_pestle": "havanda dövmek",
   "sizzling_wok": "cızırdayan bir wok",
-  "kite": "rüzgârda çırpınan bir uçurtma"
+  "kite": "rüzgârda çırpınan bir uçurtma",
+  "toad": "öten bir kara kurbağası",
+  "plop": "gölete düşen küçük bir şey",
+  "envelope": "açılan bir mektup",
+  "seed_packet": "paketinde sallanan tohumlar",
+  "watering_can": "bir bahçe süzgeci",
+  "sled": "karda kayan bir kızak",
+  "hawk": "çığlık atan bir atmaca",
+  "dragonfly": "bir yusufçuğun kanatları",
+  "raccoon": "cırlayan bir rakun",
+  "cookie_jar": "kurabiye kavanozunun kapağı",
+  "shiver": "soğuktan titreyen biri",
+  "bed_covers": "çekilen bir yorgan",
+  "ladder": "merdivene tırmanan biri",
+  "robin": "öten bir kızılgerdan",
+  "porch_steps": "ahşap verandada ayak sesleri",
+  "clock_wind": "kurulan bir saat"
  }
 }

@@ -163,7 +163,8 @@
   "around-the-world": "环游世界",
   "treasure-island": "金银岛",
   "the-three-little-pigs": "三只小猪",
-  "the-building-site": "建筑工地"
+  "the-building-site": "建筑工地",
+  "frog-and-toad": "青蛙和蟾蜍"
  },
  "pictures": {
   "wolf": "小红帽",
@@ -721,6 +722,22 @@
   "well_pump": "手压泵抽水",
   "mortar_pestle": "杵臼捣东西",
   "sizzling_wok": "炒锅滋滋响",
-  "kite": "风筝在风中扑扑响"
+  "kite": "风筝在风中扑扑响",
+  "toad": "蟾蜍在叫",
+  "plop": "小东西扑通掉进池塘",
+  "envelope": "拆开一封信",
+  "seed_packet": "种子在纸袋里沙沙响",
+  "watering_can": "浇水壶浇水",
+  "sled": "雪橇在雪上滑",
+  "hawk": "老鹰在啼叫",
+  "dragonfly": "蜻蜓扇翅膀",
+  "raccoon": "浣熊吱吱叫",
+  "cookie_jar": "饼干罐的盖子",
+  "shiver": "有人冷得发抖",
+  "bed_covers": "拉上被子",
+  "ladder": "爬梯子",
+  "robin": "知更鸟在唱歌",
+  "porch_steps": "木头门廊上的脚步声",
+  "clock_wind": "给钟上发条"
  }
 }

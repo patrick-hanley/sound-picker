@@ -170,7 +170,8 @@
   "around-the-world": "Rund um die Welt",
   "treasure-island": "Die Schatzinsel",
   "the-three-little-pigs": "Die drei kleinen Schweinchen",
-  "the-building-site": "Die Baustelle"
+  "the-building-site": "Die Baustelle",
+  "frog-and-toad": "Frosch und Kröte"
  },
  "pictures": {
   "wolf": "Rotkäppchen",
@@ -728,6 +729,22 @@
   "well_pump": "eine Handpumpe am Brunnen",
   "mortar_pestle": "Stampfen im Mörser",
   "sizzling_wok": "Wok-Brutzeln",
-  "kite": "Flugdrachen-Flattern"
+  "kite": "Flugdrachen-Flattern",
+  "toad": "Krötenrufe",
+  "plop": "etwas Kleines plumpst in den Teich",
+  "envelope": "ein Brief, der geöffnet wird",
+  "seed_packet": "Samen, die im Tütchen rascheln",
+  "watering_can": "eine Gießkanne",
+  "sled": "ein Schlitten, der über den Schnee gleitet",
+  "hawk": "Habichtschreie",
+  "dragonfly": "Libellenflügel",
+  "raccoon": "ein keckernder Waschbär",
+  "cookie_jar": "der Deckel einer Keksdose",
+  "shiver": "jemand, der vor Kälte zittert",
+  "bed_covers": "eine Bettdecke, die hochgezogen wird",
+  "ladder": "jemand, der eine Leiter hochsteigt",
+  "robin": "Rotkehlchengesang",
+  "porch_steps": "Schritte auf einer Holzveranda",
+  "clock_wind": "eine Uhr, die aufgezogen wird"
  }
 }

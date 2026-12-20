@@ -145,7 +145,7 @@ def main():
     for n in noises:
         for title in sounds[n].get("stories", []):
             stories.setdefault(slug(title).replace("_", "-"), {"title": title, "names": []})["names"].append(n)
-    tales = {"Peter and the Wolf", "Cinderella", "Treasure Island", "The Three Little Pigs"}      # in the menu after the places
+    tales = {"Peter and the Wolf", "Cinderella", "Treasure Island", "The Three Little Pigs", "Frog and Toad"}      # in the menu after the places
     stories = dict(sorted(((k, v) for k, v in stories.items() if len(v["names"]) >= GAME), key=lambda kv: (kv[1]["title"] in tales, kv[1]["title"].removeprefix("The "))))
     with (ROOT / "docs" / "noises.js").open("a") as f:
         f.write("export const stories = {\n" + "".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))},\n" for k, v in stories.items()) + "};\n")

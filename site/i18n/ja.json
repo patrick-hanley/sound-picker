@@ -163,7 +163,8 @@
   "around-the-world": "世界の国ぐに",
   "treasure-island": "宝島",
   "the-three-little-pigs": "三びきのこぶた",
-  "the-building-site": "工事現場"
+  "the-building-site": "工事現場",
+  "frog-and-toad": "がまくんと かえるくん"
  },
  "pictures": {
   "wolf": "赤ずきん",
@@ -721,6 +722,22 @@
   "well_pump": "手押しポンプ",
   "mortar_pestle": "すり鉢とすりこぎ",
   "sizzling_wok": "中華鍋のジュー",
-  "kite": "風にゆれる凧"
+  "kite": "風にゆれる凧",
+  "toad": "ヒキガエルの鳴き声",
+  "plop": "池に小さなものがポチャン",
+  "envelope": "手紙をあける音",
+  "seed_packet": "ふくろの中のたねがシャカシャカ",
+  "watering_can": "じょうろの水",
+  "sled": "雪の上をすべるそり",
+  "hawk": "タカの鳴き声",
+  "dragonfly": "トンボの羽の音",
+  "raccoon": "アライグマの鳴き声",
+  "cookie_jar": "クッキーのびんのふた",
+  "shiver": "さむくてブルブル",
+  "bed_covers": "ふとんをひっぱる音",
+  "ladder": "はしごをのぼる音",
+  "robin": "コマドリのさえずり",
+  "porch_steps": "木のポーチを歩く足音",
+  "clock_wind": "時計のねじをまく音"
  }
 }

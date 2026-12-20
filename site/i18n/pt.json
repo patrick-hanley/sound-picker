@@ -170,7 +170,8 @@
   "around-the-world": "Volta ao Mundo",
   "treasure-island": "A Ilha do Tesouro",
   "the-three-little-pigs": "Os Três Porquinhos",
-  "the-building-site": "A Obra"
+  "the-building-site": "A Obra",
+  "frog-and-toad": "Rã e Sapo"
  },
  "pictures": {
   "wolf": "Chapeuzinho Vermelho",
@@ -728,6 +729,22 @@
   "well_pump": "uma bomba manual tirando água de um poço",
   "mortar_pestle": "um pilão socando",
   "sizzling_wok": "um wok chiando",
-  "kite": "uma pipa batendo ao vento"
+  "kite": "uma pipa batendo ao vento",
+  "toad": "um sapo-cururu cantando",
+  "plop": "algo pequeno caindo no lago",
+  "envelope": "uma carta sendo aberta",
+  "seed_packet": "sementes chacoalhando no pacotinho",
+  "watering_can": "um regador",
+  "sled": "um trenó deslizando na neve",
+  "hawk": "um gavião gritando",
+  "dragonfly": "as asas de uma libélula",
+  "raccoon": "um guaxinim tagarelando",
+  "cookie_jar": "a tampa de um pote de biscoitos",
+  "shiver": "alguém tremendo de frio",
+  "bed_covers": "as cobertas da cama sendo puxadas",
+  "ladder": "alguém subindo uma escada de mão",
+  "robin": "um pisco-de-peito-ruivo cantando",
+  "porch_steps": "passos numa varanda de madeira",
+  "clock_wind": "dando corda num relógio"
  }
 }

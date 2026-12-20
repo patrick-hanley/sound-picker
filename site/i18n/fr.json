@@ -170,7 +170,8 @@
   "around-the-world": "Le tour du monde",
   "treasure-island": "L’île au trésor",
   "the-three-little-pigs": "Les trois petits cochons",
-  "the-building-site": "Le chantier"
+  "the-building-site": "Le chantier",
+  "frog-and-toad": "Ranelot et Bufolet"
  },
  "pictures": {
   "wolf": "Le Petit Chaperon rouge",
@@ -728,6 +729,22 @@
   "well_pump": "une pompe à main qui tire l’eau d’un puits",
   "mortar_pestle": "un mortier et un pilon qui pilent",
   "sizzling_wok": "un wok qui grésille",
-  "kite": "un cerf-volant qui claque dans le vent"
+  "kite": "un cerf-volant qui claque dans le vent",
+  "toad": "un crapaud qui chante",
+  "plop": "quelque chose de petit qui tombe dans la mare",
+  "envelope": "une lettre qu’on ouvre",
+  "seed_packet": "des graines secouées dans leur sachet",
+  "watering_can": "un arrosoir",
+  "sled": "une luge qui glisse sur la neige",
+  "hawk": "une buse qui crie",
+  "dragonfly": "les ailes d’une libellule",
+  "raccoon": "un raton laveur qui jacasse",
+  "cookie_jar": "le couvercle d’une boîte à biscuits",
+  "shiver": "quelqu’un qui grelotte de froid",
+  "bed_covers": "des couvertures qu’on remonte",
+  "ladder": "quelqu’un qui grimpe à une échelle",
+  "robin": "un rouge-gorge qui chante",
+  "porch_steps": "des pas sur une véranda en bois",
+  "clock_wind": "une horloge qu’on remonte"
  }
 }

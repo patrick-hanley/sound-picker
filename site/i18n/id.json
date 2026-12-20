@@ -163,7 +163,8 @@
   "around-the-world": "Keliling Dunia",
   "treasure-island": "Pulau Harta Karun",
   "the-three-little-pigs": "Tiga Babi Kecil",
-  "the-building-site": "Lokasi Pembangunan"
+  "the-building-site": "Lokasi Pembangunan",
+  "frog-and-toad": "Katak dan Kodok"
  },
  "pictures": {
   "wolf": "Si Tudung Merah",
@@ -721,6 +722,22 @@
   "cello": "selo dimainkan",
   "double_bass": "kontrabas dipetik",
   "saxophone": "saksofon dimainkan",
-  "big_splash": "sesuatu yang besar jatuh ke air"
+  "big_splash": "sesuatu yang besar jatuh ke air",
+  "toad": "kodok bersuara",
+  "plop": "benda kecil jatuh ke kolam",
+  "envelope": "surat dibuka",
+  "seed_packet": "biji-bijian dikocok dalam bungkusnya",
+  "watering_can": "gembor penyiram tanaman",
+  "sled": "kereta luncur meluncur di salju",
+  "hawk": "elang-alap memekik",
+  "dragonfly": "sayap capung",
+  "raccoon": "rakun berceloteh",
+  "cookie_jar": "tutup toples kue",
+  "shiver": "orang menggigil kedinginan",
+  "bed_covers": "selimut ditarik",
+  "ladder": "orang menaiki tangga",
+  "robin": "burung robin berkicau",
+  "porch_steps": "langkah kaki di teras kayu",
+  "clock_wind": "jam diputar pegasnya"
  }
 }

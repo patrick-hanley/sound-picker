@@ -170,7 +170,8 @@
   "around-the-world": "Duniani Kote",
   "treasure-island": "Kisiwa cha Hazina",
   "the-three-little-pigs": "Nguruwe Watatu Wadogo",
-  "the-building-site": "Eneo la Ujenzi"
+  "the-building-site": "Eneo la Ujenzi",
+  "frog-and-toad": "Chura na Chula"
  },
  "pictures": {
   "wolf": "Kofia Nyekundu",
@@ -728,6 +729,22 @@
   "well_pump": "pampu ya mkono ikivuta maji kisimani",
   "mortar_pestle": "kutwanga kwenye kinu",
   "sizzling_wok": "wok ikikaanga",
-  "kite": "kaiti ikipepea upeponi"
+  "kite": "kaiti ikipepea upeponi",
+  "toad": "chula akilia",
+  "plop": "kitu kidogo kikitumbukia bwawani",
+  "envelope": "barua ikifunguliwa",
+  "seed_packet": "mbegu zikitikiswa ndani ya pakiti",
+  "watering_can": "kopo la kumwagilia maua",
+  "sled": "sleji ikiteleza kwenye theluji",
+  "hawk": "mwewe akilia",
+  "dragonfly": "mabawa ya kereng’ende",
+  "raccoon": "rakuni akipiga kelele",
+  "cookie_jar": "mfuniko wa chupa ya biskuti",
+  "shiver": "mtu akitetemeka kwa baridi",
+  "bed_covers": "blanketi ikivutwa kitandani",
+  "ladder": "mtu akipanda ngazi",
+  "robin": "ndege robin akiimba",
+  "porch_steps": "nyayo kwenye baraza la mbao",
+  "clock_wind": "saa ikitiwa ufunguo"
  }
 }
