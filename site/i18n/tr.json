@@ -171,7 +171,8 @@
   "treasure-island": "Define Adası",
   "the-three-little-pigs": "Üç Küçük Domuz",
   "the-building-site": "İnşaat Alanı",
-  "frog-and-toad": "Kurbağa ile Murbağa"
+  "frog-and-toad": "Kurbağa ile Murbağa",
+  "my-neighbor-totoro": "Komşum Totoro"
  },
  "pictures": {
   "wolf": "Kırmızı Başlıklı Kız",
@@ -745,6 +746,21 @@
   "ladder": "merdivene tırmanan biri",
   "robin": "öten bir kızılgerdan",
   "porch_steps": "ahşap verandada ayak sesleri",
-  "clock_wind": "kurulan bir saat"
+  "clock_wind": "kurulan bir saat",
+  "umbrella_rain": "şemsiyeye yağan yağmur",
+  "umbrella_open": "açılan bir şemsiye",
+  "acorn": "düşen bir palamut",
+  "ocarina": "bir okarina",
+  "scurry": "koşuşturan minik ayaklar",
+  "spinning_top": "dönen bir topaç",
+  "bus": "yanaşan bir otobüs",
+  "sliding_door": "sürgülü bir kapı",
+  "wind_trees": "ağaçlarda rüzgâr",
+  "corn": "mısır koçanı soymak",
+  "crunch": "salatalık ısırmak",
+  "old_truck": "tangır tungur giden eski bir kamyon",
+  "sandals": "şıpıdık terlik sesi",
+  "bucket": "bir kova su",
+  "phone_dial": "eski bir telefonda numara çevirmek"
  }
 }

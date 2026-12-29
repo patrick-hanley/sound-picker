@@ -164,7 +164,8 @@
   "treasure-island": "Pulau Harta Karun",
   "the-three-little-pigs": "Tiga Babi Kecil",
   "the-building-site": "Lokasi Pembangunan",
-  "frog-and-toad": "Katak dan Kodok"
+  "frog-and-toad": "Katak dan Kodok",
+  "my-neighbor-totoro": "Tetanggaku Totoro"
  },
  "pictures": {
   "wolf": "Si Tudung Merah",
@@ -738,6 +739,21 @@
   "ladder": "orang menaiki tangga",
   "robin": "burung robin berkicau",
   "porch_steps": "langkah kaki di teras kayu",
-  "clock_wind": "jam diputar pegasnya"
+  "clock_wind": "jam diputar pegasnya",
+  "umbrella_rain": "hujan di atas payung",
+  "umbrella_open": "payung dibuka",
+  "acorn": "biji ek jatuh",
+  "ocarina": "okarina",
+  "scurry": "kaki-kaki kecil berlarian",
+  "spinning_top": "gasing berputar",
+  "bus": "bus datang",
+  "sliding_door": "pintu geser",
+  "wind_trees": "angin di pepohonan",
+  "corn": "mengupas jagung",
+  "crunch": "menggigit mentimun",
+  "old_truck": "truk tua berderak-derak",
+  "sandals": "sandal berkecipak",
+  "bucket": "seember air",
+  "phone_dial": "memutar nomor telepon kuno"
  }
 }

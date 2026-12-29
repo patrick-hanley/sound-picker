@@ -171,7 +171,8 @@
   "treasure-island": "La isla del tesoro",
   "the-three-little-pigs": "Los tres cerditos",
   "the-building-site": "La obra",
-  "frog-and-toad": "Sapo y Sepo"
+  "frog-and-toad": "Sapo y Sepo",
+  "my-neighbor-totoro": "Mi vecino Totoro"
  },
  "pictures": {
   "wolf": "Caperucita Roja",
@@ -745,6 +746,21 @@
   "ladder": "alguien subiendo una escalera de mano",
   "robin": "un petirrojo cantando",
   "porch_steps": "pasos en un porche de madera",
-  "clock_wind": "dar cuerda a un reloj"
+  "clock_wind": "dar cuerda a un reloj",
+  "umbrella_rain": "lluvia sobre un paraguas",
+  "umbrella_open": "un paraguas abriéndose",
+  "acorn": "una bellota cayendo",
+  "ocarina": "una ocarina",
+  "scurry": "patitas correteando",
+  "spinning_top": "una peonza girando",
+  "bus": "un autobús llegando",
+  "sliding_door": "una puerta corredera",
+  "wind_trees": "viento en los árboles",
+  "corn": "pelar una mazorca de maíz",
+  "crunch": "morder un pepino",
+  "old_truck": "un camión viejo traqueteando",
+  "sandals": "sandalias chancleteando",
+  "bucket": "un cubo de agua",
+  "phone_dial": "marcar en un teléfono antiguo"
  }
 }

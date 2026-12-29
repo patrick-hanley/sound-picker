@@ -250,5 +250,20 @@
  ["ladder","stairs","footsteps","porch_steps","floor_creak","squeaky_chair","rocking_chair","bridge_creak"],
  ["robin","little_bird","birds","forest","cuckoo","chicks","whistling","flute"],
  ["porch_steps","footsteps","stairs","stomp","wooden_clogs","marching","running","knock","floor_creak","tiptoe"],
- ["clock_wind","ratchet","fishing_reel","toy_car","music_box","clock","cricket","timer","pepper_mill"]
+ ["clock_wind","ratchet","fishing_reel","toy_car","music_box","clock","cricket","timer","pepper_mill"],
+ ["umbrella_rain","rain","rain_roof","rain_window","monsoon_rain","shower","sprinkler","sizzle"],
+ ["umbrella_open","kite","flag_flap","curtains","bird_wings","sail","bed_covers"],
+ ["acorn","thud","plop","drip","marbles","knock","pumpkin_thump","rubber_ball"],
+ ["ocarina","recorder","flute","pan_pipes","whistle","whistling","owl","slide_whistle"],
+ ["scurry","mouse","squirrel","tiptoe","running","leaves_rustle","raccoon"],
+ ["spinning_top","marbles","toy_car","coins","dice","ratchet","humming"],
+ ["bus","school_bus","bus_door","garbage_truck","tractor","old_car","tram","old_truck","tuk_tuk"],
+ ["sliding_door","drawer","curtains","window_open","door_creak","garage_door","blinds"],
+ ["wind_trees","wind","wind_howl","leaves_rustle","forest","spooky_wind","waves","blizzard"],
+ ["corn","paper_tear","dry_leaves","leaves_rustle","foil","crisps","paper"],
+ ["crunch","munch","apple_bite","crisps","cereal","chopping","twig_snap"],
+ ["old_truck","old_car","tractor","tuk_tuk","motorbike","car_start","cart","bus"],
+ ["sandals","slippers","footsteps","wooden_clogs","clap","sneaker_squeak","porch_steps"],
+ ["bucket","water_pour","well_pump","splash","tap_running","bath","washing_up"],
+ ["phone_dial","telephone","ratchet","clock_wind","typewriter","fishing_reel","dial_up"]
 ]

@@ -171,7 +171,8 @@
   "treasure-island": "L’île au trésor",
   "the-three-little-pigs": "Les trois petits cochons",
   "the-building-site": "Le chantier",
-  "frog-and-toad": "Ranelot et Bufolet"
+  "frog-and-toad": "Ranelot et Bufolet",
+  "my-neighbor-totoro": "Mon voisin Totoro"
  },
  "pictures": {
   "wolf": "Le Petit Chaperon rouge",
@@ -745,6 +746,21 @@
   "ladder": "quelqu’un qui grimpe à une échelle",
   "robin": "un rouge-gorge qui chante",
   "porch_steps": "des pas sur une véranda en bois",
-  "clock_wind": "une horloge qu’on remonte"
+  "clock_wind": "une horloge qu’on remonte",
+  "umbrella_rain": "la pluie sur un parapluie",
+  "umbrella_open": "un parapluie qui s’ouvre",
+  "acorn": "un gland qui tombe",
+  "ocarina": "un ocarina",
+  "scurry": "des petites pattes qui trottinent",
+  "spinning_top": "une toupie qui tourne",
+  "bus": "un bus qui arrive",
+  "sliding_door": "une porte coulissante",
+  "wind_trees": "le vent dans les arbres",
+  "corn": "éplucher un épi de maïs",
+  "crunch": "croquer un concombre",
+  "old_truck": "un vieux camion qui brinquebale",
+  "sandals": "des sandales qui claquent",
+  "bucket": "un seau d’eau",
+  "phone_dial": "composer un numéro sur un vieux téléphone"
  }
 }

@@ -171,7 +171,8 @@
   "treasure-island": "Die Schatzinsel",
   "the-three-little-pigs": "Die drei kleinen Schweinchen",
   "the-building-site": "Die Baustelle",
-  "frog-and-toad": "Frosch und Kröte"
+  "frog-and-toad": "Frosch und Kröte",
+  "my-neighbor-totoro": "Mein Nachbar Totoro"
  },
  "pictures": {
   "wolf": "Rotkäppchen",
@@ -745,6 +746,21 @@
   "ladder": "jemand, der eine Leiter hochsteigt",
   "robin": "Rotkehlchengesang",
   "porch_steps": "Schritte auf einer Holzveranda",
-  "clock_wind": "eine Uhr, die aufgezogen wird"
+  "clock_wind": "eine Uhr, die aufgezogen wird",
+  "umbrella_rain": "Regen auf einem Regenschirm",
+  "umbrella_open": "ein Regenschirm geht auf",
+  "acorn": "eine Eichel fällt herunter",
+  "ocarina": "eine Okarina",
+  "scurry": "kleine Füße huschen",
+  "spinning_top": "ein Kreisel dreht sich",
+  "bus": "ein Bus fährt vor",
+  "sliding_door": "eine Schiebetür",
+  "wind_trees": "Wind in den Bäumen",
+  "corn": "einen Maiskolben schälen",
+  "crunch": "in eine Gurke beißen",
+  "old_truck": "ein alter Lastwagen rattert vorbei",
+  "sandals": "Sandalen klatschen",
+  "bucket": "ein Eimer Wasser",
+  "phone_dial": "ein altes Telefon wählen"
  }
 }

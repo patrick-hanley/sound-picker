@@ -165,7 +165,8 @@
   "treasure-island": "보물섬",
   "the-three-little-pigs": "아기 돼지 삼형제",
   "the-building-site": "공사장",
-  "frog-and-toad": "개구리와 두꺼비"
+  "frog-and-toad": "개구리와 두꺼비",
+  "my-neighbor-totoro": "이웃집 토토로"
  },
  "pictures": {
   "wolf": "빨간 모자",
@@ -739,6 +740,21 @@
   "ladder": "사다리 오르는 소리",
   "robin": "울새 노랫소리",
   "porch_steps": "나무 현관을 걷는 발소리",
-  "clock_wind": "시계 태엽 감는 소리"
+  "clock_wind": "시계 태엽 감는 소리",
+  "umbrella_rain": "우산에 떨어지는 비",
+  "umbrella_open": "우산 펴는 소리",
+  "acorn": "도토리 떨어지는 소리",
+  "ocarina": "오카리나",
+  "scurry": "작은 발이 쪼르르 달리는 소리",
+  "spinning_top": "팽이 도는 소리",
+  "bus": "버스가 도착하는 소리",
+  "sliding_door": "미닫이문",
+  "wind_trees": "나무 사이로 부는 바람",
+  "corn": "옥수수 껍질 벗기는 소리",
+  "crunch": "오이 베어 무는 소리",
+  "old_truck": "덜컹거리는 낡은 트럭",
+  "sandals": "샌들이 찰싹거리는 소리",
+  "bucket": "물 한 양동이",
+  "phone_dial": "옛날 전화기 다이얼 돌리는 소리"
  }
 }

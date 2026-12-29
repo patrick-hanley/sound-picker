@@ -199,7 +199,8 @@
   "treasure-island": "جزيرة الكنز",
   "the-three-little-pigs": "الخنازير الثلاثة الصغيرة",
   "the-building-site": "موقع البناء",
-  "frog-and-toad": "ضفدع وعلجوم"
+  "frog-and-toad": "ضفدع وعلجوم",
+  "my-neighbor-totoro": "جاري توتورو"
  },
  "pictures": {
   "wolf": "ذات الرداء الأحمر",
@@ -773,6 +774,21 @@
   "ladder": "صعود سلّم",
   "robin": "طائر أبو الحناء يغنّي",
   "porch_steps": "خطوات على شرفة خشبية",
-  "clock_wind": "تدوير زنبرك الساعة"
+  "clock_wind": "تدوير زنبرك الساعة",
+  "umbrella_rain": "مطر على مظلة",
+  "umbrella_open": "مظلة تُفتح",
+  "acorn": "ثمرة بلوط تسقط",
+  "ocarina": "أوكارينا",
+  "scurry": "أقدام صغيرة تركض",
+  "spinning_top": "خذروف يدور",
+  "bus": "حافلة تصل",
+  "sliding_door": "باب منزلق",
+  "wind_trees": "الريح في الأشجار",
+  "corn": "تقشير كوز ذرة",
+  "crunch": "قضم خيارة",
+  "old_truck": "شاحنة قديمة تقعقع",
+  "sandals": "صنادل تصفق",
+  "bucket": "سطل ماء",
+  "phone_dial": "إدارة قرص هاتف قديم"
  }
 }

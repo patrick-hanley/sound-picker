@@ -164,7 +164,8 @@
   "treasure-island": "Đảo kho báu",
   "the-three-little-pigs": "Ba chú heo con",
   "the-building-site": "Công trường",
-  "frog-and-toad": "Ếch và Cóc"
+  "frog-and-toad": "Ếch và Cóc",
+  "my-neighbor-totoro": "Hàng xóm của tôi là Totoro"
  },
  "pictures": {
   "wolf": "Cô bé quàng khăn đỏ",
@@ -738,6 +739,21 @@
   "ladder": "leo thang",
   "robin": "chim cổ đỏ hót",
   "porch_steps": "bước chân trên hiên gỗ",
-  "clock_wind": "lên dây cót đồng hồ"
+  "clock_wind": "lên dây cót đồng hồ",
+  "umbrella_rain": "mưa rơi trên ô",
+  "umbrella_open": "bật ô",
+  "acorn": "hạt sồi rơi",
+  "ocarina": "sáo ocarina",
+  "scurry": "những bàn chân nhỏ chạy lăng xăng",
+  "spinning_top": "con quay đang quay",
+  "bus": "xe buýt tới",
+  "sliding_door": "cửa trượt",
+  "wind_trees": "gió trong rặng cây",
+  "corn": "bóc vỏ bắp ngô",
+  "crunch": "cắn dưa chuột",
+  "old_truck": "chiếc xe tải cũ lạch cạch",
+  "sandals": "dép lê lẹp kẹp",
+  "bucket": "một xô nước",
+  "phone_dial": "quay số điện thoại cũ"
  }
 }

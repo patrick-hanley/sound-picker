@@ -164,7 +164,8 @@
   "treasure-island": "宝島",
   "the-three-little-pigs": "三びきのこぶた",
   "the-building-site": "工事現場",
-  "frog-and-toad": "がまくんと かえるくん"
+  "frog-and-toad": "がまくんと かえるくん",
+  "my-neighbor-totoro": "となりのトトロ"
  },
  "pictures": {
   "wolf": "赤ずきん",
@@ -738,6 +739,21 @@
   "ladder": "はしごをのぼる音",
   "robin": "コマドリのさえずり",
   "porch_steps": "木のポーチを歩く足音",
-  "clock_wind": "時計のねじをまく音"
+  "clock_wind": "時計のねじをまく音",
+  "umbrella_rain": "かさに あたる雨",
+  "umbrella_open": "かさを ひらく音",
+  "acorn": "どんぐりが おちる音",
+  "ocarina": "オカリナ",
+  "scurry": "小さな足が ちょこちょこ走る音",
+  "spinning_top": "こまが まわる音",
+  "bus": "バスが やってくる音",
+  "sliding_door": "引き戸を あける音",
+  "wind_trees": "木を ゆらす風",
+  "corn": "とうもろこしの皮を むく音",
+  "crunch": "きゅうりを かじる音",
+  "old_truck": "古いトラックが ガタガタ走る音",
+  "sandals": "サンダルの ぺたぺた歩く音",
+  "bucket": "バケツの水",
+  "phone_dial": "むかしの電話の ダイヤルを まわす音"
  }
 }

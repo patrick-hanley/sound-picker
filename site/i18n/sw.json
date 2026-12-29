@@ -171,7 +171,8 @@
   "treasure-island": "Kisiwa cha Hazina",
   "the-three-little-pigs": "Nguruwe Watatu Wadogo",
   "the-building-site": "Eneo la Ujenzi",
-  "frog-and-toad": "Chura na Chula"
+  "frog-and-toad": "Chura na Chula",
+  "my-neighbor-totoro": "Jirani Yangu Totoro"
  },
  "pictures": {
   "wolf": "Kofia Nyekundu",
@@ -745,6 +746,21 @@
   "ladder": "mtu akipanda ngazi",
   "robin": "ndege robin akiimba",
   "porch_steps": "nyayo kwenye baraza la mbao",
-  "clock_wind": "saa ikitiwa ufunguo"
+  "clock_wind": "saa ikitiwa ufunguo",
+  "umbrella_rain": "mvua juu ya mwavuli",
+  "umbrella_open": "mwavuli ukifunguliwa",
+  "acorn": "tunda la mwaloni likianguka",
+  "ocarina": "okarina",
+  "scurry": "miguu midogo ikikimbia-kimbia",
+  "spinning_top": "pia ikizunguka",
+  "bus": "basi likifika",
+  "sliding_door": "mlango wa kutelezesha",
+  "wind_trees": "upepo kwenye miti",
+  "corn": "kumenya gunzi la mahindi",
+  "crunch": "kuuma tango",
+  "old_truck": "lori kuukuu likinguruma",
+  "sandals": "ndara zikipiga-piga",
+  "bucket": "ndoo ya maji",
+  "phone_dial": "kupiga namba kwenye simu ya zamani"
  }
 }

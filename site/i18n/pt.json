@@ -171,7 +171,8 @@
   "treasure-island": "A Ilha do Tesouro",
   "the-three-little-pigs": "Os Três Porquinhos",
   "the-building-site": "A Obra",
-  "frog-and-toad": "Rã e Sapo"
+  "frog-and-toad": "Rã e Sapo",
+  "my-neighbor-totoro": "Meu Vizinho Totoro"
  },
  "pictures": {
   "wolf": "Chapeuzinho Vermelho",
@@ -745,6 +746,21 @@
   "ladder": "alguém subindo uma escada de mão",
   "robin": "um pisco-de-peito-ruivo cantando",
   "porch_steps": "passos numa varanda de madeira",
-  "clock_wind": "dando corda num relógio"
+  "clock_wind": "dando corda num relógio",
+  "umbrella_rain": "chuva num guarda-chuva",
+  "umbrella_open": "um guarda-chuva abrindo",
+  "acorn": "uma bolota caindo",
+  "ocarina": "uma ocarina",
+  "scurry": "patinhas correndo",
+  "spinning_top": "um pião girando",
+  "bus": "um ônibus chegando",
+  "sliding_door": "uma porta de correr",
+  "wind_trees": "vento nas árvores",
+  "corn": "descascar uma espiga de milho",
+  "crunch": "morder um pepino",
+  "old_truck": "um caminhão velho sacolejando",
+  "sandals": "sandálias batendo",
+  "bucket": "um balde de água",
+  "phone_dial": "discar num telefone antigo"
  }
 }

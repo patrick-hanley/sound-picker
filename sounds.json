@@ -15,7 +15,10 @@
  "dino_roar": {
   "label": "a dinosaur roar",
   "query": "dinosaur roar",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ]
  },
  "dino_growl": {
   "label": "a small friendly monster growl",
@@ -73,7 +76,8 @@
    "The Office",
    "The Cinema",
    "Home",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "footsteps": {
@@ -85,7 +89,8 @@
    "The Big City",
    "The Office",
    "The Cinema",
-   "The Park"
+   "The Park",
+   "My Neighbor Totoro"
   ]
  },
  "birds": {
@@ -95,7 +100,8 @@
   "stories": [
    "Peter and the Wolf",
    "The Park",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "wind": {
@@ -103,7 +109,8 @@
   "query": "wind blowing",
   "seconds": 2.5,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "rain": {
@@ -111,7 +118,8 @@
   "query": "rain",
   "seconds": 2.5,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "thunder": {
@@ -119,13 +127,17 @@
   "query": "thunder",
   "seconds": 2.5,
   "stories": [
-   "The Cinema"
+   "The Cinema",
+   "My Neighbor Totoro"
   ]
  },
  "owl": {
   "label": "an owl hooting",
   "query": "owl hoot",
-  "seconds": 2.0
+  "seconds": 2.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ]
  },
  "dog": {
   "label": "a dog barking",
@@ -141,7 +153,8 @@
   "query": "cat meow",
   "seconds": 1.2,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "My Neighbor Totoro"
   ]
  },
  "cow": {
@@ -178,7 +191,8 @@
   "query": "frog croak",
   "seconds": 1.5,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "wolf": {
@@ -204,7 +218,8 @@
   "stories": [
    "Peter and the Wolf",
    "Sports",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "bubbles": {
@@ -230,7 +245,8 @@
   "query": "school bell ring",
   "seconds": 2.0,
   "stories": [
-   "School"
+   "School",
+   "My Neighbor Totoro"
   ]
  },
  "applause": {
@@ -249,7 +265,8 @@
   "seconds": 2.2,
   "stories": [
    "The Office",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "giggle": {
@@ -260,7 +277,8 @@
    "Art Class",
    "The Playground",
    "School",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "sigh": {
@@ -275,14 +293,18 @@
  "goat": {
   "label": "a goat bleating",
   "query": "goat bleating",
-  "seconds": 1.5
+  "seconds": 1.5,
+  "stories": [
+   "My Neighbor Totoro"
+  ]
  },
  "stream": {
   "label": "a rushing stream",
   "query": "stream water flowing",
   "seconds": 4.0,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "munch": {
@@ -291,7 +313,8 @@
   "seconds": 3.0,
   "stories": [
    "The Kitchen",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "big_splash": {
@@ -382,7 +405,8 @@
   "seconds": 3.2,
   "stories": [
    "Home",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "snore_cat": {
@@ -430,7 +454,8 @@
   "query": "crow caw",
   "seconds": 1.5,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "bones": {
@@ -518,7 +543,8 @@
   "seconds": 3.0,
   "stories": [
    "Goldilocks and the Three Bears",
-   "We're Going on a Bear Hunt"
+   "We're Going on a Bear Hunt",
+   "My Neighbor Totoro"
   ]
  },
  "elephant": {
@@ -609,7 +635,8 @@
   "seconds": 4.0,
   "stories": [
    "Goodnight Moon",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "frogs_pond": {
@@ -619,7 +646,8 @@
   "stories": [
    "The Wind in the Willows",
    "The Frog Prince",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "woodpecker": {
@@ -670,7 +698,8 @@
   "seconds": 4.0,
   "stories": [
    "Puss in Boots",
-   "Home"
+   "Home",
+   "My Neighbor Totoro"
   ]
  },
  "puppy": {
@@ -709,7 +738,8 @@
   "stories": [
    "The Ugly Duckling",
    "Peter and the Wolf",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "eagle": {
@@ -827,7 +857,8 @@
   "stories": [
    "Robinson Crusoe",
    "The Little Mermaid",
-   "The Ocean"
+   "The Ocean",
+   "My Neighbor Totoro"
   ]
  },
  "wind_howl": {
@@ -836,7 +867,8 @@
   "seconds": 4.0,
   "stories": [
    "The Wizard of Oz",
-   "The Three Little Pigs"
+   "The Three Little Pigs",
+   "My Neighbor Totoro"
   ]
  },
  "tornado": {
@@ -851,14 +883,17 @@
   "label": "rain on a roof",
   "query": "rain roof",
   "seconds": 4.0,
-  "stories": []
+  "stories": [
+   "My Neighbor Totoro"
+  ]
  },
  "drip": {
   "label": "water dripping",
   "query": "water drip",
   "seconds": 3.0,
   "stories": [
-   "Art Class"
+   "Art Class",
+   "My Neighbor Totoro"
   ]
  },
  "waterfall": {
@@ -886,7 +921,8 @@
    "Hansel and Gretel",
    "The Three Little Pigs",
    "Home",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "leaves_rustle": {
@@ -896,7 +932,8 @@
   "stories": [
    "Little Red Riding Hood",
    "The Park",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "grass_swish": {
@@ -915,7 +952,8 @@
   "seconds": 3.0,
   "stories": [
    "We're Going on a Bear Hunt",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "snow_steps": {
@@ -977,7 +1015,8 @@
   "stories": [
    "Little Red Riding Hood",
    "Hansel and Gretel",
-   "The Park"
+   "The Park",
+   "My Neighbor Totoro"
   ]
  },
  "jungle": {
@@ -993,7 +1032,8 @@
   "query": "night ambience",
   "seconds": 5.0,
   "stories": [
-   "Goodnight Moon"
+   "Goodnight Moon",
+   "My Neighbor Totoro"
   ]
  },
  "cave_drip": {
@@ -1012,7 +1052,8 @@
   "stories": [
    "Chicken Little",
    "Humpty Dumpty",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "underwater": {
@@ -1029,7 +1070,8 @@
   "query": "puddle splash",
   "seconds": 2.0,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "swim": {
@@ -1091,7 +1133,8 @@
   "seconds": 3.0,
   "stories": [
    "Goldilocks and the Three Bears",
-   "Home"
+   "Home",
+   "My Neighbor Totoro"
   ]
  },
  "tiptoe": {
@@ -1100,7 +1143,8 @@
   "seconds": 3.0,
   "stories": [
    "We're Going on a Bear Hunt",
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "My Neighbor Totoro"
   ]
  },
  "running": {
@@ -1113,7 +1157,8 @@
    "Sports",
    "The Playground",
    "The Park",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "stomp": {
@@ -1134,7 +1179,9 @@
   "label": "a creaky floorboard",
   "query": "floor creak",
   "seconds": 2.0,
-  "stories": []
+  "stories": [
+   "My Neighbor Totoro"
+  ]
  },
  "rocking_chair": {
   "label": "a rocking chair",
@@ -1197,7 +1244,8 @@
   "query": "wind chimes",
   "seconds": 4.0,
   "stories": [
-   "Around the World"
+   "Around the World",
+   "My Neighbor Totoro"
   ]
  },
  "gong": {
@@ -1218,7 +1266,8 @@
    "Alice in Wonderland",
    "The Kitchen",
    "Around the World",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "teacups": {
@@ -1246,7 +1295,8 @@
   "stories": [
    "The Three Little Pigs",
    "Stone Soup",
-   "The Kitchen"
+   "The Kitchen",
+   "My Neighbor Totoro"
   ]
  },
  "stir": {
@@ -1314,7 +1364,8 @@
   "query": "stomach growl",
   "seconds": 2.5,
   "stories": [
-   "Winnie-the-Pooh"
+   "Winnie-the-Pooh",
+   "My Neighbor Totoro"
   ]
  },
  "pop": {
@@ -1349,7 +1400,8 @@
   "stories": [
    "Cinderella",
    "Home",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "scrub": {
@@ -1357,7 +1409,8 @@
   "query": "scrubbing brush",
   "seconds": 3.0,
   "stories": [
-   "Cinderella"
+   "Cinderella",
+   "My Neighbor Totoro"
   ]
  },
  "water_pour": {
@@ -1365,7 +1418,8 @@
   "query": "water pouring",
   "seconds": 3.0,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "bath": {
@@ -1373,7 +1427,8 @@
   "query": "bath splash",
   "seconds": 3.0,
   "stories": [
-   "Home"
+   "Home",
+   "My Neighbor Totoro"
   ]
  },
  "scissors": {
@@ -1438,7 +1493,8 @@
    "The Tale of Peter Rabbit",
    "Treasure Island",
    "The Building Site",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "pickaxe": {
@@ -1570,7 +1626,8 @@
   "seconds": 1.5,
   "stories": [
    "Peter Pan",
-   "The Cinema"
+   "The Cinema",
+   "My Neighbor Totoro"
   ]
  },
  "splat": {
@@ -1783,7 +1840,8 @@
   "query": "humming",
   "seconds": 3.0,
   "stories": [
-   "Winnie-the-Pooh"
+   "Winnie-the-Pooh",
+   "My Neighbor Totoro"
   ]
  },
  "waltz": {
@@ -1821,7 +1879,8 @@
   "seconds": 2.0,
   "stories": [
    "Aladdin",
-   "Cinderella"
+   "Cinderella",
+   "My Neighbor Totoro"
   ]
  },
  "magic_spell": {
@@ -1845,7 +1904,8 @@
   "query": "twinkle",
   "seconds": 2.5,
   "stories": [
-   "Twinkle, Twinkle, Little Star"
+   "Twinkle, Twinkle, Little Star",
+   "My Neighbor Totoro"
   ]
  },
  "kiss": {
@@ -1863,7 +1923,8 @@
   "seconds": 1.5,
   "stories": [
    "The Tale of Peter Rabbit",
-   "Snow White"
+   "Snow White",
+   "My Neighbor Totoro"
   ]
  },
  "cough": {
@@ -1883,7 +1944,8 @@
   "query": "gasp",
   "seconds": 1.5,
   "stories": [
-   "The Cinema"
+   "The Cinema",
+   "My Neighbor Totoro"
   ]
  },
  "laugh": {
@@ -1891,7 +1953,8 @@
   "query": "laugh",
   "seconds": 2.5,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "evil_laugh": {
@@ -1925,7 +1988,8 @@
   "seconds": 3.0,
   "stories": [
    "Cinderella",
-   "Goldilocks and the Three Bears"
+   "Goldilocks and the Three Bears",
+   "My Neighbor Totoro"
   ]
  },
  "shh": {
@@ -1933,7 +1997,8 @@
   "query": "shh",
   "seconds": 1.5,
   "stories": [
-   "The Wheels on the Bus"
+   "The Wheels on the Bus",
+   "My Neighbor Totoro"
   ]
  },
  "hooray": {
@@ -1942,7 +2007,8 @@
   "seconds": 2.5,
   "stories": [
    "Peter and the Wolf",
-   "The Playground"
+   "The Playground",
+   "My Neighbor Totoro"
   ]
  },
  "clap": {
@@ -1951,7 +2017,8 @@
   "seconds": 2.5,
   "stories": [
    "Sports",
-   "The Playground"
+   "The Playground",
+   "My Neighbor Totoro"
   ]
  },
  "whistle": {
@@ -2065,7 +2132,8 @@
   "query": "bicycle bell",
   "seconds": 1.5,
   "stories": [
-   "The Big City"
+   "The Big City",
+   "My Neighbor Totoro"
   ]
  },
  "fire_engine": {
@@ -2167,7 +2235,8 @@
   "seconds": 3.0,
   "stories": [
    "The Office",
-   "Home"
+   "Home",
+   "My Neighbor Totoro"
   ]
  },
  "fireworks": {
@@ -2245,7 +2314,8 @@
   "seconds": 3.0,
   "stories": [
    "Peter and the Wolf",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "cat_yowl": {
@@ -2253,7 +2323,8 @@
   "query": "cat yowl",
   "seconds": 2.5,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "My Neighbor Totoro"
   ]
  },
  "rope": {
@@ -2270,7 +2341,8 @@
   "query": "grumbling",
   "seconds": 3.0,
   "stories": [
-   "Peter and the Wolf"
+   "Peter and the Wolf",
+   "My Neighbor Totoro"
   ]
  },
  "gate_slam": {
@@ -3508,7 +3580,8 @@
   "query": "children counting",
   "seconds": 5.0,
   "stories": [
-   "The Playground"
+   "The Playground",
+   "My Neighbor Totoro"
   ]
  },
  "lawn_mower": {
@@ -3573,7 +3646,8 @@
   "query": "bicycle freewheel",
   "seconds": 4.0,
   "stories": [
-   "The Park"
+   "The Park",
+   "My Neighbor Totoro"
   ]
  },
  "dry_leaves": {
@@ -3582,7 +3656,8 @@
   "seconds": 4.0,
   "stories": [
    "The Park",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "picnic_bag": {
@@ -3591,7 +3666,8 @@
   "seconds": 2.5,
   "stories": [
    "The Park",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ]
  },
  "geese_flying": {
@@ -3607,7 +3683,8 @@
   "query": "classroom",
   "seconds": 5.0,
   "stories": [
-   "School"
+   "School",
+   "My Neighbor Totoro"
   ]
  },
  "locker": {
@@ -3719,7 +3796,8 @@
   "query": "chopping vegetables",
   "seconds": 3.0,
   "stories": [
-   "The Kitchen"
+   "The Kitchen",
+   "My Neighbor Totoro"
   ]
  },
  "whisk": {
@@ -3961,7 +4039,8 @@
   "query": "window open",
   "seconds": 2.5,
   "stories": [
-   "Home"
+   "Home",
+   "My Neighbor Totoro"
   ]
  },
  "nose_blow": {
@@ -4200,7 +4279,8 @@
   "query": "cicadas",
   "seconds": 4.0,
   "stories": [
-   "Around the World"
+   "Around the World",
+   "My Neighbor Totoro"
   ]
  },
  "gecko": {
@@ -4242,7 +4322,8 @@
   "query": "auto rickshaw",
   "seconds": 4.0,
   "stories": [
-   "Around the World"
+   "Around the World",
+   "My Neighbor Totoro"
   ]
  },
  "street_market": {
@@ -4276,7 +4357,8 @@
   "query": "old hand pump",
   "seconds": 3.0,
   "stories": [
-   "Around the World"
+   "Around the World",
+   "My Neighbor Totoro"
   ]
  },
  "mortar_pestle": {
@@ -4302,7 +4384,8 @@
   "seconds": 4.0,
   "stories": [
    "Around the World",
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ],
   "avoid": "kite harp"
  },
@@ -4346,7 +4429,8 @@
   "query": "watering can",
   "seconds": 4.0,
   "stories": [
-   "Frog and Toad"
+   "Frog and Toad",
+   "My Neighbor Totoro"
   ],
   "avoid": "flick|hit|pump|bucket|grab|dropping|sparkling"
  },
@@ -4447,5 +4531,137 @@
    "Frog and Toad"
   ],
   "avoid": "alarm bell|stopwatch|ticking|spray|reel"
+ },
+ "umbrella_rain": {
+  "label": "rain on an umbrella",
+  "query": "rain umbrella",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "thunder|music|drain"
+ },
+ "umbrella_open": {
+  "label": "an umbrella opening",
+  "query": "umbrella open",
+  "seconds": 2.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "rain"
+ },
+ "acorn": {
+  "label": "an acorn dropping",
+  "query": "nut falling",
+  "seconds": 2.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "squirrel|woodpecker|bird|coconut|metal|bolt|gun|rain"
+ },
+ "ocarina": {
+  "label": "an ocarina",
+  "query": "ocarina",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "zelda|song|music|loop|theme|melody|athletic|chord"
+ },
+ "scurry": {
+  "label": "little feet scurrying",
+  "query": "scurry",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "horror|monster|zombie|cockroach|insect|noise_|buzz"
+ },
+ "spinning_top": {
+  "label": "a spinning top",
+  "query": "spinning top",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ]
+ },
+ "bus": {
+  "label": "a bus pulling up",
+  "query": "bus arriving",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "voice|announce|station"
+ },
+ "sliding_door": {
+  "label": "a sliding door",
+  "query": "sliding door wood",
+  "seconds": 2.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "elevator|van|car|train|automatic"
+ },
+ "wind_trees": {
+  "label": "wind in the trees",
+  "query": "wind trees gust",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "music|horror"
+ },
+ "corn": {
+  "label": "husking an ear of corn",
+  "query": "corn husk",
+  "seconds": 2.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ]
+ },
+ "crunch": {
+  "label": "a crunchy bite of cucumber",
+  "query": "crunchy bite",
+  "seconds": 2.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "chips|crisps|bone|zombie|retard|hamster"
+ },
+ "old_truck": {
+  "label": "an old truck rattling along",
+  "query": "old truck driving",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "horn|reverse|beep"
+ },
+ "sandals": {
+  "label": "sandals flapping",
+  "query": "flip flops walking",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ]
+ },
+ "bucket": {
+  "label": "a bucket of water",
+  "query": "bucket water",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "metal hit|drum"
+ },
+ "phone_dial": {
+  "label": "dialling an old telephone",
+  "query": "rotary phone dial",
+  "seconds": 3.0,
+  "stories": [
+   "My Neighbor Totoro"
+  ],
+  "avoid": "ring"
  }
 }

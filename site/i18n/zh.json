@@ -164,7 +164,8 @@
   "treasure-island": "金银岛",
   "the-three-little-pigs": "三只小猪",
   "the-building-site": "建筑工地",
-  "frog-and-toad": "青蛙和蟾蜍"
+  "frog-and-toad": "青蛙和蟾蜍",
+  "my-neighbor-totoro": "龙猫"
  },
  "pictures": {
   "wolf": "小红帽",
@@ -738,6 +739,21 @@
   "ladder": "爬梯子",
   "robin": "知更鸟在唱歌",
   "porch_steps": "木头门廊上的脚步声",
-  "clock_wind": "给钟上发条"
+  "clock_wind": "给钟上发条",
+  "umbrella_rain": "雨打在伞上",
+  "umbrella_open": "撑开雨伞",
+  "acorn": "橡果掉下来",
+  "ocarina": "陶笛",
+  "scurry": "小脚丫窸窸窣窣地跑",
+  "spinning_top": "陀螺在转",
+  "bus": "公共汽车开来了",
+  "sliding_door": "拉门",
+  "wind_trees": "风吹树林",
+  "corn": "剥玉米皮",
+  "crunch": "咬黄瓜",
+  "old_truck": "老卡车哐当哐当地开",
+  "sandals": "凉鞋啪嗒啪嗒",
+  "bucket": "一桶水",
+  "phone_dial": "拨老式电话"
  }
 }
