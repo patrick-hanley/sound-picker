@@ -88,9 +88,11 @@ def carry_on() -> str:
 
     # 2. the toys' repo
     run(TOYS, "git", "pull", "-q", "--ff-only")
-    out = run(TOYS, ears_py, "tools/import_sounds.py", str(ROOT))
-    run(TOYS, ears_py, "tools/test_harness.py")
+    toys_py = str(TOYS / ".venv" / "bin" / "python")
+    out = run(TOYS, toys_py, "tools/import_sounds.py", str(ROOT))
+    run(TOYS, toys_py, "tools/test_harness.py")
     silent = re.search(r"No story words yet.*", out)
+    run(TOYS, "git", "add", "-f", "offline/sfx")      # the toys' .gitignore hides offline/, and the sounds are kept in git all the same
     if publish(TOYS, "Sounds the game's players like (automatic)"):
         done.append("toys' repo: " + out.strip().splitlines()[-1 if not silent else -2])
     if silent:
@@ -106,8 +108,20 @@ def carry_on() -> str:
     return "; ".join(done) or "nothing changed"
 
 
+def check() -> str:
+    """Can this run reach everything it needs? (launchd's world is smaller than a terminal's.)"""
+    for repo in (ROOT, TOYS, EARS):
+        run(repo, "git", "push", "--dry-run", "-q")
+    run(ROOT, "node", "--version")
+    run(ROOT / "tally", "npx", "--yes", "wrangler@4", "whoami", env={**ENV, "CLOUDFLARE_API_TOKEN": (KEPT / "cf-token").read_text().strip(), "CLOUDFLARE_ACCOUNT_ID": ACCOUNT})
+    run(TOYS, str(TOYS / ".venv" / "bin" / "python"), "-c", "import webrtcvad, numpy")
+    return "can push to all three repos, reach Cloudflare and run the toys' tests"
+
+
 def main(how: str = ""):
     KEPT.mkdir(parents=True, exist_ok=True)
+    if how == "check":
+        return say(check())
     lock = open(KEPT / "lock", "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
